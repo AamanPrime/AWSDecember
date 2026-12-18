@@ -1,0 +1,7248 @@
+{
+  "source": "https://delhishelterboard.in/occupancy-report/",
+  "retrieved": "2026-12-18T20:18:17+00:00",
+  "version": 1,
+  "dates": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18"
+  ],
+  "sites": [
+    {
+      "code": "001",
+      "name": "Delhi Gate (GF)-Handicapped, (FF & SF)-Children Drug Rehabilitation Centre",
+      "type": "RCC building",
+      "capacity": 150,
+      "nights": [
+        66,
+        68,
+        67,
+        66,
+        67,
+        67,
+        null
+      ],
+      "lat": 28.642342,
+      "lon": 77.238889,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Drug addicts"
+    },
+    {
+      "code": "002",
+      "name": "Katra Maula Bux, Roshanara Road.",
+      "type": "RCC building",
+      "capacity": 310,
+      "nights": [
+        35,
+        35,
+        36,
+        39,
+        37,
+        37,
+        null
+      ],
+      "lat": 28.67037,
+      "lon": 77.200916,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "003",
+      "name": "Kabool Nagar Shahdra",
+      "type": "RCC building",
+      "capacity": 60,
+      "nights": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        null
+      ],
+      "lat": 28.677304,
+      "lon": 77.289406,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "004",
+      "name": "Sarai Pipal Thala, 1st Floor, Adarsh Nagar",
+      "type": "RCC building",
+      "capacity": 200,
+      "nights": [
+        44,
+        43,
+        43,
+        42,
+        43,
+        43,
+        null
+      ],
+      "lat": 28.71963,
+      "lon": 77.1672,
+      "quality": "reported",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "005",
+      "name": "Shahzada Bagh",
+      "type": "RCC building",
+      "capacity": 220,
+      "nights": [
+        34,
+        38,
+        35,
+        36,
+        35,
+        35,
+        null
+      ],
+      "quality": "review",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "006",
+      "name": "S.P. Mukharjee Market",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        17,
+        17,
+        18,
+        18,
+        18,
+        18,
+        null
+      ],
+      "lat": 28.652164,
+      "lon": 77.203898,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "007",
+      "name": "Lahori Gate",
+      "type": "RCC building",
+      "capacity": 350,
+      "nights": [
+        118,
+        121,
+        123,
+        121,
+        121,
+        124,
+        null
+      ],
+      "lat": 28.65771,
+      "lon": 77.2181,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "008",
+      "name": "Raja Garden-08",
+      "type": "RCC building",
+      "capacity": 130,
+      "nights": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29,
+        null
+      ],
+      "lat": 28.6548,
+      "lon": 77.12438,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "009",
+      "name": "R - Block Mangolpuri.",
+      "type": "RCC building",
+      "capacity": 190,
+      "nights": [
+        35,
+        37,
+        36,
+        36,
+        37,
+        36,
+        null
+      ],
+      "lat": 28.69243,
+      "lon": 77.085567,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "010",
+      "name": "Nizamuddin Basti near Hazrat Nizamuddin Dargah (F.F.)",
+      "type": "RCC building",
+      "capacity": 300,
+      "nights": [
+        null,
+        100,
+        95,
+        96,
+        95,
+        97,
+        null
+      ],
+      "lat": 28.591782,
+      "lon": 77.240887,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "Women"
+    },
+    {
+      "code": "011",
+      "name": "Fatehpuri Old Delhi Railway Station",
+      "type": "RCC building",
+      "capacity": 450,
+      "nights": [
+        312,
+        312,
+        319,
+        319,
+        319,
+        320,
+        null
+      ],
+      "lat": 28.66077,
+      "lon": 77.22433,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "013",
+      "name": "Prop. NO. 10615, Jhandewalan Road",
+      "type": "RCC building",
+      "capacity": 90,
+      "nights": [
+        19,
+        19,
+        18,
+        20,
+        18,
+        19,
+        null
+      ],
+      "lat": 28.651297,
+      "lon": 77.21088,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "014",
+      "name": "Property No. 10788-89, Jhandewalan, Road",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        20,
+        20,
+        20,
+        21,
+        21,
+        18,
+        null
+      ],
+      "lat": 28.65112,
+      "lon": 77.21199,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "015",
+      "name": "Prop. No. 6108, Gali Ravi Dass",
+      "type": "RCC building",
+      "capacity": 100,
+      "nights": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        null
+      ],
+      "lat": 28.65181,
+      "lon": 77.21393,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "016",
+      "name": "Gali Tel Mill, Nabi Karim",
+      "type": "RCC building",
+      "capacity": 80,
+      "nights": [
+        9,
+        10,
+        9,
+        9,
+        9,
+        9,
+        null
+      ],
+      "lat": 28.651514,
+      "lon": 77.213951,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "018",
+      "name": "Community Hall, Regharpura, Karol Bagh (Ladies Shelter)",
+      "type": "RCC building",
+      "capacity": 110,
+      "nights": [
+        12,
+        14,
+        17,
+        16,
+        13,
+        16,
+        null
+      ],
+      "lat": 28.64868,
+      "lon": 77.18602,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "Women"
+    },
+    {
+      "code": "020",
+      "name": "Kabir Basti Malka Ganj.",
+      "type": "RCC building",
+      "capacity": 110,
+      "nights": [
+        21,
+        19,
+        19,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.673258,
+      "lon": 77.208916,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "021",
+      "name": "Ist Floor community Hall Sarai Phoosh",
+      "type": "RCC building",
+      "capacity": 60,
+      "nights": [
+        12,
+        12,
+        12,
+        13,
+        11,
+        13,
+        null
+      ],
+      "lat": 28.665898,
+      "lon": 77.211406,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "022",
+      "name": "Phool Mandi Building, Mori Gate",
+      "type": "RCC building",
+      "capacity": 250,
+      "nights": [
+        25,
+        23,
+        23,
+        24,
+        24,
+        24,
+        null
+      ],
+      "quality": "review",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "023",
+      "name": "759/1 Chabi Ganj Community center",
+      "type": "RCC building",
+      "capacity": 280,
+      "nights": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        null
+      ],
+      "lat": 28.664884,
+      "lon": 77.227893,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "024",
+      "name": "Kotla Mubarakpur, Ground Floor, De-addiction (Men)",
+      "type": "RCC building",
+      "capacity": 80,
+      "nights": [
+        30,
+        31,
+        30,
+        30,
+        31,
+        30,
+        null
+      ],
+      "lat": 28.574842,
+      "lon": 77.223718,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "025",
+      "name": "At Property No.1546-51/VIII.( Gali Borian, Ajmere Gate)",
+      "type": "RCC building",
+      "capacity": 120,
+      "nights": [
+        18,
+        16,
+        16,
+        18,
+        17,
+        18,
+        null
+      ],
+      "lat": 28.64153,
+      "lon": 77.23611,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "026",
+      "name": "Community Center Hanuman Mandir Yamuna Bazar (First Floor)",
+      "type": "RCC building",
+      "capacity": 210,
+      "nights": [
+        14,
+        15,
+        16,
+        18,
+        12,
+        18,
+        null
+      ],
+      "lat": 28.662269,
+      "lon": 77.237259,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Women"
+    },
+    {
+      "code": "027",
+      "name": "Ganda Nallah (1st Floor) MCD Community Center, Kashmire Gate",
+      "type": "RCC building",
+      "capacity": 100,
+      "nights": [
+        11,
+        11,
+        12,
+        11,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.66422,
+      "lon": 77.225629,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "028",
+      "name": "Commercial Building, Motia Khan",
+      "type": "RCC building",
+      "capacity": 540,
+      "nights": [
+        9,
+        9,
+        10,
+        10,
+        10,
+        12,
+        null
+      ],
+      "lat": 28.651839,
+      "lon": 77.208039,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "029",
+      "name": "Chamelian Road, 6562/XIV",
+      "type": "RCC building",
+      "capacity": 60,
+      "nights": [
+        16,
+        16,
+        17,
+        16,
+        18,
+        17,
+        null
+      ],
+      "lat": 28.656935,
+      "lon": 77.204884,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "030",
+      "name": "Property No. 9090/XV, Gali No.2, Multani Dhanda, Pahar Ganj.",
+      "type": "RCC building",
+      "capacity": 30,
+      "nights": [
+        10,
+        9,
+        10,
+        9,
+        9,
+        10,
+        null
+      ],
+      "lat": 28.64631,
+      "lon": 77.210788,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "032",
+      "name": "9386-87/XV, Pahar Ganj",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.65095,
+      "lon": 77.212232,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "034",
+      "name": "L-Block, Pratap Nagar, Near Shastri Nagar",
+      "type": "RCC building",
+      "capacity": 220,
+      "nights": [
+        25,
+        28,
+        27,
+        27,
+        27,
+        27,
+        null
+      ],
+      "lat": 28.67061,
+      "lon": 77.195372,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "035",
+      "name": "Kharian Mohalla, Roshanara Road.",
+      "type": "RCC building",
+      "capacity": 210,
+      "nights": [
+        19,
+        21,
+        21,
+        19,
+        22,
+        18,
+        null
+      ],
+      "lat": 28.668503,
+      "lon": 77.202922,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Women"
+    },
+    {
+      "code": "036",
+      "name": "Kilokari Village near circle office, Ring Road",
+      "type": "RCC building",
+      "capacity": 90,
+      "nights": [
+        63,
+        63,
+        64,
+        65,
+        64,
+        63,
+        null
+      ],
+      "lat": 28.57724,
+      "lon": 77.26316,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "037",
+      "name": "Tank Road, Bapa Nagar, Karol Bagh.",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        10,
+        10,
+        10,
+        11,
+        10,
+        10,
+        null
+      ],
+      "lat": 28.64993,
+      "lon": 77.1832,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "038",
+      "name": "A-Block Motia Khan",
+      "type": "RCC building",
+      "capacity": 30,
+      "nights": [
+        17,
+        19,
+        18,
+        19,
+        19,
+        19,
+        null
+      ],
+      "lat": 28.647553,
+      "lon": 77.210047,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "039",
+      "name": "Padam Nagar",
+      "type": "RCC building",
+      "capacity": 20,
+      "nights": [
+        12,
+        12,
+        11,
+        12,
+        12,
+        10,
+        null
+      ],
+      "lat": 28.667641,
+      "lon": 77.191477,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "041",
+      "name": "Sector-3, PH-I, Dwarka",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        20,
+        19,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.608404,
+      "lon": 77.051982,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "042",
+      "name": "Sector-3, PH-II, Dwarka",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        8,
+        null
+      ],
+      "lat": 28.612037,
+      "lon": 77.043588,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "Women"
+    },
+    {
+      "code": "043",
+      "name": "Sector-1, Dwarka",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        14,
+        26,
+        26,
+        26,
+        26,
+        26,
+        null
+      ],
+      "lat": 28.59398,
+      "lon": 77.07211,
+      "quality": "reported",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "045",
+      "name": "Bawana Relocation Scheme Block E Bawana.",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        41,
+        42,
+        42,
+        40,
+        40,
+        42,
+        null
+      ],
+      "lat": 28.80496,
+      "lon": 77.05312,
+      "quality": "reported",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "046",
+      "name": "Rohini Sector-26, Rohini",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        26,
+        26,
+        27,
+        25,
+        26,
+        26,
+        null
+      ],
+      "lat": 28.73981,
+      "lon": 77.11242,
+      "quality": "reported",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "048",
+      "name": "Site & Services Plots at HMP Khayala",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        14,
+        14,
+        15,
+        14,
+        14,
+        14,
+        null
+      ],
+      "lat": 28.65947,
+      "lon": 77.10831,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "049",
+      "name": "At open air theater Community Hall at 2541-51/VIII, Gali Lajpat, Shankar Gali.",
+      "type": "RCC building",
+      "capacity": 130,
+      "nights": [
+        64,
+        64,
+        65,
+        64,
+        64,
+        65,
+        null
+      ],
+      "lat": 28.64367,
+      "lon": 77.22837,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "050",
+      "name": "Kasturba Nagar Shahdara Near Cremation Ground",
+      "type": "RCC building",
+      "capacity": 110,
+      "nights": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27,
+        null
+      ],
+      "lat": 28.670858,
+      "lon": 77.300312,
+      "quality": "reversed",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "051",
+      "name": "At property No.2819/VIII, Turkman Gate, Gali Shanker",
+      "type": "RCC building",
+      "capacity": 20,
+      "nights": [
+        11,
+        12,
+        11,
+        11,
+        12,
+        10,
+        null
+      ],
+      "lat": 28.64356,
+      "lon": 77.22852,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "Women"
+    },
+    {
+      "code": "053",
+      "name": "At property No.797/VIII, Kundewalan.",
+      "type": "RCC building",
+      "capacity": 40,
+      "nights": [
+        23,
+        24,
+        24,
+        24,
+        24,
+        24,
+        null
+      ],
+      "lat": 28.64313,
+      "lon": 77.2241,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "054",
+      "name": "3329-30/XI., Delhi Gate",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        63,
+        64,
+        67,
+        66,
+        66,
+        67,
+        null
+      ],
+      "lat": 28.642297,
+      "lon": 77.239446,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "055",
+      "name": "Block-III Dakshinpuri, (F.F.) Near Thana Amedkar Road (Drug addicts)",
+      "type": "RCC building",
+      "capacity": 110,
+      "nights": [
+        null,
+        33,
+        33,
+        33,
+        33,
+        33,
+        null
+      ],
+      "lat": 28.523052,
+      "lon": 77.2395,
+      "quality": "reversed",
+      "district": "South",
+      "purpose": "Drug addicts"
+    },
+    {
+      "code": "056",
+      "name": "At Ist floor property no.1675/VIII, Himmat Garh.",
+      "type": "RCC building",
+      "capacity": 20,
+      "nights": [
+        14,
+        15,
+        15,
+        10,
+        14,
+        12,
+        null
+      ],
+      "lat": 28.64146,
+      "lon": 77.23606,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "058",
+      "name": "811/1 Kashmere Gate",
+      "type": "RCC building",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.663457,
+      "lon": 77.228466,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Children"
+    },
+    {
+      "code": "059",
+      "name": "Aruna colony Majnu ka Tilla Community Hall",
+      "type": "RCC building",
+      "capacity": 100,
+      "nights": [
+        23,
+        22,
+        23,
+        24,
+        24,
+        23,
+        null
+      ],
+      "lat": 28.69895,
+      "lon": 77.22536,
+      "quality": "reported",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "062",
+      "name": "Sunlight Colony-I, Community Hall",
+      "type": "RCC building",
+      "capacity": 90,
+      "nights": [
+        15,
+        15,
+        14,
+        15,
+        15,
+        15,
+        null
+      ],
+      "lat": 28.57974,
+      "lon": 77.26266,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "063",
+      "name": "Community Hall Kalkaji",
+      "type": "RCC building",
+      "capacity": 80,
+      "nights": [
+        20,
+        17,
+        20,
+        20,
+        18,
+        21,
+        null
+      ],
+      "lat": 28.53037,
+      "lon": 77.25718,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "064",
+      "name": "F-Block, New Seemapuri",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        null
+      ],
+      "quality": "review",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "065",
+      "name": "Kotla Mubrakpur, First Floor (Drug addicts)",
+      "type": "RCC building",
+      "capacity": 80,
+      "nights": [
+        41,
+        53,
+        70,
+        56,
+        55,
+        46,
+        null
+      ],
+      "lat": 28.57489,
+      "lon": 77.22376,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "Drug addicts"
+    },
+    {
+      "code": "066",
+      "name": "Hall No. 4, Fatehpuri",
+      "type": "RCC building",
+      "capacity": 150,
+      "nights": [
+        129,
+        127,
+        128,
+        127,
+        127,
+        125,
+        null
+      ],
+      "lat": 28.66076,
+      "lon": 77.22473,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "067",
+      "name": "Night Shelter Bldg. Extn at R Block Mangolpuri",
+      "type": "RCC building",
+      "capacity": 150,
+      "nights": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33,
+        null
+      ],
+      "lat": 28.69243,
+      "lon": 77.085567,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "068",
+      "name": "Azad Pur BVK",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        16,
+        19,
+        19,
+        15,
+        17,
+        18,
+        null
+      ],
+      "lat": 28.688844,
+      "lon": 77.192461,
+      "quality": "reversed",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "069",
+      "name": "Trilokpuri BVK Block 31 mear Gas Godwn",
+      "type": "RCC building",
+      "capacity": 40,
+      "nights": [
+        11,
+        12,
+        10,
+        12,
+        13,
+        12,
+        null
+      ],
+      "lat": 28.59845,
+      "lon": 77.305412,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "070",
+      "name": "Seelampur BVK, Kabari Market.",
+      "type": "RCC building",
+      "capacity": 80,
+      "nights": [
+        27,
+        27,
+        28,
+        27,
+        27,
+        28,
+        null
+      ],
+      "lat": 28.676058,
+      "lon": 77.269241,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "071",
+      "name": "Vishwas Nagar BVK Sanjay Amar Colony",
+      "type": "RCC building",
+      "capacity": 40,
+      "nights": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        null
+      ],
+      "lat": 28.669065,
+      "lon": 77.303234,
+      "quality": "reversed",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "072",
+      "name": "BVK D-4 Block Sultanpuri.",
+      "type": "RCC building",
+      "capacity": 30,
+      "nights": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11,
+        null
+      ],
+      "lat": 28.69885,
+      "lon": 77.07457,
+      "quality": "reported",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "074",
+      "name": "BVK Goyala Diary, Near Dwarka",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        14,
+        15,
+        15,
+        15,
+        15,
+        14,
+        null
+      ],
+      "lat": 28.57912,
+      "lon": 77.022729,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "075",
+      "name": "Khazan Basti Maya Puri",
+      "type": "RCC building",
+      "capacity": 80,
+      "nights": [
+        14,
+        14,
+        15,
+        15,
+        15,
+        14,
+        null
+      ],
+      "lat": 28.61539,
+      "lon": 77.115778,
+      "quality": "reversed",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "076",
+      "name": "BVK (Ist Floor) Water Tank No.2 Udyog Nagar, Peeragarhi",
+      "type": "RCC building",
+      "capacity": 90,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.68158,
+      "lon": 77.08949,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "Children"
+    },
+    {
+      "code": "077",
+      "name": "Gokalpuri",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        11,
+        12,
+        12,
+        12,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.703121,
+      "lon": 77.282817,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "078",
+      "name": "Sarai Pipal Thala, 2nd Floor (Shifted from Parcel House, Adarsh Nagar)",
+      "type": "RCC building",
+      "capacity": 200,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.71433,
+      "lon": 77.16732,
+      "quality": "reported",
+      "district": "North",
+      "purpose": "Children"
+    },
+    {
+      "code": "089",
+      "name": "Mori Gate- BVK",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.66374,
+      "lon": 77.2198,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "Children"
+    },
+    {
+      "code": "176",
+      "name": "Plot No.1 and 2 Asaf Ali Road near Police Bhawan",
+      "type": "RCC building",
+      "capacity": 290,
+      "nights": [
+        70,
+        75,
+        80,
+        71,
+        60,
+        70,
+        null
+      ],
+      "lat": 28.643206,
+      "lon": 77.229872,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Disabled Person"
+    },
+    {
+      "code": "177",
+      "name": "Priyadarshnay Colony Yamuna Bazar",
+      "type": "RCC building",
+      "capacity": 60,
+      "nights": [
+        12,
+        12,
+        14,
+        10,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.66235,
+      "lon": 77.237338,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "178",
+      "name": "Community center Parda Bagh (IInd Floor)",
+      "type": "RCC building",
+      "capacity": 160,
+      "nights": [
+        29,
+        29,
+        28,
+        29,
+        29,
+        27,
+        null
+      ],
+      "lat": 28.649757,
+      "lon": 77.239737,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Drug addicts"
+    },
+    {
+      "code": "179",
+      "name": "Rohini Avantika Sector 1 Ground Floor",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        32,
+        33,
+        32,
+        33,
+        32,
+        32,
+        null
+      ],
+      "lat": 28.703441,
+      "lon": 77.099546,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "180",
+      "name": "BVK Raghubir Nagar (F Block Ext. Khayala near G.G.S. Hospital)",
+      "type": "RCC building",
+      "capacity": 70,
+      "nights": [
+        15,
+        14,
+        15,
+        14,
+        15,
+        14,
+        null
+      ],
+      "lat": 28.65398,
+      "lon": 77.10602,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "181",
+      "name": "A- Block JJR Colony Sultanpuri",
+      "type": "RCC building",
+      "capacity": 120,
+      "nights": [
+        64,
+        65,
+        64,
+        62,
+        62,
+        62,
+        null
+      ],
+      "lat": 28.694443,
+      "lon": 77.073435,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "Families"
+    },
+    {
+      "code": "182",
+      "name": "Community Hall at A, B & C Block Mangolpuri",
+      "type": "RCC building",
+      "capacity": 100,
+      "nights": [
+        34,
+        34,
+        33,
+        33,
+        34,
+        36,
+        null
+      ],
+      "lat": 28.693691,
+      "lon": 77.091889,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "183",
+      "name": "Community Hall at P-1 Block Sultanpuri",
+      "type": "RCC building",
+      "capacity": 25,
+      "nights": [
+        25,
+        26,
+        26,
+        26,
+        25,
+        26,
+        null
+      ],
+      "lat": 28.701434,
+      "lon": 77.083266,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "191",
+      "name": "Kabir Basti near Subzi Mandi Police Station (Women)",
+      "type": "RCC building",
+      "capacity": 100,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.673173,
+      "lon": 77.208936,
+      "quality": "reversed",
+      "district": "North",
+      "purpose": "Recovery Shelter"
+    },
+    {
+      "code": "192",
+      "name": "IFC, Pocket C, Ghazipur",
+      "type": "RCC building",
+      "capacity": 160,
+      "nights": [
+        43,
+        40,
+        40,
+        24,
+        40,
+        41,
+        null
+      ],
+      "lat": 28.61998,
+      "lon": 77.32933,
+      "quality": "reported",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "193",
+      "name": "Sector-22 Rohini Ground Floor",
+      "type": "RCC building",
+      "capacity": 50,
+      "nights": [
+        25,
+        27,
+        26,
+        26,
+        25,
+        26,
+        null
+      ],
+      "lat": 28.714088,
+      "lon": 77.061102,
+      "quality": "reported",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "194",
+      "name": "Dwarka, Sector-3, Phase-III, Second Floor",
+      "type": "RCC building",
+      "capacity": 150,
+      "nights": [
+        43,
+        43,
+        45,
+        44,
+        43,
+        43,
+        null
+      ],
+      "quality": "missing",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "195",
+      "name": "Dwarka, Sector-3, Phase-III, Third Floor (Family)",
+      "type": "RCC building",
+      "capacity": 150,
+      "nights": [
+        34,
+        33,
+        34,
+        34,
+        34,
+        34,
+        null
+      ],
+      "quality": "missing",
+      "district": "South West",
+      "purpose": "Families"
+    },
+    {
+      "code": "196",
+      "name": "Geeta Colony, Ground Floor",
+      "type": "RCC building",
+      "capacity": 104,
+      "nights": [
+        40,
+        39,
+        42,
+        42,
+        40,
+        40,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "197",
+      "name": "Geeta Colony, Third Floor (Family)",
+      "type": "RCC building",
+      "capacity": 104,
+      "nights": [
+        18,
+        17,
+        24,
+        25,
+        25,
+        26,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "Families"
+    },
+    {
+      "code": "198",
+      "name": "Nizamuddin Basti near Hazrat Nizamuddin Dargah (G.F.)",
+      "type": "RCC building",
+      "capacity": 123,
+      "nights": [
+        null,
+        85,
+        81,
+        71,
+        84,
+        83,
+        null
+      ],
+      "lat": 28.591782,
+      "lon": 77.240887,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "019",
+      "name": "Nand Nagari",
+      "type": "Porta Cabin",
+      "capacity": 120,
+      "nights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "quality": "review",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "080",
+      "name": "GTB chowk Near GTB Hospital",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        17,
+        17,
+        16,
+        17,
+        17,
+        null
+      ],
+      "quality": "review",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "081",
+      "name": "Majnu ka Tilla",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        7,
+        8,
+        9,
+        8,
+        8,
+        8,
+        null
+      ],
+      "lat": 28.698347,
+      "lon": 77.224432,
+      "quality": "reversed",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "083",
+      "name": "At Himmat Garh, Ram Leela Ground.",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        14,
+        null
+      ],
+      "lat": 28.643044,
+      "lon": 77.227396,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "084",
+      "name": "Bangla Sahib for Male",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        36,
+        39,
+        36,
+        36,
+        39,
+        36,
+        null
+      ],
+      "lat": 28.62786,
+      "lon": 77.20935,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "085",
+      "name": "Bangla Sahib-1",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        33,
+        34,
+        35,
+        34,
+        36,
+        35,
+        null
+      ],
+      "lat": 28.62769,
+      "lon": 77.20932,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "Women"
+    },
+    {
+      "code": "086",
+      "name": "Lodhi Road near Indian Social Institute",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        16,
+        15,
+        16,
+        16,
+        16,
+        null
+      ],
+      "lat": 28.589552,
+      "lon": 77.22779,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "Women"
+    },
+    {
+      "code": "088",
+      "name": "Nehru Place, Opposite MTNL exchange",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15,
+        null
+      ],
+      "lat": 28.550444,
+      "lon": 77.254564,
+      "quality": "reversed",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "090",
+      "name": "District Centre, Behind Hilton Hotel, Janak puri",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        19,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.62733,
+      "lon": 77.0797,
+      "quality": "reported",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "091",
+      "name": "Safdarjung Near Safdarjang Airport Flyover",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        30,
+        30,
+        32,
+        32,
+        32,
+        null
+      ],
+      "lat": 28.58023,
+      "lon": 77.21135,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "Families"
+    },
+    {
+      "code": "092",
+      "name": "Sabzi Mandi Tilak Nagar TNS 1",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.63911,
+      "lon": 77.09774,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "093",
+      "name": "Hari Nagar, Beri Wala Bagh",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        15,
+        16,
+        16,
+        16,
+        16,
+        null
+      ],
+      "lat": 28.632229,
+      "lon": 77.110546,
+      "quality": "reversed",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "094",
+      "name": "Munirka near Masjid Sec.- 4, R. K. Puram (Ladies)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        9,
+        12,
+        15,
+        16,
+        14,
+        15,
+        null
+      ],
+      "lat": 28.552832,
+      "lon": 77.181011,
+      "quality": "reversed",
+      "district": "New Delhi",
+      "purpose": "Women"
+    },
+    {
+      "code": "095",
+      "name": "Shakarpur (Laxmi Nagar) Near Railway flyover, Akshardham",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        16,
+        16,
+        16,
+        16,
+        16,
+        null
+      ],
+      "lat": 28.62318,
+      "lon": 77.27689,
+      "quality": "reported",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "096",
+      "name": "Mansarover Park-1, Lal Bagh",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        17,
+        17,
+        15,
+        17,
+        17,
+        null
+      ],
+      "lat": 28.674861,
+      "lon": 77.298113,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "098",
+      "name": "Yamuna Bazar Old Bridge",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        24,
+        24,
+        25,
+        24,
+        24,
+        24,
+        null
+      ],
+      "lat": 28.6614,
+      "lon": 77.24495,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "099",
+      "name": "Jama Masjid-1",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        24,
+        25,
+        25,
+        23,
+        24,
+        25,
+        null
+      ],
+      "lat": 28.650719,
+      "lon": 77.236082,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Women"
+    },
+    {
+      "code": "101",
+      "name": "Jama Masjid (ii) Male",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        25,
+        25,
+        25,
+        25,
+        30,
+        25,
+        null
+      ],
+      "lat": 28.651901,
+      "lon": 77.236042,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "104",
+      "name": "Gurudwara Bangla Sahib",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        32,
+        35,
+        37,
+        37,
+        36,
+        37,
+        null
+      ],
+      "lat": 28.62797,
+      "lon": 77.20929,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "106",
+      "name": "Hayaat Hotel, R.K. Puram opp. Fire Station",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        10,
+        10,
+        10,
+        11,
+        15,
+        12,
+        null
+      ],
+      "lat": 28.56884,
+      "lon": 77.18324,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "107",
+      "name": "Okhla Modi Mill behind TATA Indicom",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        17,
+        18,
+        19,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.556879,
+      "lon": 77.268358,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "108",
+      "name": "Kela Godown, Azadpur opp Fortis hospital Shalimar Bagh",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.71139,
+      "lon": 77.16805,
+      "quality": "reported",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "110",
+      "name": "Nilothi Extension near fish market, Near Dwarka",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        19,
+        20,
+        19,
+        20,
+        19,
+        null
+      ],
+      "lat": 28.638825,
+      "lon": 77.061072,
+      "quality": "reversed",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "111",
+      "name": "Chilla Goan dist Centre, Hilton Hotel (Mayur Vihar)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        20,
+        21,
+        20,
+        20,
+        22,
+        null
+      ],
+      "lat": 28.590781,
+      "lon": 77.298382,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "112",
+      "name": "Nasirpur, Near Dwarka",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        15,
+        16,
+        16,
+        16,
+        15,
+        null
+      ],
+      "lat": 28.601882,
+      "lon": 77.092261,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "113",
+      "name": "Jama Masjid ( iii ) Family",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        27,
+        25,
+        25,
+        26,
+        26,
+        25,
+        null
+      ],
+      "lat": 28.651836,
+      "lon": 77.236105,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Families"
+    },
+    {
+      "code": "114",
+      "name": "Jama Masjid-IV",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        16,
+        15,
+        16,
+        15,
+        18,
+        null
+      ],
+      "lat": 28.650581,
+      "lon": 77.236152,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Families"
+    },
+    {
+      "code": "116",
+      "name": "Hanuman Mandir Yamuna Bazar",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        14,
+        15,
+        15,
+        14,
+        14,
+        15,
+        null
+      ],
+      "lat": 28.661018,
+      "lon": 77.237538,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "117",
+      "name": "Raza Bazar, Bangla Sahib",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        31,
+        36,
+        36,
+        37,
+        34,
+        36,
+        null
+      ],
+      "lat": 28.62783,
+      "lon": 77.20916,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "Families"
+    },
+    {
+      "code": "118",
+      "name": "Nangli Khadar, Near Ramchirtr Manas temple Near Mayur vihar",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        19,
+        19,
+        20,
+        19,
+        19,
+        19,
+        null
+      ],
+      "lat": 28.597685,
+      "lon": 77.279299,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "119",
+      "name": "Raja Garden-119",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        null
+      ],
+      "lat": 28.65487,
+      "lon": 77.12451,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "Women"
+    },
+    {
+      "code": "122",
+      "name": "Taimur Nagar, Okhla near Dhobi Ghat",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        29,
+        32,
+        26,
+        30,
+        29,
+        null
+      ],
+      "lat": 28.56782,
+      "lon": 77.29163,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "124",
+      "name": "Wajirpur Industrial Area",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        11,
+        12,
+        12,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.705467,
+      "lon": 77.17437,
+      "quality": "reversed",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "125",
+      "name": "Mansrover Park-2, Lal Bagh",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        17,
+        17,
+        17,
+        17,
+        17,
+        null
+      ],
+      "lat": 28.674891,
+      "lon": 77.298158,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "Women"
+    },
+    {
+      "code": "127",
+      "name": "Kalkaji Mandir",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        11,
+        11,
+        11,
+        14,
+        13,
+        13,
+        null
+      ],
+      "lat": 28.550883,
+      "lon": 77.258526,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "Women"
+    },
+    {
+      "code": "128",
+      "name": "Nehru Place 1, Metro Station",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        45,
+        60,
+        60,
+        65,
+        65,
+        67,
+        null
+      ],
+      "lat": 28.552495,
+      "lon": 77.247669,
+      "quality": "reversed",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "129",
+      "name": "Nehru Place 2, Metro Station",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        16,
+        18,
+        18,
+        18,
+        16,
+        null
+      ],
+      "lat": 28.552486,
+      "lon": 77.247684,
+      "quality": "reversed",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "130",
+      "name": "Geeta Colony, Shamsan Ghat",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        17,
+        16,
+        15,
+        15,
+        16,
+        null
+      ],
+      "lat": 28.65398,
+      "lon": 77.26386,
+      "quality": "reported",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "131",
+      "name": "Akshardham Temple near Metro Station",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        8,
+        8,
+        12,
+        12,
+        8,
+        null
+      ],
+      "lat": 28.620518,
+      "lon": 77.278186,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "Families"
+    },
+    {
+      "code": "132",
+      "name": "Shastri Park (Red Light)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        18,
+        17,
+        18,
+        18,
+        17,
+        null
+      ],
+      "lat": 28.671731,
+      "lon": 77.256058,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "136",
+      "name": "Mori Gate Gole Chakar",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.665389,
+      "lon": 77.2221,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "137",
+      "name": "Raja Garden -II Near Raja Garden Chowk, Opposite City Square Mall.",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14,
+        null
+      ],
+      "lat": 28.65062,
+      "lon": 77.12429,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "Families"
+    },
+    {
+      "code": "138",
+      "name": "Kali Mandir, Sector - 3 Rohini for Men",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        16,
+        15,
+        16,
+        17,
+        18,
+        null
+      ],
+      "lat": 28.69822,
+      "lon": 77.115752,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "141",
+      "name": "Ram Lila Ground Nand Nagri",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        18,
+        18,
+        17,
+        18,
+        18,
+        null
+      ],
+      "quality": "review",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "142",
+      "name": "Opp. Mayur Vihar metro station yamuna khadar",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        38,
+        36,
+        36,
+        33,
+        37,
+        35,
+        null
+      ],
+      "lat": 28.590525,
+      "lon": 77.286173,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "143",
+      "name": "Sector-12, Dwarka",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.592713,
+      "lon": 77.040077,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "144",
+      "name": "Madipur Sajjan Park",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        15,
+        14,
+        15,
+        15,
+        15,
+        15,
+        null
+      ],
+      "lat": 28.66762,
+      "lon": 77.11952,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "145",
+      "name": "Ganesh Nagar near Mother Dairy, Laxmi Nagar",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        18,
+        17,
+        18,
+        18,
+        19,
+        null
+      ],
+      "lat": 28.622172,
+      "lon": 77.28538,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "146",
+      "name": "Panchsheel Garden Shahdra",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        null
+      ],
+      "lat": 28.675757,
+      "lon": 77.279849,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "150",
+      "name": "Nangli Chilla Khadar Village, Near Mayur Vihar",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.590572,
+      "lon": 77.285717,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "160",
+      "name": "Jama Masjid",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        15,
+        16,
+        16,
+        15,
+        14,
+        null
+      ],
+      "lat": 28.651889,
+      "lon": 77.235982,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "161",
+      "name": "Mori Gate Terminal - 1",
+      "type": "Porta Cabin",
+      "capacity": 70,
+      "nights": [
+        13,
+        13,
+        14,
+        14,
+        13,
+        13,
+        null
+      ],
+      "lat": 28.666667,
+      "lon": 77.224903,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "175",
+      "name": "Sabzi Mandi Tilak Nagar TNS-2",
+      "type": "Porta Cabin",
+      "capacity": 70,
+      "nights": [
+        18,
+        17,
+        17,
+        17,
+        18,
+        17,
+        null
+      ],
+      "lat": 28.63902,
+      "lon": 77.09783,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "201",
+      "name": "Shastri Park (Theka) Near Wine Soap",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        17,
+        18,
+        18,
+        18,
+        18,
+        null
+      ],
+      "quality": "review",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "202",
+      "name": "Pushta Usmanpur Opp. Jag Pravesh Hospital (Women)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        19,
+        20,
+        18,
+        19,
+        20,
+        18,
+        null
+      ],
+      "lat": 28.677278,
+      "lon": 77.262199,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "Women"
+    },
+    {
+      "code": "203",
+      "name": "Pusta Usmanpur near DDA Park.",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        18,
+        19,
+        19,
+        20,
+        18,
+        null
+      ],
+      "lat": 28.675827,
+      "lon": 77.259652,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "204",
+      "name": "Chand Cinema Kalyanvas",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        22,
+        20,
+        19,
+        21,
+        22,
+        null
+      ],
+      "lat": 28.61295,
+      "lon": 77.310857,
+      "quality": "reversed",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "205",
+      "name": "Near DLF corner road no - 70 new seemapuri",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        17,
+        17,
+        18,
+        18,
+        17,
+        null
+      ],
+      "quality": "review",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "206",
+      "name": "Kali Mandir, Sec-3, Rohini",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        18,
+        18,
+        18,
+        18,
+        18,
+        null
+      ],
+      "lat": 28.697405,
+      "lon": 77.114823,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "Women"
+    },
+    {
+      "code": "207",
+      "name": "At New Delhi Railway Station near LNJP.",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        14,
+        14,
+        14,
+        13,
+        12,
+        null
+      ],
+      "lat": 28.640329,
+      "lon": 77.232999,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "209",
+      "name": "Jama Masjid-5",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        25,
+        24,
+        24,
+        24,
+        24,
+        25,
+        null
+      ],
+      "lat": 28.651836,
+      "lon": 77.236105,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Families"
+    },
+    {
+      "code": "210",
+      "name": "Mori Gate Terminal - 2",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        14,
+        13,
+        13,
+        13,
+        14,
+        13,
+        null
+      ],
+      "lat": 28.666666,
+      "lon": 77.224844,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "211",
+      "name": "Porta Cabin Idgah Telephone Exchange",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        14,
+        14,
+        15,
+        14,
+        14,
+        12,
+        null
+      ],
+      "lat": 28.654429,
+      "lon": 77.203531,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "212",
+      "name": "Near MAX Hospital Badli Mor",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        13,
+        9,
+        9,
+        9,
+        9,
+        null
+      ],
+      "lat": 28.727522,
+      "lon": 77.15045,
+      "quality": "reversed",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "213",
+      "name": "Badarpur Border Near Toll Plaza",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        10,
+        11,
+        12,
+        15,
+        13,
+        null
+      ],
+      "quality": "review",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "214",
+      "name": "Anand Vihar -1 (Male)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        18,
+        19,
+        18,
+        18,
+        19,
+        18,
+        null
+      ],
+      "lat": 28.643356,
+      "lon": 77.316182,
+      "quality": "reversed",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "215",
+      "name": "Yamuna Bajar Near Hanuman Mandir",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        12,
+        12,
+        11,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.662947,
+      "lon": 77.236902,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "218",
+      "name": "Near Sai Baba Mandir Lodhi road",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        15,
+        15,
+        15,
+        14,
+        16,
+        16,
+        null
+      ],
+      "lat": 28.589472,
+      "lon": 77.227841,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "220",
+      "name": "Munirka near Masjid Sec.- 4, R. K. Puram (Men)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        23,
+        22,
+        21,
+        21,
+        20,
+        19,
+        null
+      ],
+      "lat": 28.553045,
+      "lon": 77.180913,
+      "quality": "reversed",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "221",
+      "name": "At Ram Lila Ground ( Himmat Garh).",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        14,
+        16,
+        17,
+        16,
+        14,
+        null
+      ],
+      "lat": 28.643333,
+      "lon": 77.227192,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "222",
+      "name": "Sabzi Mandi Tilak Nagar TNS-3",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        null
+      ],
+      "lat": 28.63913,
+      "lon": 77.09788,
+      "quality": "reported",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "223",
+      "name": "Near Britainia Chowk",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        10,
+        10,
+        12,
+        10,
+        12,
+        10,
+        null
+      ],
+      "lat": 28.683319,
+      "lon": 77.147746,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "224",
+      "name": "Uttam Nagar East",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        null
+      ],
+      "lat": 28.628297,
+      "lon": 77.074844,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "225",
+      "name": "Pusta Ushmanpur opp. Jag Pravesh Hospital",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        19,
+        19,
+        19,
+        19,
+        18,
+        19,
+        null
+      ],
+      "lat": 28.677285,
+      "lon": 77.262079,
+      "quality": "reversed",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "226",
+      "name": "Near Britainia Chowk",
+      "type": "Porta Cabin",
+      "capacity": 70,
+      "nights": [
+        65,
+        67,
+        54,
+        56,
+        54,
+        54,
+        null
+      ],
+      "lat": 28.68317,
+      "lon": 77.147692,
+      "quality": "reversed",
+      "district": "North West",
+      "purpose": "Families"
+    },
+    {
+      "code": "228",
+      "name": "Behind Hanuman Mandir",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        10,
+        11,
+        12,
+        10,
+        11,
+        12,
+        null
+      ],
+      "lat": 28.66109,
+      "lon": 77.237417,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "229",
+      "name": "Sector-10, Dwarka",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        16,
+        16,
+        15,
+        16,
+        16,
+        16,
+        null
+      ],
+      "lat": 28.608408,
+      "lon": 77.052079,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "230",
+      "name": "Dhouli Piao, Vikaspuri",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "lat": 28.628338,
+      "lon": 77.074912,
+      "quality": "reversed",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "233",
+      "name": "Bangla Sahib Gurudwara Site-5",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        36,
+        34,
+        37,
+        34,
+        36,
+        36,
+        null
+      ],
+      "lat": 28.62767,
+      "lon": 77.20966,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "Families"
+    },
+    {
+      "code": "234",
+      "name": "Bangla Sahib Gurudwara Site-6",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        35,
+        35,
+        35,
+        39,
+        34,
+        35,
+        null
+      ],
+      "lat": 28.62741,
+      "lon": 77.20942,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "Women"
+    },
+    {
+      "code": "236",
+      "name": "Sarai Kale Khan Near Bus Terminal Pota Cabin No. 2 (Parking Side)",
+      "type": "Porta Cabin",
+      "capacity": 180,
+      "nights": [
+        null,
+        105,
+        104,
+        103,
+        103,
+        104,
+        null
+      ],
+      "lat": 28.588172,
+      "lon": 77.256288,
+      "quality": "reversed",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "237",
+      "name": "Leprosy colony Siriniwaspuri (3 Nos Cabins)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        null
+      ],
+      "lat": 28.56274,
+      "lon": 77.25122,
+      "quality": "reported",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "238",
+      "name": "Opp. Chattarpur Mandir (4 Nos Cabins)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        17,
+        16,
+        16,
+        16,
+        16,
+        15,
+        null
+      ],
+      "lat": 28.508438,
+      "lon": 77.18536,
+      "quality": "reversed",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "242",
+      "name": "Anand Vihar -2 (Female)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        19,
+        19,
+        20,
+        18,
+        19,
+        19,
+        null
+      ],
+      "lat": 28.643364,
+      "lon": 77.316199,
+      "quality": "reversed",
+      "district": "Shahdara",
+      "purpose": "Women"
+    },
+    {
+      "code": "243",
+      "name": "Geeta Ghat-1 Yamuna Bank Near Monestory Ring Road",
+      "type": "Porta Cabin",
+      "capacity": 210,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.675983,
+      "lon": 77.2315,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "Recovery Shelter"
+    },
+    {
+      "code": "244",
+      "name": "Geeta Ghat-2 Yamuna Bank Near Monestory Ring Road",
+      "type": "Porta Cabin",
+      "capacity": 210,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.675955,
+      "lon": 77.231455,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "245",
+      "name": "Munirka (Family)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        20,
+        20,
+        20,
+        21,
+        20,
+        null
+      ],
+      "lat": 28.553083,
+      "lon": 77.180912,
+      "quality": "reversed",
+      "district": "New Delhi",
+      "purpose": "Families"
+    },
+    {
+      "code": "246",
+      "name": "Jasola Opposite Church",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        28,
+        29,
+        28,
+        27,
+        29,
+        null
+      ],
+      "lat": 28.547834,
+      "lon": 77.288453,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "248",
+      "name": "Sabzi Mandi Tilak Nagar TNS-4",
+      "type": "Porta Cabin",
+      "capacity": 70,
+      "nights": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35,
+        null
+      ],
+      "quality": "review",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "249",
+      "name": "Sarai Kale Khan in Parking, Double Storey at Ground Floor (Recovery Shelter)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        19,
+        19,
+        19,
+        19,
+        19,
+        null
+      ],
+      "lat": 28.58813,
+      "lon": 77.2563,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "Recovery Shelter"
+    },
+    {
+      "code": "250",
+      "name": "Sarai Kale Khan in Parking",
+      "type": "Porta Cabin",
+      "capacity": 150,
+      "nights": [
+        null,
+        66,
+        61,
+        58,
+        63,
+        60,
+        null
+      ],
+      "lat": 28.58813,
+      "lon": 77.2563,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "251",
+      "name": "Sarai Kale Khan in Parking, Double Storey at 1st Floor",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        31,
+        35,
+        35,
+        36,
+        32,
+        null
+      ],
+      "lat": 28.58813,
+      "lon": 77.2563,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "252",
+      "name": "Porta Cabin-1, Dangal Maidan Parking near Town Hall Chandni Chowk.",
+      "type": "Porta Cabin",
+      "capacity": 100,
+      "nights": [
+        22,
+        23,
+        21,
+        23,
+        23,
+        23,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "253",
+      "name": "Porta Cabin-2, Dangal Maidan Parking near Town Hall Chandni Chowk.",
+      "type": "Porta Cabin",
+      "capacity": 130,
+      "nights": [
+        25,
+        24,
+        25,
+        25,
+        24,
+        24,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "254",
+      "name": "Sarai Kale Khan in Parking (Family)",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        null,
+        47,
+        47,
+        47,
+        47,
+        48,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "255",
+      "name": "Sarai Kale Khan in Parking (Family)",
+      "type": "Porta Cabin",
+      "capacity": 100,
+      "nights": [
+        null,
+        75,
+        80,
+        85,
+        85,
+        84,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "258",
+      "name": "Sector 9, Dwarka",
+      "type": "Porta Cabin",
+      "capacity": 50,
+      "nights": [
+        20,
+        22,
+        20,
+        20,
+        20,
+        20,
+        null
+      ],
+      "quality": "invalid",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "259",
+      "name": "Nangloi Railway Station, Nangloi Phase-II",
+      "type": "Porta Cabin",
+      "capacity": 100,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "701",
+      "name": "Dwarka Sector-3 Phase-III Ground Floor",
+      "type": "Special Drive",
+      "capacity": 150,
+      "nights": [
+        43,
+        42,
+        43,
+        45,
+        42,
+        42,
+        null
+      ],
+      "quality": "missing",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "702",
+      "name": "Dwarka Sector-3 Phase-III First Floor",
+      "type": "Special Drive",
+      "capacity": 150,
+      "nights": [
+        42,
+        41,
+        41,
+        42,
+        41,
+        41,
+        null
+      ],
+      "quality": "missing",
+      "district": "South West",
+      "purpose": "General"
+    },
+    {
+      "code": "703",
+      "name": "Geeta Colony First Floor",
+      "type": "Special Drive",
+      "capacity": 104,
+      "nights": [
+        39,
+        40,
+        37,
+        38,
+        39,
+        39,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "704",
+      "name": "Geeta Colony Second Floor",
+      "type": "Special Drive",
+      "capacity": 104,
+      "nights": [
+        37,
+        38,
+        35,
+        40,
+        42,
+        42,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "730",
+      "name": "Rohini Avantika Sector 1 First Floor",
+      "type": "Special Drive",
+      "capacity": 50,
+      "nights": [
+        33,
+        34,
+        31,
+        32,
+        33,
+        32,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "731",
+      "name": "Rohini Avantika Sector 1 Second Floor",
+      "type": "Special Drive",
+      "capacity": 50,
+      "nights": [
+        27,
+        28,
+        27,
+        27,
+        27,
+        27,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "732",
+      "name": "Rohini Avantika Sector 1 Third Floor",
+      "type": "Special Drive",
+      "capacity": 50,
+      "nights": [
+        22,
+        23,
+        22,
+        21,
+        20,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "733",
+      "name": "Sector-22 Rohini First Floor",
+      "type": "Special Drive",
+      "capacity": 50,
+      "nights": [
+        28,
+        24,
+        26,
+        24,
+        25,
+        25,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "734",
+      "name": "Sector-22 Rohini Second Floor",
+      "type": "Special Drive",
+      "capacity": 50,
+      "nights": [
+        22,
+        19,
+        21,
+        20,
+        22,
+        23,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "735",
+      "name": "Sector-22 Rohini Third Floor",
+      "type": "Special Drive",
+      "capacity": 50,
+      "nights": [
+        15,
+        12,
+        13,
+        13,
+        13,
+        12,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "626",
+      "name": "Haj Manzil, Asaf Ali Road (Basement & Ground Floor).",
+      "type": "Temporary Building",
+      "capacity": 230,
+      "nights": [
+        75,
+        73,
+        75,
+        75,
+        75,
+        75,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "628",
+      "name": "Community Hall at Parda Bagh (Ground Floor).",
+      "type": "Temporary Building",
+      "capacity": 30,
+      "nights": [
+        47,
+        45,
+        47,
+        47,
+        46,
+        46,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "629",
+      "name": "Community Hall at 759/Ward-I, Chabi Ganj (1st & 2nd Floor).",
+      "type": "Temporary Building",
+      "capacity": 100,
+      "nights": [
+        28,
+        29,
+        28,
+        27,
+        29,
+        29,
+        null
+      ],
+      "lat": 28.664884,
+      "lon": 77.227893,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "630",
+      "name": "CFC at Phool Mandi (1st & 2nd Floor).",
+      "type": "Temporary Building",
+      "capacity": 100,
+      "nights": [
+        13,
+        12,
+        12,
+        12,
+        13,
+        13,
+        null
+      ],
+      "quality": "review",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "756",
+      "name": "Aruna colony Majnu ka Tilla First Floor",
+      "type": "Temporary Building",
+      "capacity": 50,
+      "nights": [
+        16,
+        12,
+        12,
+        16,
+        11,
+        14,
+        null
+      ],
+      "lat": 28.69895,
+      "lon": 77.22536,
+      "quality": "reported",
+      "district": "North",
+      "purpose": "General"
+    },
+    {
+      "code": "757",
+      "name": "A-Block Motia Khan First Floor",
+      "type": "Temporary Building",
+      "capacity": 30,
+      "nights": [
+        17,
+        18,
+        18,
+        17,
+        17,
+        17,
+        null
+      ],
+      "lat": 28.647553,
+      "lon": 77.210047,
+      "quality": "reversed",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "758",
+      "name": "Sarai Basti Ground Floor",
+      "type": "Temporary Building",
+      "capacity": 40,
+      "nights": [
+        11,
+        10,
+        13,
+        12,
+        12,
+        14,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "501",
+      "name": "AIIMS near Footover Bridge Gate No.3, Opposite Side",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        14,
+        25,
+        23,
+        22,
+        24,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "502",
+      "name": "Sarai Kale Khan Parking Side near NS 662 - 1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        12,
+        null,
+        15,
+        18,
+        13,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "505",
+      "name": "Raja Garden under flyover 1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "purpose": "General"
+    },
+    {
+      "code": "507",
+      "name": "Nehru Place DDA Park near Flyover",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        6,
+        7,
+        9,
+        7,
+        7,
+        null
+      ],
+      "quality": "missing",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "509",
+      "name": "Okhla Mandi-1 opposite Modi Flour Mill",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        7,
+        7,
+        6,
+        10,
+        10,
+        null
+      ],
+      "quality": "invalid",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "520",
+      "name": "Deepali Chowk Rohini",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.704574,
+      "lon": 77.130588,
+      "quality": "reported",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "536",
+      "name": "AIIMS Behind Hanger",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.5651,
+      "lon": 77.21348,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "539",
+      "name": "Nizamuddin near Flyover Tikona Park-1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        15,
+        18,
+        18,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "540",
+      "name": "Jama Masjid Meena Bazar 1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.652065,
+      "lon": 77.236023,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "Families"
+    },
+    {
+      "code": "544",
+      "name": "Britannia Chowk near NS 223",
+      "type": "Tent",
+      "capacity": 10,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "Families"
+    },
+    {
+      "code": "546",
+      "name": "Bangla Sahib Gurudwara 1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        13,
+        13,
+        17,
+        16,
+        16,
+        18,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "547",
+      "name": "Bangla Sahib Gurudwara 2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        9,
+        14,
+        14,
+        20,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "550",
+      "name": "AIIMS near Footover Bridge, Gate No.3 (Opposite Side)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        18,
+        26,
+        19,
+        21,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "555",
+      "name": "Old Yamuna Bridge (Iron Brigde) behind NS 98",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        19,
+        19,
+        20,
+        19,
+        20,
+        19,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "557",
+      "name": "Nizamuddin near Flyover Tikona Park-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        15,
+        19,
+        17,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "564",
+      "name": "GTB Hospital-1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "571",
+      "name": "Bangla Sahib Gurudwara 7",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        5,
+        3,
+        12,
+        14,
+        16,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "574",
+      "name": "AIIMS near Metro Station Gate No.2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.566572,
+      "lon": 77.207988,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "575",
+      "name": "AIIMS Gate No.4 - 1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        21,
+        8,
+        23,
+        24,
+        20,
+        null
+      ],
+      "lat": 28.563815,
+      "lon": 77.207749,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "576",
+      "name": "Jama Masjid Meena Bazar 2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "579",
+      "name": "AIIMS near Metro Station Gate No.4",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        20,
+        21,
+        25,
+        25,
+        23,
+        null
+      ],
+      "lat": 28.563832,
+      "lon": 77.207777,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "581",
+      "name": "Lal Bahadur Shastri Hospital, Khichripur",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        14,
+        12,
+        11,
+        15,
+        14,
+        16,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "582",
+      "name": "Sarai Kale Khan (Parking Side)-1 near NS 662 - 2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        17,
+        15,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "584",
+      "name": "AIIMS Metro Gate No.2",
+      "type": "Tent",
+      "capacity": 30,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "588",
+      "name": "GTB Hospital-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "591",
+      "name": "Welcome-1 near Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "600",
+      "name": "AIIMS near Footover Bridge, Gate No. 3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        20,
+        null,
+        25,
+        19,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "601",
+      "name": "AIIMS near Footover Bridge, Gate No.3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        26,
+        19,
+        17,
+        19,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "605",
+      "name": "Bangla Sahib Gurudwara 8",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        20,
+        15,
+        20,
+        6,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "608",
+      "name": "AIIMS Safdarjung Road Side outside Raj Griha Vishram Sadan, Gate No. 5",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi"
+    },
+    {
+      "code": "609",
+      "name": "Asif Ali Road Plot No.1 & 2 Police Station",
+      "type": "Tent",
+      "capacity": 30,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lat": 28.64549,
+      "lon": 77.22488,
+      "quality": "reported",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "614",
+      "name": "Sant Nagar near Red Light",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        12,
+        19,
+        17,
+        15,
+        16,
+        18,
+        null
+      ],
+      "lat": 28.55094,
+      "lon": 77.25849,
+      "quality": "reported",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "616",
+      "name": "Lalita Park near Flyover DM Office East Pusta Road Geeta Colony",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        12,
+        13,
+        12,
+        10,
+        15,
+        15,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "618",
+      "name": "Delhi Police Apartment Noida Link Road",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        14,
+        10,
+        10,
+        11,
+        13,
+        13,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "619",
+      "name": "AIIMS near Gate No.3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "620",
+      "name": "AIIMS near Gate No.3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "621",
+      "name": "AIIMS near HANGER (Behind Hanger)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "622",
+      "name": "AIIMS near Footover Bridge Gate No.3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "635",
+      "name": "Munirka Near R.K. Puram SEC.3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "637",
+      "name": "LNJP Hospital",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "638",
+      "name": "Noida Link Road Mayur Vihar Phase-I",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        13,
+        14,
+        13,
+        13,
+        12,
+        15,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "639",
+      "name": "IIT Flyover East",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South"
+    },
+    {
+      "code": "640",
+      "name": "Geeta Colony, Shamshan Ghat",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        12,
+        15,
+        14,
+        11,
+        12,
+        15,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "641",
+      "name": "Ganesh Nagar",
+      "type": "Tent",
+      "capacity": 10,
+      "nights": [
+        14,
+        7,
+        6,
+        7,
+        7,
+        7,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "642",
+      "name": "Chand Cinema",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "644",
+      "name": "Avantika Rohini",
+      "type": "Tent",
+      "capacity": 10,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "650",
+      "name": "Parda Bagh",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "652",
+      "name": "Kali Mandir Sector-3 Rohini.",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West"
+    },
+    {
+      "code": "653",
+      "name": "Kali Mandir Sector-3 Rohini.",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "655",
+      "name": "D-4 Sultanpuri BVK Courtyard NS-72",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "656",
+      "name": "Ramleela Maidan Jalebi Chowk Sultanpuri Mazra.",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "657",
+      "name": "A Block Sultanpuri Courtyard NS 181",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "661",
+      "name": "Nizamuddin near Flyover Tikona Park-3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        20,
+        5,
+        7,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "662",
+      "name": "Sarai Kale Khan Parking Side Hanger.",
+      "type": "Tent",
+      "capacity": 60,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "664",
+      "name": "Raja Garden under flyover 2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "667",
+      "name": "Bangla Sahib Gurudwara 3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        7,
+        20,
+        18,
+        18,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi"
+    },
+    {
+      "code": "668",
+      "name": "Bangla Sahib Gurudwara 4",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        4,
+        15,
+        16,
+        20,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "669",
+      "name": "Nizamuddin near Flyover Tikona Park-4",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        7,
+        20,
+        6,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "Families"
+    },
+    {
+      "code": "671",
+      "name": "Chatterpur NS 238",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        0,
+        2,
+        3,
+        4,
+        4,
+        null
+      ],
+      "quality": "missing",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "672",
+      "name": "Kalkaji Mandir 1",
+      "type": "Tent",
+      "capacity": 40,
+      "nights": [
+        null,
+        6,
+        6,
+        10,
+        7,
+        10,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "673",
+      "name": "Kalkaji Mandir 2 near Kalkaji Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        7,
+        7,
+        7,
+        8,
+        8,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "674",
+      "name": "Modi Floor Mill-1 near T.C.S under flyover Mathura Road",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        8,
+        9,
+        8,
+        9,
+        10,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "675",
+      "name": "Okhla Mandi-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        8,
+        null,
+        null,
+        11,
+        10,
+        null
+      ],
+      "quality": "missing",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "676",
+      "name": "Lodhi Road-1 Footover Bridge Sai Baba Temple",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        18,
+        16,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "679",
+      "name": "Mori Gate Terminal Khoa Mandi near NS 210",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        8,
+        null,
+        13,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "681",
+      "name": "Asaf Ali Road Opposite Delhi Stock Exchange",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "685",
+      "name": "Jama Masjid, Meena Bazar (Hanger)",
+      "type": "Tent",
+      "capacity": 60,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "687",
+      "name": "A B & C Block Mangolpuri",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "691",
+      "name": "Anand Vihar, ISBT",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "693",
+      "name": "Delhi Gate 1 Asaf Ali Road (Stock Exchange)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "695",
+      "name": "Bangla Sahib Gurudwara 5",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        8,
+        15,
+        13,
+        20,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "696",
+      "name": "Bangla Sahib Gurudwara 6",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        10,
+        11,
+        20,
+        20,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "697",
+      "name": "Sant Nagar",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        15,
+        20,
+        20,
+        20,
+        15,
+        16,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "698",
+      "name": "Nehru Place DDA Park",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        5,
+        5,
+        8,
+        6,
+        6,
+        null
+      ],
+      "quality": "missing",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "705",
+      "name": "Bikaji Kama Place Opposite Hayat Hotel",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        10,
+        11,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "706",
+      "name": "R. K. Puram Near Hayat Hotel",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        13,
+        16,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "707",
+      "name": "Old Yamuna Bridge 2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        16,
+        18,
+        22,
+        21,
+        22,
+        21,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "708",
+      "name": "Pandav Nagar",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        11,
+        12,
+        15,
+        15,
+        15,
+        16,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "709",
+      "name": "Badarpur near Girl School (NTPC)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "710",
+      "name": "IHBAS Mental Hospital-1 near GTB Hospital",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "711",
+      "name": "Mayur Vihar Phase-I near Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        15,
+        10,
+        16,
+        13,
+        15,
+        12,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "712",
+      "name": "R.K. Puram Sector 12 near Vasant Vihar",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        8,
+        9,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "713",
+      "name": "Old Yamuna Bridge 3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        18,
+        19,
+        21,
+        20,
+        19,
+        20,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "714",
+      "name": "Old Yamuna Bridge 4",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        17,
+        19,
+        20,
+        20,
+        21,
+        21,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "717",
+      "name": "Holiday Inn Hotel Mayur Vihar",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        10,
+        15,
+        15,
+        12,
+        13,
+        14,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "722",
+      "name": "Badarpur MCD Toll Plaza near NS 213",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "727",
+      "name": "R.K. Puram Sector 12 near Auxilium Convent School",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        17,
+        15,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "728",
+      "name": "Lodhi Road-2 near Bus Stop Sai Baba Temple",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        16,
+        16,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "736",
+      "name": "Kalkaji Mandir 3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        6,
+        3,
+        3,
+        3,
+        10,
+        9,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "739",
+      "name": "Modi Floor Mill-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        8,
+        6,
+        6,
+        10,
+        9,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "740",
+      "name": "Okhla Mandi-3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        7,
+        13,
+        13,
+        12,
+        13,
+        null
+      ],
+      "quality": "missing",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "741",
+      "name": "AIIMS near Yusuf Sarai",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        15,
+        17,
+        18,
+        18,
+        18,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "742",
+      "name": "Lodhi Road-3 near Sai Baba Mandir",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        15,
+        17,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "743",
+      "name": "Nizamuddin near Flyover Tikona Park-5",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        13,
+        13,
+        13,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "744",
+      "name": "Welcome-4",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "745",
+      "name": "Chacha Nehru Hospital near Geeta Colony Flyover",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        15,
+        10,
+        13,
+        15,
+        11,
+        17,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "746",
+      "name": "Chacha Nehru Hospital near Petrol Pump",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        14,
+        16,
+        16,
+        10,
+        16,
+        11,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "Families"
+    },
+    {
+      "code": "747",
+      "name": "Under DND Flyover Mayur Vihar",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        11,
+        15,
+        14,
+        17,
+        15,
+        16,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "748",
+      "name": "IHBAS Mental Hospital-2 near GTB Hospital",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "752",
+      "name": "B Block Mangolpuri",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "754",
+      "name": "Keshav Puram near Britannia Chowk",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "755",
+      "name": "Britannia Chowk near NS 226",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "759",
+      "name": "Welcome-5",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "761",
+      "name": "Gulabi Bagh 1 near Pratap Nagar Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "762",
+      "name": "Gulabi Bagh 2 near Pratap Nagar Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "764",
+      "name": "Rohini Sector 5 near Rithala Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "765",
+      "name": "Rohini Sector 22 near Amar Vihar Thana",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North West",
+      "purpose": "General"
+    },
+    {
+      "code": "771",
+      "name": "Lodhi Road-4 near Sai Baba Mandir",
+      "type": "Tent",
+      "capacity": 10,
+      "nights": [
+        null,
+        null,
+        null,
+        16,
+        17,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "773",
+      "name": "AIIMS Gate No.3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "774",
+      "name": "GTB Hospital-3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "775",
+      "name": "IHBAS Mental Hospital-3 near GTB Hospital",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Shahdara",
+      "purpose": "General"
+    },
+    {
+      "code": "776",
+      "name": "Welcome-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "777",
+      "name": "Welcome-3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "North East",
+      "purpose": "General"
+    },
+    {
+      "code": "778",
+      "name": "Shivaji Park-1 Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "779",
+      "name": "Shivaji Park-2 near Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "East",
+      "purpose": "General"
+    },
+    {
+      "code": "780",
+      "name": "Madipur-2 near Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "781",
+      "name": "Madipur-3 near Metro Station",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "783",
+      "name": "Sarai Kale Khan Parking Side - 3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "South East",
+      "purpose": "General"
+    },
+    {
+      "code": "784",
+      "name": "AIIMS Gate No.4 - 2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        23,
+        24,
+        null,
+        23,
+        21,
+        null
+      ],
+      "lat": 28.563815,
+      "lon": 77.207749,
+      "quality": "reported",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "785",
+      "name": "Old Hanuman Mandir-1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "786",
+      "name": "Old Hanuman Mandir-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "787",
+      "name": "Old Hanuman Mandir-3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "788",
+      "name": "GB Pant Hospital-1 near Gate No.9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "789",
+      "name": "GB Pant Hospital-2 near Gate No.9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "790",
+      "name": "GB Pant Hospital-3 near Gate No.9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "purpose": "General"
+    },
+    {
+      "code": "791",
+      "name": "GB Pant Hospital-4 near Gate No.9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "Central",
+      "purpose": "General"
+    },
+    {
+      "code": "792",
+      "name": "AIIMS Gate No.9 Opposite Safdarjung Hospital sports injury centre-10",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        13,
+        22,
+        11,
+        18,
+        14,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "793",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        13,
+        16,
+        11,
+        22,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "794",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        17,
+        25,
+        26,
+        22,
+        23,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "795",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        15,
+        22,
+        28,
+        25,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "796",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-4",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        9,
+        19,
+        null,
+        16,
+        24,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "797",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-5",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        10,
+        25,
+        18,
+        16,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "798",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-6",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        23,
+        null,
+        18,
+        19,
+        20,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "799",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-7",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        16,
+        28,
+        19,
+        18,
+        22,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "800",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-8",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        10,
+        27,
+        21,
+        16,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "812",
+      "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        12,
+        null,
+        20,
+        20,
+        17,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "813",
+      "name": "RML Hospital near Gate No.6 (Tent-1)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        27,
+        26,
+        24,
+        25,
+        24,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "814",
+      "name": "RML Hospital near Gate No.6 (Tent-2)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        12,
+        15,
+        16,
+        18,
+        17,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "815",
+      "name": "RML Hospital near Gate No.6 (Tent-3)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        16,
+        16,
+        11,
+        19,
+        13,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "816",
+      "name": "RML Hospital near Gate No.6 (Tent-4)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        8,
+        10,
+        13,
+        18,
+        15,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "817",
+      "name": "RML Hospital near Gate No.6 (Tent-5)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        7,
+        13,
+        16,
+        15,
+        12,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "818",
+      "name": "RML Hospital near Gate No.6 (Tent-6)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        10,
+        10,
+        13,
+        13,
+        15,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "819",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-1)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "820",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-2)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        10,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "821",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-3)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "822",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-4)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "823",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-5)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "824",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-6)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "825",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-7)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "826",
+      "name": "Lady Hardinge Hospital near Gate No.1 (Tent-8)",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "827",
+      "name": "Raja Garden under flyover 3",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "West",
+      "purpose": "General"
+    },
+    {
+      "code": "828",
+      "name": "Nehru Place near Bus Stand-1",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "829",
+      "name": "Nehru Place near Bus Stand-2",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "830",
+      "name": "Nehru Place near Bus Stand-3",
+      "type": "Tent",
+      "capacity": 10,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "South",
+      "purpose": "General"
+    },
+    {
+      "code": "831",
+      "name": "Subway at AIIMS Safdarjung",
+      "type": "Tent",
+      "capacity": null,
+      "nights": [
+        null,
+        175,
+        210,
+        205,
+        230,
+        224,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "845",
+      "name": "Safdarjung Sports Injury Centre-11",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        24,
+        20,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "846",
+      "name": "Safdarjung Sports Injury Centre-12",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        18,
+        null,
+        20,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "847",
+      "name": "Safdarjung Sports Injury Centre-13",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        27,
+        22,
+        20,
+        17,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "848",
+      "name": "Safdarjung Sports Injury Centre-14",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        19,
+        19,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "849",
+      "name": "Safdarjung Sports Injury Centre-15",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        20,
+        15,
+        21,
+        20,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "850",
+      "name": "Safdarjung Sports Injury Centre-16",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        17,
+        17,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "851",
+      "name": "AIIMS Gate No. 4 - 5",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        23,
+        22,
+        25,
+        26,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "852",
+      "name": "AIIMS Gate No. 4 - 6",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        26,
+        null,
+        19,
+        19,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "853",
+      "name": "AIIMS Gate No. 4 - 7",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        21,
+        25,
+        25,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "854",
+      "name": "AIIMS Gate No. 4 - 8",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        15,
+        17,
+        23,
+        25,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "855",
+      "name": "AIIMS Gate No. 4 - 9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        18,
+        21,
+        20,
+        26,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "856",
+      "name": "AIIMS Gate No. 4 - 10",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        16,
+        23,
+        26,
+        23,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "857",
+      "name": "Welcome - 6",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "858",
+      "name": "RML Hospital - 7",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        8,
+        13,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "859",
+      "name": "RML Hospital - 8",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        9,
+        14,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "860",
+      "name": "RML Hospital - 9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        11,
+        12,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "861",
+      "name": "Lady Hardinge - 9",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "862",
+      "name": "Lady Hardinge - 10",
+      "type": "Tent",
+      "capacity": 20,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "832",
+      "name": "Kidwai Nagar Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 30,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "invalid",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "833",
+      "name": "Laxmi Bai Nagar Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 50,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "834",
+      "name": "Moti Bagh Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 80,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "835",
+      "name": "Mandir Marg Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 30,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "836",
+      "name": "Kaka Nagar Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 70,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "837",
+      "name": "Bapu Dham Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 50,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "838",
+      "name": "Khan Market Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 46,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "839",
+      "name": "Lodhi Road Community Hall NDMC",
+      "type": "Summer Shelters",
+      "capacity": 55,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "840",
+      "name": "Green Park Community Hall MCD",
+      "type": "Summer Shelters",
+      "capacity": 50,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "841",
+      "name": "Primary Co. Ed School Green Park School MCD",
+      "type": "Summer Shelters",
+      "capacity": 25,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "842",
+      "name": "Primary Co. Ed School Arjun Nagar School MCD",
+      "type": "Summer Shelters",
+      "capacity": 35,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "843",
+      "name": "Primary Co. Ed School Gautam Nagar School MCD",
+      "type": "Summer Shelters",
+      "capacity": 40,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    },
+    {
+      "code": "844",
+      "name": "Primary Co. Ed School Humayunpur School MCD",
+      "type": "Summer Shelters",
+      "capacity": 25,
+      "nights": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quality": "missing",
+      "district": "New Delhi",
+      "purpose": "General"
+    }
+  ]
+}
