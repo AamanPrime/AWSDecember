@@ -1,0 +1,170 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Panaah simulation API, optional public web demo and scheduled expiry
+
+Parameters:
+  PublicDemo:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: Serve the public fictional demo from a separate HTTPS endpoint
+
+Conditions:
+  PublishDemo: !Equals [!Ref PublicDemo, 'true']
+
+Globals:
+  Function:
+    Runtime: provided.al2023
+    Handler: bootstrap
+    Architectures: [arm64]
+    MemorySize: 256
+    Environment:
+      Variables:
+        SHIFT_TABLE: !Ref Shifts
+
+Resources:
+  Shifts:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - {AttributeName: id, AttributeType: S}
+        - {AttributeName: queue, AttributeType: S}
+        - {AttributeName: due, AttributeType: N}
+      KeySchema:
+        - {AttributeName: id, KeyType: HASH}
+      GlobalSecondaryIndexes:
+        - IndexName: ByDeadline
+          KeySchema:
+            - {AttributeName: queue, KeyType: HASH}
+            - {AttributeName: due, KeyType: RANGE}
+          Projection:
+            ProjectionType: KEYS_ONLY
+      TimeToLiveSpecification:
+        AttributeName: purgeAt
+        Enabled: true
+
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  PanaahApi:
+    Type: AWS::Serverless::Function
+    Metadata: {BuildMethod: makefile}
+    Properties:
+      CodeUri: ../api/
+      Timeout: 15
+      Environment:
+        Variables:
+          PUBLIC_API_ID: !If [PublishDemo, !Ref DemoGateway, '']
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt Shifts.Arn
+      Events:
+        Requests:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+            Method: ANY
+            Path: /api/v1/{proxy+}
+            PayloadFormatVersion: '2.0'
+
+  # The opt-in browser endpoint is separate from the IAM-signed API.
+  DemoGateway:
+    Type: AWS::ApiGatewayV2::Api
+    Condition: PublishDemo
+    Properties:
+      Name: !Sub '${AWS::StackName}-web'
+      ProtocolType: HTTP
+
+  DemoIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Condition: PublishDemo
+    Properties:
+      ApiId: !Ref DemoGateway
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt PanaahApi.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 16000
+
+  DemoRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Condition: PublishDemo
+    Properties:
+      ApiId: !Ref DemoGateway
+      RouteKey: $default
+      Target: !Sub 'integrations/${DemoIntegration}'
+
+  DemoInvoke:
+    Type: AWS::Lambda::Permission
+    Condition: PublishDemo
+    Properties:
+      FunctionName: !Ref PanaahApi
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${DemoGateway}/*'
+
+  DemoStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Condition: PublishDemo
+    DependsOn: [DemoRoute, DemoInvoke]
+    Properties:
+      ApiId: !Ref DemoGateway
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 30
+        ThrottlingRateLimit: 10
+
+  PanaahExpiry:
+    Type: AWS::Serverless::Function
+    Metadata: {BuildMethod: makefile}
+    Properties:
+      CodeUri: ../api/
+      Timeout: 45
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:PutItem]
+              Resource: !GetAtt Shifts.Arn
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !Sub '${Shifts.Arn}/index/ByDeadline'
+      Events:
+        Deadlines:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: rate(1 minute)
+            FlexibleTimeWindow:
+              Mode: 'OFF'
+            RetryPolicy:
+              MaximumRetryAttempts: 1
+              MaximumEventAgeInSeconds: 120
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${PanaahApi}'
+      RetentionInDays: 7
+
+  ExpiryLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${PanaahExpiry}'
+      RetentionInDays: 7
+
+Outputs:
+  DemoUrl:
+    Condition: PublishDemo
+    Value: !GetAtt DemoGateway.ApiEndpoint
+  ApiBase:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}/api/v1'
