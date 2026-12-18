@@ -1,0 +1,4 @@
+beautifulsoup4==4.14.3
+mapbox-vector-tile==2.3.0
+Pillow==13.0.0
+requests==2.32.5
