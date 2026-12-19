@@ -45,6 +45,7 @@ test('withdrawal opens a backup; cancel and reset', async ({ page }) => {
   await page.bringToFront()
   await page.getByText('Choose backup').click()
   await expect(page.locator('.picked')).not.toContainText('Garden Hall')
+  await expect(page.locator('.planner-open')).toHaveCount(0)
   await request(page)
   await expect(page.getByRole('heading', { name: 'PN-001' })).toBeVisible()
   await page.getByText('Cancel request').click()

@@ -1,4 +1,4 @@
-permit(principal is Volunteer, action in [Action::"ask", Action::"cancel", Action::"help"],
+permit(principal is Volunteer, action in [Action::"ask", Action::"cancel", Action::"help", Action::"advise"],
        resource is Shift) when { context.own };
 
 permit(principal is Caretaker, action in [Action::"update", Action::"withdraw", Action::"decline", Action::"arrive"],

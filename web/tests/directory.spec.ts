@@ -4,6 +4,7 @@ test('the directory and handoff use separate datasets', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Delhi directory 383' }).click()
   await expect(page.locator('.directory-summary')).toContainText('172 mapped · 211 list only')
+  await expect(page.locator('.planner-open')).toHaveCount(0)
   const count = await page
     .locator('.directory-city')
     .evaluate((el) =>

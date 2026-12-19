@@ -62,6 +62,7 @@ def invoke(function, event):
             "AWS_SECRET_ACCESS_KEY": "local",
             "AWS_ENDPOINT_URL_DYNAMODB": ENDPOINT,
             "PUBLIC_API_ID": "publictest",
+            "PANAAH_ADVICE": "send",
             "PATH": os.environ["PATH"],
             "HOME": "/nonexistent",
         }
@@ -143,6 +144,29 @@ def check_public():
     assert launch["statusCode"] == 200 and "Secure" in launch["cookies"][0]
     event["cookies"] = [launch["cookies"][0].split(";")[0]]
     event["headers"]["authorization"] = "Bearer " + json.loads(launch["body"])["token"]
+    drafts = [
+        {"draftId": str(i), "origin": origin, "size": size, "family": True, "access": True}
+        for i, (origin, size) in enumerate([("ina", 3), ("aiims", 8), ("aiims", 9)])
+    ]
+    event.update(rawPath="/api/v1/advice", rawQueryString="",
+                 body=json.dumps({"shiftVersion": 1, "drafts": drafts}))
+    preview = invoke("PanaahApi", event)
+    assert preview["statusCode"] == 200
+    plan = json.loads(preview["body"])
+    assert plan["nearest"]["people"] == 11 and plan["joint"]["people"] == 20
+    choice = plan["rows"][0]["joint"]
+    assert choice["site"] == "J" and plan["status"] == "OPTIMAL"
+    need = {k: v for k, v in drafts[0].items() if k != "draftId"}
+    event["headers"]["idempotency-key"] = uuid.uuid4().hex
+    event.update(rawPath="/api/v1/commands",
+                 body=json.dumps(dict(need, action="askSuggested", site="J", advice=choice["advice"])))
+    for _ in range(2):
+        result = invoke("PanaahApi", event)
+        assert result["statusCode"] == 200
+        shift = json.loads(result["body"])
+        assert shift["version"] == 2 and len(shift["cases"]) == 1
+        assert shift["cases"][0]["state"] == "PENDING" and shift["sites"]["J"]["free"] == 16
+    print("Planner bootstrap: 11 vs 20 proposed, one reviewed request, retry preserved inventory.")
     event.update(rawPath="/api/v1/replay", rawQueryString="", body=json.dumps({"run": str(uuid.uuid4()), "step": 0}))
     assert invoke("PanaahApi", event)["statusCode"] == 200
     event["requestContext"]["apiId"] = "other"

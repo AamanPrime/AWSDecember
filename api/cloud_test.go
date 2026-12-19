@@ -98,6 +98,7 @@ func TestScheduledExpiry(t *testing.T) {
 }
 
 func TestGatewayReplay(t *testing.T) {
+	t.Setenv("PANAAH_ADVICE", "preview")
 	db := indexedTable(t)
 	ctx := context.Background()
 	invoke := gateway(db, "")
@@ -144,12 +145,15 @@ func TestGatewayReplay(t *testing.T) {
 	}
 	launch("volunteer")
 	call(arn+"2", "shift", "", 401)
+	call(arn+"2", "advice", planBody, 401)
+	call(arn, "advice", planBody, 200)
 	call(arn, "commands", `{"action":"ask","origin":"stadium","site":"B","family":true,"size":3,"access":true}`, 200)
 	call(arn, "commands", `{"action":"accept","id":"PN-001","version":1}`, 403)
 	body := func(step int) string {
 		return fmt.Sprintf(`{"run":"04ae91ca-5286-4c11-b507-e631aa79a260","step":%d}`, step)
 	}
 	launch("B")
+	call(arn, "advice", planBody, 403)
 	call(arn, "replay", body(0), 403)
 	launch("volunteer")
 	call(arn, "replay", `{"run":"invalid","step":0,"role":"B"}`, 400)

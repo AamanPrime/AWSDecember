@@ -1,0 +1,342 @@
+.planner-open {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: #f0f7f5;
+  color: #12664f;
+  font-weight: 640;
+}
+.planner-open span {
+  font-size: 12px;
+  margin-left: auto;
+  font-weight: 500;
+}
+.planner {
+  position: relative;
+  flex: 1;
+  background: #f5f7f7;
+  padding: 18px var(--gutter) calc(40px + env(safe-area-inset-bottom));
+}
+.planner-inner {
+  margin: auto;
+  max-width: 1140px;
+}
+.planner-inner > .link {
+  color: #4b5961;
+}
+.plan-title {
+  margin: 12px 0 24px;
+}
+.plan-title h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  margin-bottom: 5px;
+}
+.planner-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 1fr) minmax(0, 1.95fr);
+  align-items: start;
+  gap: 22px;
+}
+.plan-card {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2vw, 26px);
+  background: white;
+  box-shadow: 0 2px 5px #25303706;
+}
+.plan-card h2 {
+  font-size: 19px;
+  letter-spacing: -0.6px;
+}
+.plan-drafts {
+  position: sticky;
+  top: 0;
+  max-height: calc(100dvh - 130px);
+  overflow: auto;
+}
+.plan-drafts > .row:first-child {
+  margin-top: -5px;
+  margin-bottom: 10px;
+}
+.plan-drafts > .secondary {
+  margin-top: 16px;
+}
+.plan-small {
+  font-size: 12px;
+  margin: 15px 0;
+}
+.draft-line {
+  border-top: 1px solid #edf0f0;
+  gap: 10px;
+  padding: 14px 0;
+}
+.draft-line > span {
+  display: grid;
+  place-items: center;
+  height: 27px;
+  width: 27px;
+  flex: none;
+  color: #a83e1e;
+  background: #fff1e8;
+  font-weight: 650;
+  font-size: 13px;
+  border-radius: 50%;
+}
+.draft-line > button:not(.square) {
+  text-align: left;
+  flex: 1;
+  position: relative;
+  padding-right: 20px;
+  min-height: 44px;
+  font-weight: 400;
+}
+.draft-line > button:not(.square) svg {
+  position: absolute;
+  right: 0;
+  top: calc(50% - 8px);
+  width: 15px;
+}
+.draft-line svg {
+  color: var(--muted);
+}
+.draft-line .square {
+  margin-right: -9px;
+}
+.draft-line p,
+.planner-inventory p,
+.plan-destination p,
+.plan-missing p {
+  font-size: 12px;
+}
+.plan-results {
+  scroll-margin-top: 16px;
+  outline: none;
+}
+.plan-results:focus-visible {
+  outline: 2px solid #488bea;
+  outline-offset: 2px;
+}
+.plan-caption {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.plan-timer {
+  color: #586773;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  gap: 6px;
+}
+.planner-inventory,
+.plan-totals,
+.plan-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+.planner-inventory > div {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.planner .art,
+.plan-destination .art {
+  width: 46px;
+  height: 43px;
+  border-radius: 9px;
+  flex: none;
+}
+.plan-total {
+  padding: 16px 18px;
+  border-radius: 13px;
+  color: #435465;
+  background: #f3f5f7;
+  font-variant-numeric: tabular-nums;
+}
+.plan-total.joint {
+  color: #116249;
+  background: #e9f7f0;
+}
+.plan-total h3,
+.plan-total p,
+.plan-total strong {
+  color: inherit;
+}
+.plan-total h3 {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+}
+.plan-total strong {
+  font-size: 32px;
+  letter-spacing: -1.3px;
+}
+.plan-total span {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.plan-total p {
+  font-size: 13px;
+}
+.plan-bar {
+  margin: 6px 0 9px;
+  height: 6px;
+  border-radius: 6px;
+  background: #334b521a;
+}
+.plan-bar div {
+  height: 100%;
+  background: currentColor;
+  border-radius: inherit;
+}
+.plan-match {
+  padding-top: 17px;
+  margin-top: 17px;
+  border-top: 1px solid var(--line);
+}
+.plan-match h3 {
+  font-size: 16px;
+}
+.plan-match > .row:first-child p {
+  font-size: 13px;
+  margin-top: 2px;
+}
+.plan-match .link {
+  gap: 4px;
+}
+.plan-pair {
+  margin: 12px 0;
+}
+.plan-pair > div > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.plan-pair > div:last-child > span {
+  color: var(--green);
+  font-weight: 600;
+}
+.plan-missing strong {
+  color: #924513;
+}
+.plan-change {
+  font-size: 13px;
+  color: #16644c;
+  margin: 5px 0;
+}
+.plan-details summary {
+  cursor: pointer;
+  color: #59656e;
+  font-size: 12px;
+  padding: 6px 0;
+}
+.plan-details p {
+  font-size: 13px;
+}
+.plan-info {
+  gap: 10px;
+  align-items: flex-start;
+  padding: 15px;
+  margin-top: 18px;
+  color: #50606b;
+  background: #f5f7f8;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.plan-info p {
+  color: inherit;
+}
+.plan-warning {
+  background: #fff5df;
+  color: #81470d;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.dialog-panel .plan-warning .link {
+  display: flex;
+}
+@media (hover: hover) and (pointer: fine) {
+  .planner-open:hover {
+    background: #dfefe9;
+  }
+  .draft-line button:hover strong,
+  .draft-line button:hover svg {
+    color: var(--accent);
+  }
+}
+@media (max-width: 900px) {
+  .planner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .plan-drafts {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 560px) {
+  .planner {
+    padding-top: 8px;
+  }
+  .plan-title {
+    margin: 5px 0 16px;
+  }
+  .plan-drafts > .row:first-child {
+    gap: 2px;
+  }
+  .plan-card h2 {
+    font-size: 16px;
+  }
+  .plan-total {
+    padding: 12px 10px;
+  }
+  .plan-total strong {
+    font-size: 25px;
+  }
+  .plan-total span,
+  .plan-total p {
+    font-size: 11px;
+  }
+  .plan-totals,
+  .plan-pair {
+    gap: 8px;
+  }
+  .planner-inventory,
+  .plan-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan-pair > div {
+    display: grid;
+    align-items: center;
+    gap: 8px;
+    grid-template-columns: 74px 1fr;
+  }
+  .plan-pair > div > span {
+    margin: 0;
+  }
+  .plan-match h3 {
+    font-size: 14px;
+  }
+  .draft-line {
+    gap: 6px;
+  }
+  .plan-match > .row:first-child {
+    flex-wrap: nowrap;
+  }
+  .plan-match > .row:first-child .link {
+    min-height: 44px;
+  }
+}
+@media (max-width: 389px) {
+  .plan-pair .art {
+    display: none;
+  }
+  .plan-totals h3 {
+    font-size: 12px;
+  }
+}

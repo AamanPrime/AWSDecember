@@ -12,6 +12,7 @@ test('midnight replay keeps both arrivals separate from the volunteer shift', as
   await expect(page.getByText('Awaiting reply', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Replay' }).click()
   await expect(page.locator('.replay-clock')).toContainText('23:58:00')
+  await expect(page.locator('.planner-open')).toHaveCount(0)
   await expect(page.locator('.evidence-strip')).toContainText('67 (NS 128) and 16 (NS 129)')
   for (let step = 1; step <= 3; step++) await advance(page, step)
   await expect(page.locator('.replay-log .blocked')).toContainText('403')

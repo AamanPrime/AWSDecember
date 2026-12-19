@@ -22,6 +22,7 @@ export type Case = Need & {
   events: Entry[]
 }
 export type Shift = {
+  adviceMode?: 'off' | 'preview' | 'send'
   version: number
   role: string
   now: number
@@ -32,12 +33,44 @@ export type Shift = {
   caseId: string
 }
 export type Command = Partial<Need> & {
+  advice?: AdviceRef
   action: string
   site?: string
   id?: string
   version?: number
   code?: string
   free?: number
+}
+export type GroupDraft = Need & { draftId: string }
+type AdviceRef = {
+  v: number
+  policy: string
+  draftId: string
+  shiftVersion: number
+  siteVersion: number
+  issuedAt: number
+  deadline: number
+  mac: string
+}
+export type Placement =
+  | { site: string; m: number; advice?: AdviceRef }
+  | { site: null; reason: 'NO_ELIGIBLE_SITE' | 'COMPETING_DEMAND' | 'LIMIT_UNASSIGNED' }
+export type PlanRow = {
+  draftId: string
+  nearest: Placement
+  joint: Placement
+  excluded: Record<string, string>
+}
+export type Comparison = {
+  policy: string
+  status: 'OPTIMAL' | 'FEASIBLE_LIMIT'
+  shiftVersion: number
+  issuedAt: number
+  deadline: number
+  nearest: { people: number; groups: number }
+  joint: { people: number; groups: number }
+  rows: PlanRow[]
+  excessPending: Record<string, number>
 }
 export const defaultNeed: Need = { origin: 'stadium', size: 3, family: true, access: true }
 export const labels = {
@@ -103,6 +136,8 @@ export async function start(role: string, reset = false) {
 }
 export const refresh = () => api<Shift>('shift')
 export const send = (cmd: Command, key: string) => api<Shift>('commands', cmd, key)
+export const compareGroups = (shiftVersion: number, drafts: GroupDraft[]) =>
+  api<Comparison>('advice', { shiftVersion, drafts })
 
 export type ReplayFrame = {
   now: number

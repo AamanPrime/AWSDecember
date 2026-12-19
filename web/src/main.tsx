@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Accessibility,
@@ -31,6 +31,7 @@ import {
   SlidersHorizontal,
   UserRound,
   Users,
+  UsersRound,
   X,
 } from 'lucide-react'
 import {
@@ -48,6 +49,7 @@ import {
   time,
   type Case,
   type Command,
+  type GroupDraft,
   type Need,
   type Shift,
   type Site,
@@ -59,6 +61,8 @@ import './style.css'
 import { DatasetSwitch, Directory } from './Directory'
 import type { Snapshot } from './directory'
 import Replay from './Replay'
+import Planner from './Planner'
+import Dialog from './Dialog'
 
 const tabs = [
   { id: 'map', name: 'Shelter map', icon: MapIcon },
@@ -85,37 +89,6 @@ const url = new URL(location.href)
 const role = url.searchParams.get('role') || 'volunteer'
 function roleLink(id: string) {
   return `?role=${encodeURIComponent(id)}`
-}
-function Dialog({ title, children, onClose }: { title: string; children: ReactNode; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    const el = ref.current!
-    el.showModal()
-    return () => el.close()
-  }, [])
-  return (
-    <dialog
-      ref={ref}
-      aria-labelledby="dialog-title"
-      onCancel={(e) => {
-        e.preventDefault()
-        onClose()
-      }}
-      onClick={(e) => {
-        if (e.target === ref.current) onClose()
-      }}
-    >
-      <section className="dialog-panel">
-        <div className="row between">
-          <h2 id="dialog-title">{title}</h2>
-          <button className="square" aria-label="Close" onClick={onClose}>
-            <X />
-          </button>
-        </div>
-        {children}
-      </section>
-    </dialog>
-  )
 }
 function Counter({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   return (
@@ -206,6 +179,9 @@ function App() {
   const [busy, setBusy] = useState(false)
   const [modal, setModal] = useState<Modal>(null)
   const [need, setNeed] = useState<Need>(defaultNeed)
+  const [planning, setPlanning] = useState(role === 'volunteer' && url.searchParams.get('view') === 'planner')
+  const [groups, setGroups] = useState<GroupDraft[]>([])
+  const [lastPlanned, setLastPlanned] = useState('')
   const [page, setPage] = useState<Page>(
     role !== 'volunteer' ? 'requests' : url.searchParams.get('view') === 'replay' ? 'replay' : 'map',
   )
@@ -221,7 +197,7 @@ function App() {
   const [copied, copy] = useState(false)
   const [draft, setDraft] = useState(defaultNeed)
   const [siteChoice, chooseSite] = useState('')
-  const [pending, setPending] = useState<{ cmd: Command; key: string }>()
+  const [pending, setPending] = useState<{ cmd: Command; key: string; draftId?: string }>()
   const panel = useRef<HTMLDivElement>(null)
   const writing = useRef(false)
   const seq = useRef(0)
@@ -229,6 +205,7 @@ function App() {
     panel.current?.scrollTo(0, 0)
   }
   function move(p: Page, id = '') {
+    setPlanning(false)
     openDirectory(false)
     if (p === 'replay') {
       url.searchParams.set('view', 'replay')
@@ -241,6 +218,11 @@ function App() {
     setRetry('')
     scrollTop()
     setError('')
+  }
+  function openPlanner() {
+    setPlanning(true)
+    url.searchParams.set('view', 'planner')
+    history.replaceState(null, '', url)
   }
   function close() {
     if (!busy) {
@@ -285,7 +267,7 @@ function App() {
       window.removeEventListener('offline', disconnect)
     }
   }, [pull])
-  async function act(cmd: Command, key = crypto.randomUUID() as string) {
+  async function act(cmd: Command, key = crypto.randomUUID() as string, draftId?: string) {
     if (writing.current) return
     writing.current = true
     seq.current++
@@ -295,6 +277,10 @@ function App() {
       const data = await send(cmd, key)
       setShift(data)
       setPending(undefined)
+      if (draftId) {
+        setGroups((items) => items.filter((item) => item.draftId !== draftId))
+        setLastPlanned(data.caseId)
+      }
       setOffline(false)
       setModal(null)
       move('requests', data.caseId)
@@ -309,7 +295,7 @@ function App() {
           setOffline(true)
         }
       } else {
-        setPending({ cmd, key })
+        setPending({ cmd, key, draftId })
         setError('Connection interrupted. Retry this action to verify its result.')
       }
     } finally {
@@ -332,6 +318,7 @@ function App() {
   const shift: Shift = snapshot
   const { sites, origins, cases, now } = shift
   const caretaker = shift.role !== 'volunteer'
+  const canPlan = !caretaker && (shift.adviceMode === 'preview' || shift.adviceMode === 'send')
   const assigned = sites[shift.role]
   const current = cases.find((c) => c.id === focused)
   const existing = cases.find((c) => c.id === retry)
@@ -351,7 +338,11 @@ function App() {
     <div role="alert" className="error">
       {error || 'Retry this action to verify its result.'}
       {pending && (
-        <button disabled={busy} className="link" onClick={() => act(pending.cmd, pending.key)}>
+        <button
+          disabled={busy}
+          className="link"
+          onClick={() => act(pending.cmd, pending.key, pending.draftId)}
+        >
           Retry safely
         </button>
       )}
@@ -514,6 +505,13 @@ function App() {
                   Step-free
                 </button>
               </div>
+              {canPlan && !existing && (
+                <button className="planner-open row" onClick={openPlanner}>
+                  <UsersRound /> Plan groups
+                  <span>{groups.length ? `${groups.length} unsent` : 'Compare options'}</span>
+                  <ChevronRight />
+                </button>
+              )}
             </div>
             <div className="scroll list" ref={panel}>
               <div className="row between results">
@@ -1174,6 +1172,23 @@ function App() {
       </header>
       {page === 'replay' ? (
         <Replay directory={directory} offline={offline} />
+      ) : planning && canPlan ? (
+        <Planner
+          shift={shift}
+          groups={groups}
+          setGroups={setGroups}
+          need={need}
+          offline={offline}
+          locked={locked}
+          error={!modal && errBox}
+          waiting={cases.find((c) => c.id === lastPlanned && c.state === 'PENDING')}
+          onBack={() => move('map')}
+          onRequest={(id) => move('requests', id)}
+          onSend={(cmd, id) => act(cmd, undefined, id)}
+          onRefresh={() => pull()}
+          onClearError={() => setError('')}
+          onReset={() => setModal('reset')}
+        />
       ) : directoryOpen && directory ? (
         <Directory data={directory} demoCount={all.length} onExit={exitDirectory} />
       ) : (

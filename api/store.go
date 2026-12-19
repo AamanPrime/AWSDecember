@@ -114,6 +114,7 @@ func (d ddb) save(ctx context.Context, id string, s *Shift) error {
 
 type server struct {
 	db     store
+	mode   string
 	hosted bool
 	public bool
 	active sync.Map

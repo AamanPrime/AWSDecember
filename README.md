@@ -1,6 +1,6 @@
 # Panaah
 
-**The AWS demo is paused.** [Start locally](#start-locally) to explore the shelter map, the Delhi directory and Midnight Replay.
+**The AWS demo is paused.** [Start locally](#start-locally) to [plan groups together](#plan-groups-together), explore the Delhi directory or run Midnight Replay.
 
 Panaah helps a field volunteer check whether a shelter can take a whole group before they travel. The caretaker can hold places, verify arrival with a six-digit code, or withdraw an offer so the volunteer can find a backup.
 
@@ -8,7 +8,7 @@ Panaah helps a field volunteer check whether a shelter can take a whole group be
 
 ![Volunteer searching for three places with step-free access near JLN Stadium](docs/desktop.webp)
 
-[Mobile layout](docs/mobile.webp) · [Directory on mobile](docs/directory-mobile.webp) · [Replay on mobile](docs/replay-mobile.webp)
+[Mobile layout](docs/mobile.webp) · [Planner on mobile](docs/planner-mobile.webp) · [Directory on mobile](docs/directory-mobile.webp) · [Replay on mobile](docs/replay-mobile.webp)
 
 ## Start locally
 
@@ -21,6 +21,26 @@ make start
 Open [127.0.0.1:8080](http://127.0.0.1:8080). The Go process serves the production web build and API. Docker runs DynamoDB Local on `127.0.0.1:8123`. Both ports must be available. If you already built the frontend, `make run` skips the install and build. For frontend development, run `npm --prefix web run dev` in another terminal and keep both demo tabs on the same origin.
 
 Press Ctrl+C to stop Go. `make stop` removes the demo database container and **clears its in-memory data**. If you recreate the database, restart Go so it can create the table.
+
+## Plan groups together
+
+On a fresh shift, open [Plan groups](http://127.0.0.1:8080/?view=planner) under **Demo shelters**. Choose **Load example → Compare plans**. Three families need step-free access. Taking the nearest eligible shelter in entry order finds space for **11 of 20 people**. Planning all three together finds space for **20 of 20**.
+
+| Group | Nearest first | Joint plan |
+| --- | --- | --- |
+| 3 at INA Metro | Seva Kendra | Shanti Hall, 952 m farther |
+| 8 at AIIMS | Shanti Hall | Seva Kendra, 653 m closer |
+| 9 at AIIMS | Unassigned | Shanti Hall |
+
+Seva Kendra has exactly eight free places. Sending the first three there would leave only five. Shanti Hall has sixteen, enough for the groups of three and nine together. **These are simulated proposals.** Comparing leaves requests, holds and inventory unchanged.
+
+![The volunteer compares proposed placements, longest trips and exclusions for the three families](docs/planner.webp)
+
+- **Review one group.** Check distance, lost matches and exclusions. **Send request** asks the simulated caretaker for that group only. Only acceptance creates a ten-minute hold. Wait for the reply, then compare the remaining drafts again. **Review follow-up** lets you flag an unmatched group in the volunteer queue.
+- **Try a change in availability.** Before sending, open the [Shanti Hall desk](http://127.0.0.1:8080/?role=J) in a second tab and update its free places to nine. Compare again and review group 1 at Garden Hall. Reduce [Garden Hall](http://127.0.0.1:8080/?role=B) from three to two. The old review is blocked. **Replan** moves group 1 to River House and still proposes places for all 20.
+- **Use your own groups.** Add up to ten drafts of 1–20 people, starting from the finder filters. Drafts stay in memory in this tab and disappear on reload or reset. Check **My requests** before re-entering a group in another tab. After an interrupted send, choose **Retry safely** to recover the original result.
+
+`make start` and `make run` default to `PANAAH_ADVICE=send`. Use `make start PANAAH_ADVICE=preview` for comparisons only or `PANAAH_ADVICE=off` to hide the planner. The Go process without a setting and the standalone SAM template default to `off`.
 
 ## Run Midnight Replay
 
@@ -68,7 +88,7 @@ Availability goes stale after 15 minutes. The caretaker can renew it from **Shel
 
 ```mermaid
 flowchart LR
-  V[Volunteer tab] -->|Request, cancel, follow up| G[Public HTTP API]
+  V[Volunteer tab] -->|Compare, request, cancel, follow up| G[Public HTTP API]
   C[Caretaker tab] -->|Update, decide, verify| G
   R[Midnight Replay] -->|Run ID and step| G
   G --> API[Go + Chi on Lambda]
@@ -83,7 +103,15 @@ flowchart LR
 - **Go + Chi:** `POST /api/v1/demo` issues a signed role token for the tab. An HTTP-only cookie connects tabs to one shift. `GET /api/v1/shift` returns a role-specific snapshot. Active tabs refresh every two seconds. `POST /api/v1/commands` takes an `Idempotency-Key`. An identical retry of a committed command returns its outcome with current state.
 - **Cedar:** [handoff.cedar](api/handoff.cedar) limits caretaker commands to the assigned shelter. Acceptance also requires current, suitable inventory. Go checks the actual number free, request version and allowed state transition. The demo launcher lets the tester choose any role; it has no real operator authentication.
 - **DynamoDB:** each shift fits in one versioned item. A conditional `PutItem` commits inventory, cases, event history and retry receipts together. On contention the API rereads consistently and checks the command again. This simple design caps each run at 60 cases or 500 recorded commands and serializes writes within it. A larger deployment would need a different data model.
-- **Deadlines:** a local worker checks active shifts every three seconds. Reads and commands also expire overdue requests, including on first access after a server restart. Only the volunteer receives a live code. Five incorrect attempts release the hold. An admission consumes the held places; cancellation and expiry release them once.
+- **Deadlines:** a local worker checks active shifts every three seconds. Shift refreshes and commands also expire overdue requests, including on first access after a server restart. Only the volunteer receives a live code. Five incorrect attempts release the hold. An admission consumes the held places; cancellation and expiry release them once.
+
+### How the planner decides
+
+The [Go solver](api/plan.go) considers only the ten fictional shelters. It keeps each group intact, enforces family and step-free requirements, and excludes checks aged 15 minutes or more. It subtracts outstanding pending demand from the free count for planning only. Free counts already exclude confirmed holds.
+
+The solver uses subset dynamic programming, with `O(S × 3^G)` time and `O(2^G)` space for `S` shelters and `G` groups. It maximizes people, then groups, then minimizes person-metres and total check age. Ties use shelter IDs in draft order. The solver validates each result. If the 100 ms search budget runs out, the better of nearest-first and fewest-options-first appears as an approximate preview (`FEASIBLE_LIMIT`) with sending disabled.
+
+`POST /api/v1/advice` reads one shift snapshot without writing. In `send` mode, each assigned `OPTIMAL` suggestion carries a short-lived HMAC-SHA256 signature covering the shift, volunteer role, draft ID, requirements, site, policy, revisions and review window. It expires within 30 seconds, or earlier at the next case deadline or inventory freshness boundary. For `askSuggested`, the [API](api/advice.go) checks the retry receipt first, then revalidates the suggestion on every conditional write attempt before applying the usual `ask` rules. A conflict requires another comparison and review.
 
 ## AWS deployment
 
@@ -106,11 +134,11 @@ make sam-build  # lint template and compile both .aws-sam/build/*/bootstrap file
 make sam-smoke  # rebuild, run both binaries and remove the temporary local table
 ```
 
-Override `SAM`, `PYTHON` or `QEMU` with executable paths as needed. The test provides a loopback Lambda Runtime API stub, synthetic API Gateway events, dummy credentials and DynamoDB Local. It checks the packaged browser assets, gateway isolation, request creation, Cedar denial and scheduled expiry. These commands do not deploy resources.
+Override `SAM`, `PYTHON` or `QEMU` with executable paths as needed. The test provides a loopback Lambda Runtime API stub, synthetic API Gateway events, dummy credentials and DynamoDB Local. It checks the packaged browser assets, gateway isolation, the 11/20 comparison, a reviewed send and retry, Cedar denial and scheduled expiry. These commands do not deploy resources.
 
 ### Publish and verify an authorized stack
 
-Use a temporary, scoped AWS profile with permission to deploy the template and manage SAM artifacts. Check the account, credits and billing alerts first. `make deploy-public` creates or updates public, billable resources without an interactive change-set prompt. It defaults to stack `panaah-winter` in Mumbai (`ap-south-1`), profile `panaah`. The template alone defaults to `PublicDemo=false`.
+Use a temporary, scoped AWS profile with permission to deploy the template and manage SAM artifacts. Check the account, credits and billing alerts first. `make deploy-public` creates or updates public, billable resources without an interactive change-set prompt. It defaults to stack `panaah-winter` in Mumbai (`ap-south-1`), profile `panaah`, and passes `PANAAH_ADVICE` as `AdviceMode` (default `send`). The template alone defaults to `PublicDemo=false` and `AdviceMode=off`.
 
 ```sh
 make deploy-public
@@ -136,10 +164,11 @@ aws cloudformation wait stack-delete-complete --stack-name panaah-winter --profi
 make test       # go vet and race-enabled unit and DynamoDB Local tests
 make race       # ten rounds of twenty simultaneous approvals
 make benchmark  # synthetic Go matching only; excludes HTTP and storage
+make benchmark-plan  # solver correctness, synthetic comparisons and allocations
 make data-test  # offline Python parser and directory checks; requires beautifulsoup4
 ```
 
-For browser tests, keep the app running. Use `CHROME_BIN=/usr/bin/google-chrome make browser` if Chrome is installed there. Otherwise install Playwright Chromium with `npm --prefix web exec -- playwright install chromium` and run `make browser`.
+For the full browser suite, keep the app running in `send` mode. Use `CHROME_BIN=/usr/bin/google-chrome make browser` if Chrome is installed there. Otherwise install Playwright Chromium with `npm --prefix web exec -- playwright install chromium` and run `make browser`.
 
 Local checks on Linux with Go 1.27.1, Node 22.22.2 and DynamoDB Local 3.3.2:
 
@@ -147,12 +176,23 @@ Local checks on Linux with Go 1.27.1, Node 22.22.2 and DynamoDB Local 3.3.2:
 | --- | --- |
 | 20 concurrent approvals for the same three places | 1 hold, 19 conflicts and 0 free places in each of 10 rounds. Retrying the winning approval preserved the count. |
 | Deadline boundary | Arrival succeeded one second before expiry and failed at and after expiry. A late caretaker reply also failed. |
-| Chrome / Playwright | Eleven scenarios passed, including the handoff, recovery, stale caretaker edits, directory search, mobile cluster selection, browsing without the map, replay isolation and lost-response recovery. |
+| Chrome / Playwright | All 19 scenarios passed, including eight planner scenarios covering review, stale results, mode restrictions, keyboard use, narrow screens, follow-up and lost responses. |
+| Planner contention | Ten concurrent identical retries produced one pending case. With distinct keys, one send succeeded. An intervening manual request, inventory edit or expiry blocked the old suggestion. |
 | Replay concurrency | Twelve simultaneous attempts to create the same run and twelve retries of the same approval produced one run and one three-place hold. |
 | SAM CLI 1.175.0 and QEMU 10.2.1 | Template lint, both ARM64 builds and the local bootstrap smoke test passed. |
 | Python directory checks | Four tests passed, covering missing values, malformed tables, coordinate checks, contact exclusion and the saved snapshot. |
 
+### Local planner measurements
+
+`make benchmark-plan` runs the [reproducible fixtures](api/plan_test.go). The exact solver agreed with independent exhaustive enumeration on **100** five-group, three-site cases. On 20 synthetic ten-group, ten-site cases (seeds 19–38), it proposed space for more people than nearest-first in **17**, tied in **3**, and beat fewest-options-first in **2**. The example above also reaches 20 using fewest-options-first.
+
+There are trade-offs. Across those 200 drafts, 25 gained a match and seven lost one compared with nearest-first. Four of the seven required step-free access. Among the 143 groups matched by both, the median distance change was zero and the largest increase was 6,110 m. Distances are straight-line estimates. The planner has no travel-time limit, and these comparisons provide no evidence of actual admissions.
+
+On Linux amd64, Intel Core i5-13500H, Go 1.27.1, `-cpu=1` (solver SHA-256 prefix `15949db34a93`), 200 warm solves had a **0.97 ms p95** with zero cutoffs. Five benchmark runs measured 0.317–0.327 ms per solve on seed 19 and 6.54–6.65 ms on a dense all-eligible fixture, each with four allocations totaling 128 KiB per solve. These timings exclude input generation, HTTP, DynamoDB and Lambda startup.
+
 ### AWS checks · 19 December 2026 IST
+
+These checks cover the release before group planning. The new planner has been verified locally, including the packaged ARM64 Lambda. The AWS demo remains paused.
 
 The `panaah-winter` stack reached `CREATE_COMPLETE` in Mumbai (`ap-south-1`). All 11 Playwright scenarios passed against its public HTTPS endpoint. The deployed HTML, JavaScript, CSS, map images, directory and logo matched the local release byte for byte.
 

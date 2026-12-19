@@ -3,6 +3,11 @@ Transform: AWS::Serverless-2016-10-31
 Description: Panaah simulation API, optional public web demo and scheduled expiry
 
 Parameters:
+  AdviceMode:
+    Type: String
+    Default: 'off'
+    AllowedValues: ['off', 'preview', 'send']
+    Description: Enable group comparisons or individually reviewed simulated requests
   PublicDemo:
     Type: String
     Default: 'false'
@@ -64,6 +69,7 @@ Resources:
       Environment:
         Variables:
           PUBLIC_API_ID: !If [PublishDemo, !Ref DemoGateway, '']
+          PANAAH_ADVICE: !Ref AdviceMode
       Policies:
         - Statement:
             - Effect: Allow

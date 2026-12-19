@@ -70,12 +70,13 @@ type Case struct {
 }
 type Command struct {
 	Need
-	Action  string `json:"action"`
-	ID      string `json:"id"`
-	Site    string `json:"site"`
-	Version int    `json:"version"`
-	Code    string `json:"code"`
-	Free    int    `json:"free"`
+	Action  string     `json:"action"`
+	ID      string     `json:"id"`
+	Site    string     `json:"site"`
+	Version int        `json:"version"`
+	Code    string     `json:"code"`
+	Free    int        `json:"free"`
+	Advice  *AdviceRef `json:"advice,omitempty"`
 }
 type Shift struct {
 	Version  int

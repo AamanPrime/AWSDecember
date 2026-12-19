@@ -128,6 +128,10 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 			receipt.Error = &Problem{401, "Shift changed. Reconnect to the current demo."}
 			return false
 		}
+		if s.Replay != nil {
+			receipt.Error = &Problem{403, "Use the separate replay workspace."}
+			return false
+		}
 		if !write {
 			return false
 		}
@@ -142,7 +146,12 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 			receipt.Error = conflict("Demo complete. Reset the shift.")
 			return false
 		}
-		cid, p := s.apply(role, cmd, now)
+		action, issue := a.reviewed(s, id, role, cmd, now)
+		if issue != nil {
+			receipt.Error = issue
+			return false
+		}
+		cid, p := s.apply(role, action, now)
 		receipt = Receipt{digest, cid, p}
 		if p != nil && cid == "" {
 			return false
@@ -181,9 +190,14 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 		cases = append(cases, copy)
 	}
 	sort.Slice(cases, func(i, j int) bool { return cases[i].ID > cases[j].ID })
-	reply(w, 200, map[string]any{"now": a.now(), "role": role, "sites": s.Sites, "cases": cases, "origins": origins, "version": s.Version, "caseId": receipt.CaseID, "freshness": freshness})
+	out := map[string]any{"now": a.now(), "role": role, "sites": s.Sites, "cases": cases, "origins": origins, "version": s.Version, "caseId": receipt.CaseID, "freshness": freshness}
+	if role == "volunteer" {
+		out["adviceMode"] = a.mode
+	}
+	reply(w, 200, out)
 }
 func (a *server) handler() http.Handler {
+	a.mode = adviceMode()
 	r := chi.NewRouter()
 	if a.public {
 		r.Use(publicHeaders)
@@ -205,6 +219,7 @@ func (a *server) handler() http.Handler {
 		r.Post("/demo", a.launch)
 		r.Get("/shift", a.session)
 		r.Post("/commands", a.session)
+		r.Post("/advice", a.advice)
 		r.Post("/replay", a.replay)
 	})
 	if a.public {
