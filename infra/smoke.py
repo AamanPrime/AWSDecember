@@ -127,7 +127,8 @@ def check_public():
         "requestContext": {"apiId": "publictest", "domainName": "demo.example", "http": {"method": "GET"}},
         "headers": {},
     }
-    for name in ("", "delhi.webp", "delhi-city.webp", "directory.json"):
+    notices, = (BUILD / "PanaahApi/web/assets").glob("third-party-*.txt")
+    for name in ("", "delhi.webp", "delhi-city.webp", "directory.json", "assets/" + notices.name):
         event["rawPath"] = "/" + name
         result = invoke("PanaahApi", event)
         assert result["statusCode"] == 200 and len(json.dumps(result)) < 6 * 1024 * 1024

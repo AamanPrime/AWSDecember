@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node notices.mjs",
     "dev": "vite",
+    "prebuild": "node notices.mjs",
     "build": "tsc --noEmit && vite build",
     "test": "playwright test"
   },

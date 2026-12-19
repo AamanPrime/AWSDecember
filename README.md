@@ -6,6 +6,8 @@ Panaah helps a field volunteer check whether a shelter can take a whole group be
 
 **AWS × WeMakeDevs Winter Hacks prototype.** The **Delhi directory** contains 383 historical government records. **Demo shelters** uses ten fictional sites for requests, access checks and temporary holds. No shelter, government service or emergency dispatcher receives these requests.
 
+[Project writeup and timed walkthrough](docs/submission.md) · [Architecture](#how-it-works) · [Test results](#verification)
+
 ![Volunteer searching for three places with step-free access near JLN Stadium](docs/desktop.webp)
 
 [Mobile layout](docs/mobile.webp) · [Planner on mobile](docs/planner-mobile.webp) · [Directory on mobile](docs/directory-mobile.webp) · [Replay on mobile](docs/replay-mobile.webp)
@@ -21,6 +23,12 @@ make start
 Open [127.0.0.1:8080](http://127.0.0.1:8080). The Go process serves the production web build and API. Docker runs DynamoDB Local on `127.0.0.1:8123`. Both ports must be available. If you already built the frontend, `make run` skips the install and build. For frontend development, run `npm --prefix web run dev` in another terminal and keep both demo tabs on the same origin.
 
 Press Ctrl+C to stop Go. `make stop` removes the demo database container and **clears its in-memory data**. If you recreate the database, restart Go so it can create the table.
+
+### Troubleshooting
+
+- **Port already allocated:** check `docker compose ps` and `ss -ltn` on Linux. A second checkout can try to bind another DynamoDB Local container to `8123`. Use one checkout for `make start`. To reuse a running database with a second checkout, build the frontend there with `make build`, then run `make -o db run` after stopping the first Go process.
+- **The tabs show different shifts:** use the same browser profile, host and port in both tabs. Launch the caretaker from the volunteer's request. A reset changes the shift for that profile; reload other tabs to reconnect.
+- **The example proposes fewer than 20 places:** existing requests or stale counts can change the result. Use a fresh browser profile, or choose **Demo mode → Reset demo shift** if you can discard the current simulation.
 
 ## Plan groups together
 
@@ -83,6 +91,8 @@ The snapshot covers 12–18 December 2026, retrieved on 19 December at 01:48 IST
 5. **Demo mode → Reset demo shift → Start new shift** creates a fresh simulation. Reload any other open tabs to rejoin. A separate browser profile starts an independent simulation.
 
 Availability goes stale after 15 minutes. The caretaker can renew it from **Shelter desk → Update availability**. Enter the number still free after excluding existing holds. A form opened before another change must be reopened to confirm the new count.
+
+Reloading a request reopens the same case if the current role can still see it. The URL carries the case number; the API supplies the current state and shows a live arrival code only to the volunteer. If the case is unavailable, the tab returns to its queue. Reloading never resends a command.
 
 ## How it works
 
@@ -176,7 +186,7 @@ Local checks on Linux with Go 1.27.1, Node 22.22.2 and DynamoDB Local 3.3.2:
 | --- | --- |
 | 20 concurrent approvals for the same three places | 1 hold, 19 conflicts and 0 free places in each of 10 rounds. Retrying the winning approval preserved the count. |
 | Deadline boundary | Arrival succeeded one second before expiry and failed at and after expiry. A late caretaker reply also failed. |
-| Chrome / Playwright | All 19 scenarios passed, including eight planner scenarios covering review, stale results, mode restrictions, keyboard use, narrow screens, follow-up and lost responses. |
+| Chrome / Playwright | All 21 scenarios passed, including eight planner scenarios, authorized case recovery after reload, and access to browser dependency notices. |
 | Planner contention | Ten concurrent identical retries produced one pending case. With distinct keys, one send succeeded. An intervening manual request, inventory edit or expiry blocked the old suggestion. |
 | Replay concurrency | Twelve simultaneous attempts to create the same run and twelve retries of the same approval produced one run and one three-place hold. |
 | SAM CLI 1.175.0 and QEMU 10.2.1 | Template lint, both ARM64 builds and the local bootstrap smoke test passed. |
@@ -216,6 +226,7 @@ The importer checks latitude 28.40–28.89 and longitude 76.83–77.36, swapping
 ## Sources and credits
 
 - **Historical context:** the [DUSIB occupancy report](https://delhishelterboard.in/occupancy-report/) listed 67 occupants for 50 places at Nehru Place site 128 and 16 for 50 at site 129 on 17 December 2026. The report rolls forward. **Demo mode** shows this dated comparison separately from simulated inventory. [The Python audit](feasibility/check_report.py) reads a saved report or the current page with `beautifulsoup4`. It preserves missing counts as unknown.
-- **Map:** [OpenFreeMap](https://openfreemap.org/), [OpenMapTiles](https://openmaptiles.org/) and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), data under ODbL. The bundled WebP images use OpenFreeMap planet `20261214_190122_pt`: zoom 12 (x 2920–2929, y 1703–1712) and zoom 13 (x 5851–5856, y 3414–3419). [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) groups records on the map.
+- **Map:** [OpenFreeMap](https://openfreemap.org/), [© OpenMapTiles](https://openmaptiles.org/) and data from [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under ODbL. The bundled WebP images use OpenFreeMap planet `20261214_190122_pt`: zoom 12 (x 2920–2929, y 1703–1712) and zoom 13 (x 5851–5856, y 3414–3419). [Leaflet.markercluster](https://github.com/Leaflet/Leaflet.markercluster) groups records on the map.
+- **Browser notices:** **Demo mode → Third-party licenses** opens the bundled notices. [The build script](web/notices.mjs) collects the license texts from the installed packages on each build and development server start.
 - **Interface:** [Inter](https://rsms.me/inter/) via Fontsource, [Lucide](https://lucide.dev/) icons and custom SVG shelter illustrations.
 - **AI assistance:** OpenCode with GPT-6.3 Astra assisted with research, planning, interface and backend implementation, verification and documentation.

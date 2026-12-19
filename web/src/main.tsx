@@ -87,6 +87,15 @@ type Modal =
   | null
 const url = new URL(location.href)
 const role = url.searchParams.get('role') || 'volunteer'
+const initialView = url.searchParams.get('view')
+const initialCase = url.searchParams.get('case') || ''
+function initialPage(): Page {
+  if (initialView === 'activity') return 'activity'
+  if (role !== 'volunteer') return 'requests'
+  if (initialView === 'replay') return 'replay'
+  if (initialView === 'requests' || (!initialView && initialCase)) return 'requests'
+  return 'map'
+}
 function roleLink(id: string) {
   return `?role=${encodeURIComponent(id)}`
 }
@@ -148,15 +157,7 @@ function Deadline({ item, now }: { item: Case; now: number }) {
 function App() {
   const [snapshot, setShift] = useState<Shift>()
   const [directory, setDirectory] = useState<Snapshot>()
-  const [directoryOpen, setDirectoryOpen] = useState(
-    role === 'volunteer' && url.searchParams.get('view') === 'directory',
-  )
-  const openDirectory = useCallback((value: boolean) => {
-    setDirectoryOpen(value)
-    if (value) url.searchParams.set('view', 'directory')
-    else url.searchParams.delete('view')
-    history.replaceState(null, '', url)
-  }, [])
+  const [directoryOpen, openDirectory] = useState(role === 'volunteer' && initialView === 'directory')
   const exitDirectory = useCallback(() => openDirectory(false), [openDirectory])
   const [directoryError, setDirectoryError] = useState(false)
   const loadDirectory = useCallback(async () => {
@@ -179,14 +180,27 @@ function App() {
   const [busy, setBusy] = useState(false)
   const [modal, setModal] = useState<Modal>(null)
   const [need, setNeed] = useState<Need>(defaultNeed)
-  const [planning, setPlanning] = useState(role === 'volunteer' && url.searchParams.get('view') === 'planner')
+  const [planning, setPlanning] = useState(role === 'volunteer' && initialView === 'planner')
   const [groups, setGroups] = useState<GroupDraft[]>([])
   const [lastPlanned, setLastPlanned] = useState('')
-  const [page, setPage] = useState<Page>(
-    role !== 'volunteer' ? 'requests' : url.searchParams.get('view') === 'replay' ? 'replay' : 'map',
-  )
+  const [page, setPage] = useState<Page>(initialPage)
   const [selection, pick] = useState('B')
-  const [focused, focus] = useState(url.searchParams.get('case') || '')
+  const [focused, focus] = useState(page === 'requests' ? initialCase : '')
+  const current = snapshot?.cases.find((c) => c.id === focused)
+  const loaded = !!snapshot
+  // Restore navigation only. Each reload gets the case, deadlines and permissions from the API.
+  useEffect(() => {
+    if (!loaded) return
+    const view = directoryOpen ? 'directory' : planning ? 'planner' : page
+    if (view === 'map' || (view === 'requests' && role !== 'volunteer')) url.searchParams.delete('view')
+    else url.searchParams.set('view', view)
+    if (focused && current?.id) url.searchParams.set('case', current.id)
+    else {
+      url.searchParams.delete('case')
+      if (focused) focus('')
+    }
+    history.replaceState(null, '', url)
+  }, [loaded, page, directoryOpen, planning, focused, current?.id])
   const [retry, setRetry] = useState('')
   const [sort, setSort] = useState('Distance')
   const [mobileMap, showMap] = useState(false)
@@ -207,10 +221,6 @@ function App() {
   function move(p: Page, id = '') {
     setPlanning(false)
     openDirectory(false)
-    if (p === 'replay') {
-      url.searchParams.set('view', 'replay')
-      history.replaceState(null, '', url)
-    }
     focus(id)
     setPage(p)
     setCode('')
@@ -218,11 +228,6 @@ function App() {
     setRetry('')
     scrollTop()
     setError('')
-  }
-  function openPlanner() {
-    setPlanning(true)
-    url.searchParams.set('view', 'planner')
-    history.replaceState(null, '', url)
   }
   function close() {
     if (!busy) {
@@ -320,7 +325,6 @@ function App() {
   const caretaker = shift.role !== 'volunteer'
   const canPlan = !caretaker && (shift.adviceMode === 'preview' || shift.adviceMode === 'send')
   const assigned = sites[shift.role]
-  const current = cases.find((c) => c.id === focused)
   const existing = cases.find((c) => c.id === retry)
   const origin = origins[need.origin]
   const all = Object.values(sites).sort((a, b) => {
@@ -506,7 +510,7 @@ function App() {
                 </button>
               </div>
               {canPlan && !existing && (
-                <button className="planner-open row" onClick={openPlanner}>
+                <button className="planner-open row" onClick={() => setPlanning(true)}>
                   <UsersRound /> Plan groups
                   <span>{groups.length ? `${groups.length} unsent` : 'Compare options'}</span>
                   <ChevronRight />
@@ -925,6 +929,14 @@ function App() {
               <RotateCcw />
               Reset demo shift
             </button>
+            <a
+              className="link"
+              target="_blank"
+              rel="noreferrer"
+              href={new URL('./third-party.txt', import.meta.url).href}
+            >
+              Third-party licenses <ExternalLink />
+            </a>
           </>
         )}
         {modal === 'reset' && (

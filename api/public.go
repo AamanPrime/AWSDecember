@@ -66,6 +66,8 @@ func webAsset(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/css; charset=utf-8")
 	case ".json":
 		w.Header().Set("Content-Type", "application/json")
+	case ".txt":
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 	}
 	http.ServeContent(w, r, name, info.ModTime(), file)
 }

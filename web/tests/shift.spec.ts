@@ -35,6 +35,68 @@ test('caretaker accepts, verifies the code and closes the handoff', async ({ pag
   await expect(page.locator('.case-row')).toContainText('Received')
 })
 
+test('reloading each role restores an authorized handoff without replaying a command', async ({
+  page,
+  context,
+}) => {
+  const actions: string[] = []
+  context.on('request', (req) => {
+    if (req.url().endsWith('/commands')) actions.push(req.postDataJSON().action)
+  })
+  await page.goto('/')
+  await request(page)
+  await expect(page).toHaveURL(/case=PN-001/)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'PN-001' })).toBeVisible()
+  const other = await context.newPage()
+  await other.goto('/?role=C&case=PN-001')
+  await expect(other.getByText('No active requests')).toBeVisible()
+  await expect(other).toHaveURL(/\/\?role=C$/)
+  await other.close()
+
+  const desk = await caretaker(page)
+  const code = (await page.locator('.code button').innerText()).trim()
+  await Promise.all([page.reload(), desk.reload()])
+  await expect(page.locator('.code button')).toHaveText(code)
+  await expect(desk.getByRole('heading', { name: 'PN-001' })).toBeVisible()
+  await expect(desk.getByLabel('Arrival code')).toHaveValue('')
+  expect(page.url()).not.toContain(code)
+  expect(desk.url()).not.toContain(code)
+  expect(actions).toEqual(['ask', 'accept'])
+  await desk.getByLabel('Arrival code').fill(code)
+  await desk.getByRole('button', { name: 'Confirm arrival' }).click()
+  await expect(desk.locator('.success')).toContainText('3 people received')
+  await page.bringToFront()
+  await expect(page.locator('.success')).toContainText('3 people received')
+  await page.getByRole('button', { name: 'All requests' }).click()
+  await expect(page).toHaveURL(/\/\?view=requests$/)
+  await page.reload()
+  await expect(page.locator('.case-row')).toHaveCount(1)
+  expect(actions).toEqual(['ask', 'accept', 'arrive'])
+})
+
+test('demo credits include the browser dependency notices and the map sources', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.credit')).toContainText('© OpenMapTiles')
+  await expect(page.locator('.credit')).toContainText('© OpenStreetMap')
+  await page.getByRole('button', { name: 'Demo mode' }).click()
+  const link = page.getByRole('link', { name: 'Third-party licenses' })
+  const href = await link.getAttribute('href')
+  expect(new URL(href!).origin).toBe(new URL(page.url()).origin)
+  const response = await page.request.get(href!)
+  expect(response.ok()).toBeTruthy()
+  const text = await response.text()
+  for (const notice of [
+    'The Inter Project Authors',
+    'David Leaver',
+    'Lucide Contributors',
+    'Meta Platforms',
+    'Tailwind Labs',
+  ]) {
+    expect(text).toContain(notice)
+  }
+})
+
 test('withdrawal opens a backup; cancel and reset', async ({ page }) => {
   await page.goto('/')
   await request(page)

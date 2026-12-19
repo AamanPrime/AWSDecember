@@ -294,7 +294,7 @@ export function MapCredit() {
       </a>{' '}
       ·{' '}
       <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">
-        OpenMapTiles
+        © OpenMapTiles
       </a>{' '}
       ·{' '}
       <a href="https://openstreetmap.org/copyright" target="_blank" rel="noreferrer">
