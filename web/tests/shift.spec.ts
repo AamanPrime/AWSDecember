@@ -17,7 +17,7 @@ async function caretaker(page: Page) {
   return desk
 }
 test('caretaker accepts, verifies the code and closes the handoff', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await request(page)
   const desk = await caretaker(page)
   const code = (await page.locator('.code button').innerText()).trim()
@@ -43,7 +43,7 @@ test('reloading each role restores an authorized handoff without replaying a com
   context.on('request', (req) => {
     if (req.url().endsWith('/commands')) actions.push(req.postDataJSON().action)
   })
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await request(page)
   await expect(page).toHaveURL(/case=PN-001/)
   await page.reload()
@@ -69,14 +69,14 @@ test('reloading each role restores an authorized handoff without replaying a com
   await page.bringToFront()
   await expect(page.locator('.success')).toContainText('3 people received')
   await page.getByRole('button', { name: 'All requests' }).click()
-  await expect(page).toHaveURL(/\/\?view=requests$/)
+  await expect(page).toHaveURL(/\/\?lab=1&view=requests$/)
   await page.reload()
   await expect(page.locator('.case-row')).toHaveCount(1)
   expect(actions).toEqual(['ask', 'accept', 'arrive'])
 })
 
 test('demo credits include the browser dependency notices and the map sources', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await expect(page.locator('.credit')).toContainText('© OpenMapTiles')
   await expect(page.locator('.credit')).toContainText('© OpenStreetMap')
   await page.getByRole('button', { name: 'Demo mode' }).click()
@@ -98,7 +98,7 @@ test('demo credits include the browser dependency notices and the map sources', 
 })
 
 test('withdrawal opens a backup; cancel and reset', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await request(page)
   const desk = await caretaker(page)
   await desk.bringToFront()
@@ -123,7 +123,7 @@ test('withdrawal opens a backup; cancel and reset', async ({ page }) => {
 
 test('mobile map, group size, requirements and landmark', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 })
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await page.getByText('Map', { exact: true }).click()
   await expect(page.locator('.map-preview')).toContainText('Garden Hall')
   await page.getByText('List', { exact: true }).click()
@@ -140,7 +140,7 @@ test('mobile map, group size, requirements and landmark', async ({ page }) => {
 })
 
 test('a lost response can be retried without creating a second request', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await page.route(
     '**/api/v1/commands',
     async (route) => {
@@ -162,7 +162,7 @@ test('a lost response can be retried without creating a second request', async (
 
 test('a group without a match can stay together in the follow-up queue', async ({ page }) => {
   await page.route('**/delhi.webp', (route) => route.abort())
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await page.getByText('3 people').click()
   for (let i = 3; i < 17; i++) await page.getByLabel('One more person').click()
   await page.getByText('Show matches (0)').click()

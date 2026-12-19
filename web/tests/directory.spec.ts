@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('the directory and handoff use separate datasets', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await page.getByRole('button', { name: 'Delhi directory 383' }).click()
   await expect(page.locator('.directory-summary')).toContainText('172 mapped · 211 list only')
   await expect(page.locator('.planner-open')).toHaveCount(0)

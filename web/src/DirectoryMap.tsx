@@ -4,7 +4,7 @@ import 'leaflet.markercluster'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import { Maximize, Minus, Plus } from 'lucide-react'
 import { MapCredit } from './CityMap'
-import { locations, type Mapped } from './directory'
+import { entryLabel, locations, type Mapped } from './directory'
 
 // Outer edges of OpenFreeMap tiles 2920–2929 / 1703–1712, zoom 12.
 const bounds = L.latLngBounds([28.22697004, 76.640625], [28.99853181, 77.51953125])
@@ -90,11 +90,17 @@ export function DirectoryMap({
   landmark,
   onSelect,
   detail,
+  simulation = false,
+  field = false,
+  trip,
 }: {
   pins: Mapped[]
   landmark: string
   onSelect: (site: Mapped) => void
   detail: boolean
+  simulation?: boolean
+  field?: boolean
+  trip?: { lat: number; lon: number }
 }) {
   const el = useRef<HTMLDivElement>(null)
   const ref = useRef<L.Map | null>(null)
@@ -103,6 +109,7 @@ export function DirectoryMap({
   choose.current = onSelect
   const [level, setLevel] = useState(11)
   const [failed, setFailed] = useState(false)
+  const demos = pins.filter((site) => 'demo' in site).length
   useEffect(() => {
     const map = L.map(el.current!, {
       attributionControl: false,
@@ -151,30 +158,34 @@ export function DirectoryMap({
       spiderfyDistanceMultiplier: 1.5,
       iconCreateFunction(cluster) {
         const count = cluster.getChildCount()
+        const simulated = cluster
+          .getAllChildMarkers()
+          .filter((m) => m.options.icon?.options.className?.includes('demo-dot')).length
+        const kind = simulated === count ? 'demo-only' : simulated ? 'mixed' : ''
         const diameter = count > 20 ? 46 : count >= 5 ? 39 : 33
         return L.divIcon({
-          className: 'directory-cluster',
+          className: `directory-cluster ${kind}`,
           iconSize: [diameter, diameter],
-          html: `<span aria-label="${count} shelter records">${count}</span>`,
+          html: `<span aria-label="${field ? `${count} DUSIB records` : `${count - simulated} historical, ${simulated} demo`}">${count}</span>`,
         })
       },
     }).addTo(map)
     const extent = L.latLngBounds([])
-    const icon = L.divIcon({
-      className: detail ? 'directory-dot chosen' : 'directory-dot',
-      iconSize: [32, 32],
-      html: '<i></i>',
-    })
     markers.addLayers(
       pins.map((site) => {
         const pos = L.latLng(site.lat, site.lon)
         extent.extend(pos)
-        const marker = L.marker(pos, { icon, title: `NS ${site.code} · ${site.name}` }).on('click', () =>
-          choose.current(site),
-        )
-        if (detail) {
+        const area = field && 'quality' in site && site.quality === 'area'
+        const title = `${simulation ? 'Simulation' : entryLabel(site)} · ${area ? 'Approximate area · ' : ''}${site.name}`
+        const icon = L.divIcon({
+          className: `directory-dot ${area ? 'area-pin' : ''} ${'demo' in site ? 'demo-dot' : ''} ${detail ? 'chosen' : ''}`,
+          iconSize: [32, 32],
+          html: '<i></i>',
+        })
+        const marker = L.marker(pos, { icon, title }).on('click', () => choose.current(site))
+        if (detail && !simulation) {
           const content = document.createElement('strong')
-          content.textContent = `NS ${site.code} · ${site.name}`
+          content.textContent = title
           marker.bindTooltip(content, {
             permanent: true,
             direction: 'top',
@@ -185,17 +196,33 @@ export function DirectoryMap({
         return marker
       }),
     )
-    const origin = locations[landmark]
+    const origin: L.LatLngTuple = trip ? [trip.lat, trip.lon] : locations[landmark]
     if (origin) extent.extend(origin)
+    const line =
+      trip && pins.length === 1
+        ? L.polyline([origin, [pins[0].lat, pins[0].lon]], {
+            color: '#c2481e',
+            weight: 3,
+            dashArray: '5 6',
+            interactive: false,
+          }).addTo(map)
+        : null
     const start = origin
       ? L.marker(origin, {
           icon: L.divIcon({ className: 'origin', iconSize: [0, 0], html: '<i></i>' }),
-          title: landmark,
+          title: field ? 'Origin' : trip ? 'Simulated group origin' : landmark,
         }).addTo(map)
       : null
     home.current = () => {
       if (!map.getSize().x) return
       if (!pins.length) map.setView([28.64, 77.19], 11, { animate: false })
+      else if (simulation)
+        map.fitBounds(extent, {
+          paddingTopLeft: [42, 42],
+          paddingBottomRight: [82, 88],
+          maxZoom: 13.5,
+          animate: false,
+        })
       else map.fitBounds(extent, { padding: [40, 62], maxZoom: 13.5, animate: false })
     }
     home.current()
@@ -233,12 +260,13 @@ export function DirectoryMap({
       cancelAnimationFrame(frame)
       markers.remove()
       start?.remove()
+      line?.remove()
     }
-  }, [pins, landmark, detail])
+  }, [pins, landmark, detail, simulation, trip, field])
 
   return (
     <div className="city directory-city">
-      <div ref={el} className="map" aria-label="Delhi historical shelter locations" />
+      <div ref={el} className="map" aria-label="Delhi shelter locations" />
       <div className="map-tools">
         <button className="map-button" aria-label="Fit shelter locations" onClick={() => home.current()}>
           <Maximize />
@@ -263,17 +291,30 @@ export function DirectoryMap({
         </div>
       </div>
       <div className="legend">
-        <span>
-          <i />
-          {detail && pins.length ? 'Approximate pin' : `${pins.length} mapped`}
-        </span>
-        {landmark && (
+        {pins.length > demos && (
           <span>
             <i />
+            {field ? `${pins.length} DUSIB · grey = area only` : `${pins.length - demos} historical`}
+          </span>
+        )}
+        {demos > 0 && (
+          <span className="demo-key">
+            <i />
+            {simulation ? 'Simulation' : `${demos} demo`}
+          </span>
+        )}
+        {trip && (
+          <span>
+            <i className="landmark-key" />
+            Origin
+          </span>
+        )}
+        {landmark && (
+          <span>
+            <i className="landmark-key" />
             {landmark}
           </span>
         )}
-        {!landmark && <span>Historical data</span>}
       </div>
       {(failed || !pins.length) && (
         <p className="directory-map-message">

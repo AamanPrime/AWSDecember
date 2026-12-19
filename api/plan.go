@@ -87,6 +87,19 @@ type planningProblem struct {
 }
 
 func newProblem(s *Shift, groups []Need, now int64) (*planningProblem, *Problem) {
+	for _, n := range groups {
+		if _, ok := origins[n.Origin]; !ok {
+			return nil, invalid("Choose a landmark and 1–20 people per group.")
+		}
+	}
+	return buildProblem(s, groups, now, func(i int, site *Site) int {
+		o := origins[groups[i].Origin]
+		// Same reference map scale as web/src/model.ts. No travel-time inference.
+		return int(math.Ceil(1000 * math.Hypot(float64(o.X-site.X), float64(o.Y-site.Y)) / 85.4))
+	})
+}
+
+func buildProblem(s *Shift, groups []Need, now int64, metres func(int, *Site) int) (*planningProblem, *Problem) {
 	if len(groups) == 0 || len(groups) > maxGroups || len(s.Sites) > maxSites {
 		return nil, invalid("PLAN_LIMIT: choose 1–10 groups and up to 10 shelters.")
 	}
@@ -102,17 +115,19 @@ func newProblem(s *Shift, groups []Need, now int64) (*planningProblem, *Problem)
 		p.free[j] = s.budget(site, now)
 	}
 	for i, n := range groups {
-		o, ok := origins[n.Origin]
-		if !ok || n.Size < 1 || n.Size > 20 {
+		if n.Size < 1 || n.Size > 20 {
 			return nil, invalid("Choose a landmark and 1–20 people per group.")
 		}
 		for j, site := range p.sites {
 			e := &p.edges[i][j]
+			if !s.Team.hasDesk(site.ID) {
+				e.reason = "NO_CARETAKER"
+				continue
+			}
 			if e.reason = exclusion(n, site, p.free[j], now); e.reason != "" {
 				continue
 			}
-			// Same reference map scale as web/src/model.ts. No travel-time inference.
-			e.metres = int(math.Ceil(1000 * math.Hypot(float64(o.X-site.X), float64(o.Y-site.Y)) / 85.4))
+			e.metres = metres(i, site)
 			e.gain = score{n.Size, 1, int64(n.Size * e.metres), now - site.Checked,
 				uint64(len(p.sites)-j) << p.shift(i)}
 		}

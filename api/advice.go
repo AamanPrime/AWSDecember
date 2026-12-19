@@ -9,7 +9,6 @@ import (
 	"net/http"
 	"os"
 	"regexp"
-	"strings"
 	"time"
 )
 
@@ -134,22 +133,35 @@ func (a *server) advice(w http.ResponseWriter, r *http.Request) {
 		seen[d.ID] = true
 		groups = append(groups, Need{d.Origin, d.Size, *d.Family, *d.Access})
 	}
-	// Unlike change(), a preview must not persist even an overdue expiry.
+	s, role, now := a.planningShift(w, r, key, auth)
+	if s == nil {
+		return
+	}
+	_, user, _ := s.identity(auth, now)
+	a.compare(w, r, actorKey(key, user), role, now, s, req, groups)
+}
+
+// Unlike change(), a preview must not persist even an overdue expiry.
+func (a *server) planningShift(w http.ResponseWriter, r *http.Request, key, auth string) (*Shift, string, int64) {
 	s, err := a.db.load(r.Context(), key)
 	if err != nil {
 		unavailable(w, err)
-		return
-	}
-	role, _, _ := strings.Cut(auth, ".")
-	if !hmac.Equal([]byte(auth), []byte(token(s, role))) {
-		fail(w, 401, "Shift changed. Reload to reconnect.")
-		return
+		return nil, "", 0
 	}
 	now := a.now()
+	role, _, valid := s.identity(auth, now)
+	if !valid {
+		fail(w, 401, "Shift changed. Reload to reconnect.")
+		return nil, "", 0
+	}
 	if s.Replay != nil || role != "volunteer" || !authorized(role, "advise", nil, Need{}, now) {
 		fail(w, 403, "Only the shift volunteer can plan groups.")
-		return
+		return nil, "", 0
 	}
+	return s, role, now
+}
+
+func (a *server) compare(w http.ResponseWriter, r *http.Request, key, role string, now int64, s *Shift, req comparisonRequest, groups []Need) {
 	deadline := now + 30
 	pending := make(map[string]int)
 	for _, c := range s.Cases {

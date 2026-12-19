@@ -6,7 +6,7 @@ export type RecordSite = {
   district?: string
   capacity: number | null
   nights: (number | null)[]
-  quality: 'reported' | 'reversed' | 'missing' | 'invalid' | 'review'
+  quality: 'reported' | 'reversed' | 'missing' | 'invalid' | 'review' | 'area'
   lat?: number
   lon?: number
 }
@@ -18,10 +18,16 @@ export type Snapshot = {
   sites: RecordSite[]
 }
 
-export type Mapped = RecordSite & { lat: number; lon: number }
-export function mapped(site: RecordSite): site is Mapped {
+type Coordinates = { lat: number; lon: number }
+export type DemoEntry = Coordinates & { demo: true; code: string; name: string; area: string }
+export type Entry = RecordSite | DemoEntry
+export type Mapped = Entry & Coordinates
+export function mapped<T extends Entry>(site: T): site is T & Coordinates {
   return site.lat != null && site.lon != null
 }
+
+export const entryID = (site: Entry) => ('demo' in site ? site.code : `NS${site.code}`)
+export const entryLabel = (site: Entry) => ('demo' in site ? 'Demo' : `NS ${site.code}`)
 
 export const locations: Record<string, [number, number]> = {
   AIIMS: [28.567, 77.209],
@@ -36,9 +42,13 @@ export const locations: Record<string, [number, number]> = {
   'Rohini West': [28.7149, 77.1155],
 }
 
-export function distanceKm(site: RecordSite, landmark: string) {
+export function distanceKm(site: Entry, landmark: string) {
   if (!mapped(site) || !locations[landmark]) return Infinity
   const [lat, lon] = locations[landmark]
+  return separation(site, { lat, lon })
+}
+
+export function separation(site: Coordinates, { lat, lon }: Coordinates) {
   const rad = Math.PI / 180
   const h =
     Math.sin(((site.lat - lat) * rad) / 2) ** 2 +

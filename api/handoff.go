@@ -59,6 +59,7 @@ type Need struct {
 }
 type Case struct {
 	Need
+	Owner   string  `json:"owner,omitempty"`
 	ID      string  `json:"id"`
 	Site    string  `json:"site"`
 	State   string  `json:"state"`
@@ -79,6 +80,10 @@ type Command struct {
 	Advice  *AdviceRef `json:"advice,omitempty"`
 }
 type Shift struct {
+	Feed     *feedCache         `json:",omitempty"`
+	Geo      map[string]profile `json:",omitempty"`
+	Journeys []journey          `json:",omitempty"`
+	Team     *Team              `json:",omitempty"`
 	Version  int
 	Replay   *ReplayState `json:",omitempty"`
 	Secret   string
@@ -144,7 +149,7 @@ func (s *Shift) matches(n Need, now int64) []string {
 	o := origins[n.Origin]
 	ids := []string{}
 	for id, site := range s.Sites {
-		if site.matches(n, now) {
+		if s.Team.hasDesk(site.ID) && site.matches(n, now) {
 			ids = append(ids, id)
 		}
 	}
@@ -167,7 +172,7 @@ func authorized(role, action string, site *Site, n Need, now int64) bool {
 		kind = "Volunteer"
 	}
 	ctx := cedar.RecordMap{
-		"own":      cedar.Boolean(role == "volunteer"), // Each isolated shift has one volunteer.
+		"own":      cedar.Boolean(role == "volunteer"), // Team case ownership is checked before dispatch.
 		"assigned": cedar.Boolean(site != nil && role == site.ID),
 		"fresh":    cedar.Boolean(site != nil && site.Checked+freshness > now),
 		"suitable": cedar.Boolean(site != nil && site.suitable(n)),
@@ -256,6 +261,9 @@ func (s *Shift) apply(role string, cmd Command, now int64) (string, *Problem) {
 	if newCase || action == "ask" {
 		if _, ok := origins[cmd.Origin]; !ok || cmd.Size < 1 || cmd.Size > 20 {
 			return "", invalid("Choose a landmark and 1–20 people.")
+		}
+		if action == "ask" && !s.Team.hasDesk(site.ID) {
+			return "", conflict("No approved caretaker at this shelter. Choose another site.")
 		}
 		if action == "ask" && !site.matches(cmd.Need, now) {
 			return "", conflict("Shelter no longer matches. Choose another site.")

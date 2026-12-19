@@ -1,0 +1,1479 @@
+{
+  "005": {
+    "anchor": "DGD, Shahjada Bagh",
+    "lat": 28.670343,
+    "lon": 77.170329,
+    "name": "Shahzada Bagh",
+    "ref": "OSM n7138534369"
+  },
+  "019": {
+    "anchor": "Nand Nagari",
+    "lat": 28.697517,
+    "lon": 77.306799,
+    "name": "Nand Nagari",
+    "ref": "OSM n10810949337"
+  },
+  "022": {
+    "anchor": "Mori Gate Gole Chakar",
+    "lat": 28.665389,
+    "lon": 77.2221,
+    "name": "Phool Mandi Building, Mori Gate",
+    "ref": "NS 136"
+  },
+  "064": {
+    "anchor": "DGD New Seemapuri",
+    "lat": 28.689479,
+    "lon": 77.327676,
+    "name": "F-Block, New Seemapuri",
+    "ref": "OSM n7138632270"
+  },
+  "080": {
+    "anchor": "Guru Teg Bahadur Hospital",
+    "lat": 28.686365,
+    "lon": 77.307613,
+    "name": "GTB chowk Near GTB Hospital",
+    "ref": "OSM w479716409"
+  },
+  "141": {
+    "anchor": "Nand Nagari",
+    "lat": 28.697517,
+    "lon": 77.306799,
+    "name": "Ram Lila Ground Nand Nagri",
+    "ref": "OSM n10810949337"
+  },
+  "194": {
+    "anchor": "Dwarka Sector-3",
+    "lat": 28.607707,
+    "lon": 77.040281,
+    "name": "Dwarka, Sector-3, Phase-III, Second Floor",
+    "ref": "OSM n13647498112"
+  },
+  "195": {
+    "anchor": "Dwarka Sector-3",
+    "lat": 28.607707,
+    "lon": 77.040281,
+    "name": "Dwarka, Sector-3, Phase-III, Third Floor (Family)",
+    "ref": "OSM n13647498112"
+  },
+  "196": {
+    "anchor": "Geeta Colony",
+    "lat": 28.651089,
+    "lon": 77.275,
+    "name": "Geeta Colony, Ground Floor",
+    "ref": "OSM n10815246202"
+  },
+  "197": {
+    "anchor": "Geeta Colony",
+    "lat": 28.651089,
+    "lon": 77.275,
+    "name": "Geeta Colony, Third Floor (Family)",
+    "ref": "OSM n10815246202"
+  },
+  "201": {
+    "anchor": "Shastri Park",
+    "lat": 28.67306,
+    "lon": 77.253839,
+    "name": "Shastri Park (Theka) Near Wine Soap",
+    "ref": "OSM n5743508116"
+  },
+  "205": {
+    "anchor": "DGD New Seemapuri",
+    "lat": 28.689479,
+    "lon": 77.327676,
+    "name": "Near DLF corner road no - 70 new seemapuri",
+    "ref": "OSM n7138632270"
+  },
+  "213": {
+    "anchor": "Badarpur Border",
+    "lat": 28.490516,
+    "lon": 77.304031,
+    "name": "Badarpur Border Near Toll Plaza",
+    "ref": "OSM n5561806282"
+  },
+  "248": {
+    "anchor": "Sabzi Mandi Tilak Nagar TNS-3",
+    "lat": 28.63913,
+    "lon": 77.09788,
+    "name": "Sabzi Mandi Tilak Nagar TNS-4",
+    "ref": "NS 222"
+  },
+  "252": {
+    "anchor": "Delhi Town Hall",
+    "lat": 28.657249,
+    "lon": 77.227467,
+    "name": "Porta Cabin-1, Dangal Maidan Parking near Town Hall Chandni Chowk.",
+    "ref": "OSM w265824673"
+  },
+  "253": {
+    "anchor": "Delhi Town Hall",
+    "lat": 28.657249,
+    "lon": 77.227467,
+    "name": "Porta Cabin-2, Dangal Maidan Parking near Town Hall Chandni Chowk.",
+    "ref": "OSM w265824673"
+  },
+  "254": {
+    "anchor": "Sarai Kale Khan in Parking",
+    "lat": 28.58813,
+    "lon": 77.2563,
+    "name": "Sarai Kale Khan in Parking (Family)",
+    "ref": "NS 250"
+  },
+  "255": {
+    "anchor": "Sarai Kale Khan in Parking",
+    "lat": 28.58813,
+    "lon": 77.2563,
+    "name": "Sarai Kale Khan in Parking (Family)",
+    "ref": "NS 250"
+  },
+  "258": {
+    "anchor": "Dwarka Sector 9",
+    "lat": 28.574282,
+    "lon": 77.065351,
+    "name": "Sector 9, Dwarka",
+    "ref": "OSM n347688615"
+  },
+  "259": {
+    "anchor": "Nangloi Railway Station",
+    "lat": 28.68213,
+    "lon": 77.056237,
+    "name": "Nangloi Railway Station, Nangloi Phase-II",
+    "ref": "OSM n915474404"
+  },
+  "501": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Footover Bridge Gate No.3, Opposite Side",
+    "ref": "OSM n4819415322"
+  },
+  "502": {
+    "anchor": "Sarai Kale Khan in Parking",
+    "lat": 28.58813,
+    "lon": 77.2563,
+    "name": "Sarai Kale Khan Parking Side near NS 662 - 1",
+    "ref": "NS 250"
+  },
+  "505": {
+    "anchor": "Raja Garden",
+    "lat": 28.652182,
+    "lon": 77.126306,
+    "name": "Raja Garden under flyover 1",
+    "ref": "OSM n2708265623"
+  },
+  "507": {
+    "anchor": "Nehru Place",
+    "lat": 28.551441,
+    "lon": 77.251739,
+    "name": "Nehru Place DDA Park near Flyover",
+    "ref": "OSM n1135153141"
+  },
+  "509": {
+    "anchor": "Okhla Sabzi Mandi",
+    "lat": 28.558502,
+    "lon": 77.263053,
+    "name": "Okhla Mandi-1 opposite Modi Flour Mill",
+    "ref": "OSM n5426391184"
+  },
+  "539": {
+    "anchor": "Nizamuddin Road Flyover",
+    "lat": 28.598082,
+    "lon": 77.255764,
+    "name": "Nizamuddin near Flyover Tikona Park-1",
+    "ref": "OSM w70258957"
+  },
+  "544": {
+    "anchor": "Near Britainia Chowk",
+    "lat": 28.683319,
+    "lon": 77.147746,
+    "name": "Britannia Chowk near NS 223",
+    "ref": "NS 223"
+  },
+  "546": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 1",
+    "ref": "NS 104"
+  },
+  "547": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 2",
+    "ref": "NS 104"
+  },
+  "550": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Footover Bridge, Gate No.3 (Opposite Side)",
+    "ref": "OSM n4819415322"
+  },
+  "555": {
+    "anchor": "Yamuna Bazar Old Bridge",
+    "lat": 28.6614,
+    "lon": 77.24495,
+    "name": "Old Yamuna Bridge (Iron Brigde) behind NS 98",
+    "ref": "NS 098"
+  },
+  "557": {
+    "anchor": "Nizamuddin Road Flyover",
+    "lat": 28.598082,
+    "lon": 77.255764,
+    "name": "Nizamuddin near Flyover Tikona Park-2",
+    "ref": "OSM w70258957"
+  },
+  "564": {
+    "anchor": "Guru Teg Bahadur Hospital",
+    "lat": 28.686365,
+    "lon": 77.307613,
+    "name": "GTB Hospital-1",
+    "ref": "OSM w479716409"
+  },
+  "571": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 7",
+    "ref": "NS 104"
+  },
+  "576": {
+    "anchor": "Jama Masjid Meena Bazar 1",
+    "lat": 28.652065,
+    "lon": 77.236023,
+    "name": "Jama Masjid Meena Bazar 2",
+    "ref": "NS 540"
+  },
+  "581": {
+    "anchor": "Lal Bahadur Shastri Hospital",
+    "lat": 28.618684,
+    "lon": 77.313542,
+    "name": "Lal Bahadur Shastri Hospital, Khichripur",
+    "ref": "OSM w286838807"
+  },
+  "582": {
+    "anchor": "Sarai Kale Khan in Parking",
+    "lat": 28.58813,
+    "lon": 77.2563,
+    "name": "Sarai Kale Khan (Parking Side)-1 near NS 662 - 2",
+    "ref": "NS 250"
+  },
+  "584": {
+    "anchor": "AIIMS near Metro Station Gate No.2",
+    "lat": 28.566572,
+    "lon": 77.207988,
+    "name": "AIIMS Metro Gate No.2",
+    "ref": "NS 574"
+  },
+  "588": {
+    "anchor": "Guru Teg Bahadur Hospital",
+    "lat": 28.686365,
+    "lon": 77.307613,
+    "name": "GTB Hospital-2",
+    "ref": "OSM w479716409"
+  },
+  "591": {
+    "anchor": "Welcome (Red Line)",
+    "lat": 28.671791,
+    "lon": 77.277847,
+    "name": "Welcome-1 near Metro Station",
+    "ref": "OSM n663758748"
+  },
+  "600": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Footover Bridge, Gate No. 3",
+    "ref": "OSM n4819415322"
+  },
+  "601": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Footover Bridge, Gate No.3",
+    "ref": "OSM n4819415322"
+  },
+  "605": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 8",
+    "ref": "NS 104"
+  },
+  "608": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS Safdarjung Road Side outside Raj Griha Vishram Sadan, Gate No. 5",
+    "ref": "OSM n4819415322"
+  },
+  "616": {
+    "anchor": "Lalita Park",
+    "lat": 28.632161,
+    "lon": 77.271016,
+    "name": "Lalita Park near Flyover DM Office East Pusta Road Geeta Colony",
+    "ref": "OSM n5743509251"
+  },
+  "618": {
+    "anchor": "Delhi Police Apartment",
+    "lat": 28.603958,
+    "lon": 77.289057,
+    "name": "Delhi Police Apartment Noida Link Road",
+    "ref": "OSM n6497707582"
+  },
+  "619": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Gate No.3",
+    "ref": "OSM n4819415322"
+  },
+  "620": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Gate No.3",
+    "ref": "OSM n4819415322"
+  },
+  "621": {
+    "anchor": "AIIMS Behind Hanger",
+    "lat": 28.5651,
+    "lon": 77.21348,
+    "name": "AIIMS near HANGER (Behind Hanger)",
+    "ref": "NS 536"
+  },
+  "622": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS near Footover Bridge Gate No.3",
+    "ref": "OSM n4819415322"
+  },
+  "626": {
+    "anchor": "Asaf Ali Road",
+    "lat": 28.642922,
+    "lon": 77.230111,
+    "name": "Haj Manzil, Asaf Ali Road (Basement & Ground Floor).",
+    "ref": "OSM w28103852"
+  },
+  "628": {
+    "anchor": "Community center Parda Bagh (IInd Floor)",
+    "lat": 28.649757,
+    "lon": 77.239737,
+    "name": "Community Hall at Parda Bagh (Ground Floor).",
+    "ref": "NS 178"
+  },
+  "630": {
+    "anchor": "Mori Gate Gole Chakar",
+    "lat": 28.665389,
+    "lon": 77.2221,
+    "name": "CFC at Phool Mandi (1st & 2nd Floor).",
+    "ref": "NS 136"
+  },
+  "635": {
+    "anchor": "Munirka",
+    "lat": 28.554886,
+    "lon": 77.171084,
+    "name": "Munirka Near R.K. Puram SEC.3",
+    "ref": "OSM n2707129357"
+  },
+  "637": {
+    "anchor": "Lok Nayak Hospital",
+    "lat": 28.640006,
+    "lon": 77.236035,
+    "name": "LNJP Hospital",
+    "ref": "OSM n9048226057"
+  },
+  "638": {
+    "anchor": "Mayur Vihar - I (Blue Line)",
+    "lat": 28.604086,
+    "lon": 77.289642,
+    "name": "Noida Link Road Mayur Vihar Phase-I",
+    "ref": "OSM n906772268"
+  },
+  "639": {
+    "anchor": "IIT Delhi Main Gate",
+    "lat": 28.545694,
+    "lon": 77.196487,
+    "name": "IIT Flyover East",
+    "ref": "OSM n301037272"
+  },
+  "640": {
+    "anchor": "Geeta Colony, Shamsan Ghat",
+    "lat": 28.65398,
+    "lon": 77.26386,
+    "name": "Geeta Colony, Shamshan Ghat",
+    "ref": "NS 130"
+  },
+  "641": {
+    "anchor": "Ganesh Nagar",
+    "lat": 28.625069,
+    "lon": 77.28517,
+    "name": "Ganesh Nagar",
+    "ref": "OSM n2809312966"
+  },
+  "642": {
+    "anchor": "Chand Cinema",
+    "lat": 28.612939,
+    "lon": 77.312567,
+    "name": "Chand Cinema",
+    "ref": "OSM n5743509401"
+  },
+  "644": {
+    "anchor": "Rohini Avantika Sector 1 Ground Floor",
+    "lat": 28.703441,
+    "lon": 77.099546,
+    "name": "Avantika Rohini",
+    "ref": "NS 179"
+  },
+  "650": {
+    "anchor": "Community center Parda Bagh (IInd Floor)",
+    "lat": 28.649757,
+    "lon": 77.239737,
+    "name": "Parda Bagh",
+    "ref": "NS 178"
+  },
+  "652": {
+    "anchor": "Kali Mandir, Sector - 3 Rohini for Men",
+    "lat": 28.69822,
+    "lon": 77.115752,
+    "name": "Kali Mandir Sector-3 Rohini.",
+    "ref": "NS 138"
+  },
+  "653": {
+    "anchor": "Kali Mandir, Sector - 3 Rohini for Men",
+    "lat": 28.69822,
+    "lon": 77.115752,
+    "name": "Kali Mandir Sector-3 Rohini.",
+    "ref": "NS 138"
+  },
+  "655": {
+    "anchor": "BVK D-4 Block Sultanpuri.",
+    "lat": 28.69885,
+    "lon": 77.07457,
+    "name": "D-4 Sultanpuri BVK Courtyard NS-72",
+    "ref": "NS 072"
+  },
+  "656": {
+    "anchor": "Sultanpuri",
+    "lat": 28.699655,
+    "lon": 77.066284,
+    "name": "Ramleela Maidan Jalebi Chowk Sultanpuri Mazra.",
+    "ref": "OSM n7840142242"
+  },
+  "657": {
+    "anchor": "A- Block JJR Colony Sultanpuri",
+    "lat": 28.694443,
+    "lon": 77.073435,
+    "name": "A Block Sultanpuri Courtyard NS 181",
+    "ref": "NS 181"
+  },
+  "661": {
+    "anchor": "Nizamuddin Road Flyover",
+    "lat": 28.598082,
+    "lon": 77.255764,
+    "name": "Nizamuddin near Flyover Tikona Park-3",
+    "ref": "OSM w70258957"
+  },
+  "662": {
+    "anchor": "Sarai Kale Khan in Parking",
+    "lat": 28.58813,
+    "lon": 77.2563,
+    "name": "Sarai Kale Khan Parking Side Hanger.",
+    "ref": "NS 250"
+  },
+  "664": {
+    "anchor": "Raja Garden",
+    "lat": 28.652182,
+    "lon": 77.126306,
+    "name": "Raja Garden under flyover 2",
+    "ref": "OSM n2708265623"
+  },
+  "667": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 3",
+    "ref": "NS 104"
+  },
+  "668": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 4",
+    "ref": "NS 104"
+  },
+  "669": {
+    "anchor": "Nizamuddin Road Flyover",
+    "lat": 28.598082,
+    "lon": 77.255764,
+    "name": "Nizamuddin near Flyover Tikona Park-4",
+    "ref": "OSM w70258957"
+  },
+  "671": {
+    "anchor": "Opp. Chattarpur Mandir (4 Nos Cabins)",
+    "lat": 28.508438,
+    "lon": 77.18536,
+    "name": "Chatterpur NS 238",
+    "ref": "NS 238"
+  },
+  "672": {
+    "anchor": "Kalkaji Mandir",
+    "lat": 28.550883,
+    "lon": 77.258526,
+    "name": "Kalkaji Mandir 1",
+    "ref": "NS 127"
+  },
+  "673": {
+    "anchor": "Kalkaji Mandir",
+    "lat": 28.549478,
+    "lon": 77.25909,
+    "name": "Kalkaji Mandir 2 near Kalkaji Metro Station",
+    "ref": "OSM n927873510"
+  },
+  "674": {
+    "anchor": "Modi Mill",
+    "lat": 28.555469,
+    "lon": 77.265113,
+    "name": "Modi Floor Mill-1 near T.C.S under flyover Mathura Road",
+    "ref": "OSM n5455135431"
+  },
+  "675": {
+    "anchor": "Okhla Sabzi Mandi",
+    "lat": 28.558502,
+    "lon": 77.263053,
+    "name": "Okhla Mandi-2",
+    "ref": "OSM n5426391184"
+  },
+  "676": {
+    "anchor": "Near Sai Baba Mandir Lodhi road",
+    "lat": 28.589472,
+    "lon": 77.227841,
+    "name": "Lodhi Road-1 Footover Bridge Sai Baba Temple",
+    "ref": "NS 218"
+  },
+  "679": {
+    "anchor": "Mori Gate Terminal - 2",
+    "lat": 28.666666,
+    "lon": 77.224844,
+    "name": "Mori Gate Terminal Khoa Mandi near NS 210",
+    "ref": "NS 210"
+  },
+  "681": {
+    "anchor": "Asaf Ali Road",
+    "lat": 28.642922,
+    "lon": 77.230111,
+    "name": "Asaf Ali Road Opposite Delhi Stock Exchange",
+    "ref": "OSM w28103852"
+  },
+  "685": {
+    "anchor": "Jama Masjid Meena Bazar 1",
+    "lat": 28.652065,
+    "lon": 77.236023,
+    "name": "Jama Masjid, Meena Bazar (Hanger)",
+    "ref": "NS 540"
+  },
+  "687": {
+    "anchor": "Community Hall at A, B & C Block Mangolpuri",
+    "lat": 28.693691,
+    "lon": 77.091889,
+    "name": "A B & C Block Mangolpuri",
+    "ref": "NS 182"
+  },
+  "691": {
+    "anchor": "Anand Vihar ISBT",
+    "lat": 28.646753,
+    "lon": 77.318004,
+    "name": "Anand Vihar, ISBT",
+    "ref": "OSM n4439250989"
+  },
+  "693": {
+    "anchor": "Asaf Ali Road",
+    "lat": 28.642922,
+    "lon": 77.230111,
+    "name": "Delhi Gate 1 Asaf Ali Road (Stock Exchange)",
+    "ref": "OSM w28103852"
+  },
+  "695": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 5",
+    "ref": "NS 104"
+  },
+  "696": {
+    "anchor": "Gurudwara Bangla Sahib",
+    "lat": 28.62797,
+    "lon": 77.20929,
+    "name": "Bangla Sahib Gurudwara 6",
+    "ref": "NS 104"
+  },
+  "697": {
+    "anchor": "Sant Nagar",
+    "lat": 28.554835,
+    "lon": 77.249519,
+    "name": "Sant Nagar",
+    "ref": "OSM n2822600901"
+  },
+  "698": {
+    "anchor": "Nehru Place",
+    "lat": 28.551441,
+    "lon": 77.251739,
+    "name": "Nehru Place DDA Park",
+    "ref": "OSM n1135153141"
+  },
+  "701": {
+    "anchor": "Dwarka Sector-3",
+    "lat": 28.607707,
+    "lon": 77.040281,
+    "name": "Dwarka Sector-3 Phase-III Ground Floor",
+    "ref": "OSM n13647498112"
+  },
+  "702": {
+    "anchor": "Dwarka Sector-3",
+    "lat": 28.607707,
+    "lon": 77.040281,
+    "name": "Dwarka Sector-3 Phase-III First Floor",
+    "ref": "OSM n13647498112"
+  },
+  "703": {
+    "anchor": "Geeta Colony",
+    "lat": 28.651089,
+    "lon": 77.275,
+    "name": "Geeta Colony First Floor",
+    "ref": "OSM n10815246202"
+  },
+  "704": {
+    "anchor": "Geeta Colony",
+    "lat": 28.651089,
+    "lon": 77.275,
+    "name": "Geeta Colony Second Floor",
+    "ref": "OSM n10815246202"
+  },
+  "705": {
+    "anchor": "Hyatt Hotel",
+    "lat": 28.570176,
+    "lon": 77.185719,
+    "name": "Bikaji Kama Place Opposite Hayat Hotel",
+    "ref": "OSM n315999030"
+  },
+  "706": {
+    "anchor": "Hyatt Hotel",
+    "lat": 28.570176,
+    "lon": 77.185719,
+    "name": "R. K. Puram Near Hayat Hotel",
+    "ref": "OSM n315999030"
+  },
+  "707": {
+    "anchor": "Yamuna Bazar Old Bridge",
+    "lat": 28.6614,
+    "lon": 77.24495,
+    "name": "Old Yamuna Bridge 2",
+    "ref": "NS 098"
+  },
+  "708": {
+    "anchor": "Pandav Nagar Samaspur Jagir Village",
+    "lat": 28.615485,
+    "lon": 77.284351,
+    "name": "Pandav Nagar",
+    "ref": "OSM n5741894536"
+  },
+  "709": {
+    "anchor": "NTPC Eco Park",
+    "lat": 28.521504,
+    "lon": 77.317193,
+    "name": "Badarpur near Girl School (NTPC)",
+    "ref": "OSM w188617256"
+  },
+  "710": {
+    "anchor": "Institute of Human Behaviour and Allied Sciences Gate Number 1",
+    "lat": 28.67911,
+    "lon": 77.305098,
+    "name": "IHBAS Mental Hospital-1 near GTB Hospital",
+    "ref": "OSM n12864915364"
+  },
+  "711": {
+    "anchor": "Mayur Vihar - I (Blue Line)",
+    "lat": 28.604086,
+    "lon": 77.289642,
+    "name": "Mayur Vihar Phase-I near Metro Station",
+    "ref": "OSM n906772268"
+  },
+  "712": {
+    "anchor": "Rama Krishna Puram, Sector-12",
+    "lat": 28.575166,
+    "lon": 77.17777,
+    "name": "R.K. Puram Sector 12 near Vasant Vihar",
+    "ref": "OSM n5575445727"
+  },
+  "713": {
+    "anchor": "Yamuna Bazar Old Bridge",
+    "lat": 28.6614,
+    "lon": 77.24495,
+    "name": "Old Yamuna Bridge 3",
+    "ref": "NS 098"
+  },
+  "714": {
+    "anchor": "Yamuna Bazar Old Bridge",
+    "lat": 28.6614,
+    "lon": 77.24495,
+    "name": "Old Yamuna Bridge 4",
+    "ref": "NS 098"
+  },
+  "717": {
+    "anchor": "Holiday Inn",
+    "lat": 28.590469,
+    "lon": 77.2984,
+    "name": "Holiday Inn Hotel Mayur Vihar",
+    "ref": "OSM n4641398181"
+  },
+  "722": {
+    "anchor": "Badarpur Border",
+    "lat": 28.490516,
+    "lon": 77.304031,
+    "name": "Badarpur MCD Toll Plaza near NS 213",
+    "ref": "OSM n5561806282"
+  },
+  "727": {
+    "anchor": "Auxilium Higher Secondary School",
+    "lat": 28.576147,
+    "lon": 77.174085,
+    "name": "R.K. Puram Sector 12 near Auxilium Convent School",
+    "ref": "OSM w1390005706"
+  },
+  "728": {
+    "anchor": "Near Sai Baba Mandir Lodhi road",
+    "lat": 28.589472,
+    "lon": 77.227841,
+    "name": "Lodhi Road-2 near Bus Stop Sai Baba Temple",
+    "ref": "NS 218"
+  },
+  "730": {
+    "anchor": "Rohini Avantika Sector 1 Ground Floor",
+    "lat": 28.703441,
+    "lon": 77.099546,
+    "name": "Rohini Avantika Sector 1 First Floor",
+    "ref": "NS 179"
+  },
+  "731": {
+    "anchor": "Rohini Avantika Sector 1 Ground Floor",
+    "lat": 28.703441,
+    "lon": 77.099546,
+    "name": "Rohini Avantika Sector 1 Second Floor",
+    "ref": "NS 179"
+  },
+  "732": {
+    "anchor": "Rohini Avantika Sector 1 Ground Floor",
+    "lat": 28.703441,
+    "lon": 77.099546,
+    "name": "Rohini Avantika Sector 1 Third Floor",
+    "ref": "NS 179"
+  },
+  "733": {
+    "anchor": "Sector-22 Rohini Ground Floor",
+    "lat": 28.714088,
+    "lon": 77.061102,
+    "name": "Sector-22 Rohini First Floor",
+    "ref": "NS 193"
+  },
+  "734": {
+    "anchor": "Sector-22 Rohini Ground Floor",
+    "lat": 28.714088,
+    "lon": 77.061102,
+    "name": "Sector-22 Rohini Second Floor",
+    "ref": "NS 193"
+  },
+  "735": {
+    "anchor": "Sector-22 Rohini Ground Floor",
+    "lat": 28.714088,
+    "lon": 77.061102,
+    "name": "Sector-22 Rohini Third Floor",
+    "ref": "NS 193"
+  },
+  "736": {
+    "anchor": "Kalkaji Mandir",
+    "lat": 28.550883,
+    "lon": 77.258526,
+    "name": "Kalkaji Mandir 3",
+    "ref": "NS 127"
+  },
+  "739": {
+    "anchor": "Modi Mill",
+    "lat": 28.555469,
+    "lon": 77.265113,
+    "name": "Modi Floor Mill-2",
+    "ref": "OSM n5455135431"
+  },
+  "740": {
+    "anchor": "Okhla Sabzi Mandi",
+    "lat": 28.558502,
+    "lon": 77.263053,
+    "name": "Okhla Mandi-3",
+    "ref": "OSM n5426391184"
+  },
+  "741": {
+    "anchor": "Yusuf Sarai",
+    "lat": 28.562743,
+    "lon": 77.207715,
+    "name": "AIIMS near Yusuf Sarai",
+    "ref": "OSM n5567166785"
+  },
+  "742": {
+    "anchor": "Near Sai Baba Mandir Lodhi road",
+    "lat": 28.589472,
+    "lon": 77.227841,
+    "name": "Lodhi Road-3 near Sai Baba Mandir",
+    "ref": "NS 218"
+  },
+  "743": {
+    "anchor": "Nizamuddin Road Flyover",
+    "lat": 28.598082,
+    "lon": 77.255764,
+    "name": "Nizamuddin near Flyover Tikona Park-5",
+    "ref": "OSM w70258957"
+  },
+  "744": {
+    "anchor": "Welcome (Red Line)",
+    "lat": 28.671791,
+    "lon": 77.277847,
+    "name": "Welcome-4",
+    "ref": "OSM n663758748"
+  },
+  "745": {
+    "anchor": "Chacha Nehru Bal Chikitsalaya",
+    "lat": 28.653163,
+    "lon": 77.268342,
+    "name": "Chacha Nehru Hospital near Geeta Colony Flyover",
+    "ref": "OSM n7138493229"
+  },
+  "746": {
+    "anchor": "Chacha Nehru Bal Chikitsalaya",
+    "lat": 28.653163,
+    "lon": 77.268342,
+    "name": "Chacha Nehru Hospital near Petrol Pump",
+    "ref": "OSM n7138493229"
+  },
+  "747": {
+    "anchor": "DND Flyway",
+    "lat": 28.579835,
+    "lon": 77.299316,
+    "name": "Under DND Flyover Mayur Vihar",
+    "ref": "OSM w71435173"
+  },
+  "748": {
+    "anchor": "Institute of Human Behaviour and Allied Sciences Gate Number 1",
+    "lat": 28.67911,
+    "lon": 77.305098,
+    "name": "IHBAS Mental Hospital-2 near GTB Hospital",
+    "ref": "OSM n12864915364"
+  },
+  "752": {
+    "anchor": "B Block Mangolpuri",
+    "lat": 28.690003,
+    "lon": 77.096444,
+    "name": "B Block Mangolpuri",
+    "ref": "OSM n5818161009"
+  },
+  "754": {
+    "anchor": "Near Britainia Chowk",
+    "lat": 28.683319,
+    "lon": 77.147746,
+    "name": "Keshav Puram near Britannia Chowk",
+    "ref": "NS 223"
+  },
+  "755": {
+    "anchor": "Near Britainia Chowk",
+    "lat": 28.683319,
+    "lon": 77.147746,
+    "name": "Britannia Chowk near NS 226",
+    "ref": "NS 223"
+  },
+  "758": {
+    "anchor": "Sarai Basti",
+    "lat": 28.668697,
+    "lon": 77.175766,
+    "name": "Sarai Basti Ground Floor",
+    "ref": "OSM n13270043791"
+  },
+  "759": {
+    "anchor": "Welcome (Red Line)",
+    "lat": 28.671791,
+    "lon": 77.277847,
+    "name": "Welcome-5",
+    "ref": "OSM n663758748"
+  },
+  "761": {
+    "anchor": "Pratap Nagar",
+    "lat": 28.666718,
+    "lon": 77.198897,
+    "name": "Gulabi Bagh 1 near Pratap Nagar Metro Station",
+    "ref": "OSM n268381457"
+  },
+  "762": {
+    "anchor": "Pratap Nagar",
+    "lat": 28.666718,
+    "lon": 77.198897,
+    "name": "Gulabi Bagh 2 near Pratap Nagar Metro Station",
+    "ref": "OSM n268381457"
+  },
+  "764": {
+    "anchor": "Rithala",
+    "lat": 28.720806,
+    "lon": 77.107181,
+    "name": "Rohini Sector 5 near Rithala Metro Station",
+    "ref": "OSM n268381455"
+  },
+  "765": {
+    "anchor": "Sector-22 Rohini Ground Floor",
+    "lat": 28.714088,
+    "lon": 77.061102,
+    "name": "Rohini Sector 22 near Amar Vihar Thana",
+    "ref": "NS 193"
+  },
+  "771": {
+    "anchor": "Near Sai Baba Mandir Lodhi road",
+    "lat": 28.589472,
+    "lon": 77.227841,
+    "name": "Lodhi Road-4 near Sai Baba Mandir",
+    "ref": "NS 218"
+  },
+  "773": {
+    "anchor": "All India Institute of Medical Sciences",
+    "lat": 28.568867,
+    "lon": 77.213652,
+    "name": "AIIMS Gate No.3",
+    "ref": "OSM n4819415322"
+  },
+  "774": {
+    "anchor": "Guru Teg Bahadur Hospital",
+    "lat": 28.686365,
+    "lon": 77.307613,
+    "name": "GTB Hospital-3",
+    "ref": "OSM w479716409"
+  },
+  "775": {
+    "anchor": "Institute of Human Behaviour and Allied Sciences Gate Number 1",
+    "lat": 28.67911,
+    "lon": 77.305098,
+    "name": "IHBAS Mental Hospital-3 near GTB Hospital",
+    "ref": "OSM n12864915364"
+  },
+  "776": {
+    "anchor": "Welcome (Red Line)",
+    "lat": 28.671791,
+    "lon": 77.277847,
+    "name": "Welcome-2",
+    "ref": "OSM n663758748"
+  },
+  "777": {
+    "anchor": "Welcome (Red Line)",
+    "lat": 28.671791,
+    "lon": 77.277847,
+    "name": "Welcome-3",
+    "ref": "OSM n663758748"
+  },
+  "778": {
+    "anchor": "Shivaji Park",
+    "lat": 28.67496,
+    "lon": 77.130457,
+    "name": "Shivaji Park-1 Metro Station",
+    "ref": "OSM n600644865"
+  },
+  "779": {
+    "anchor": "Shivaji Park",
+    "lat": 28.67496,
+    "lon": 77.130457,
+    "name": "Shivaji Park-2 near Metro Station",
+    "ref": "OSM n600644865"
+  },
+  "780": {
+    "anchor": "Madipur",
+    "lat": 28.676405,
+    "lon": 77.119345,
+    "name": "Madipur-2 near Metro Station",
+    "ref": "OSM n600644828"
+  },
+  "781": {
+    "anchor": "Madipur",
+    "lat": 28.676405,
+    "lon": 77.119345,
+    "name": "Madipur-3 near Metro Station",
+    "ref": "OSM n600644828"
+  },
+  "783": {
+    "anchor": "Sarai Kale Khan in Parking",
+    "lat": 28.58813,
+    "lon": 77.2563,
+    "name": "Sarai Kale Khan Parking Side - 3",
+    "ref": "NS 250"
+  },
+  "785": {
+    "anchor": "Hanuman Mandir Yamuna Bazar",
+    "lat": 28.661018,
+    "lon": 77.237538,
+    "name": "Old Hanuman Mandir-1",
+    "ref": "NS 116"
+  },
+  "786": {
+    "anchor": "Hanuman Mandir Yamuna Bazar",
+    "lat": 28.661018,
+    "lon": 77.237538,
+    "name": "Old Hanuman Mandir-2",
+    "ref": "NS 116"
+  },
+  "787": {
+    "anchor": "Hanuman Mandir Yamuna Bazar",
+    "lat": 28.661018,
+    "lon": 77.237538,
+    "name": "Old Hanuman Mandir-3",
+    "ref": "NS 116"
+  },
+  "788": {
+    "anchor": "Govind Ballabh Pant Hospital",
+    "lat": 28.638644,
+    "lon": 77.234276,
+    "name": "GB Pant Hospital-1 near Gate No.9",
+    "ref": "OSM w289405076"
+  },
+  "789": {
+    "anchor": "Govind Ballabh Pant Hospital",
+    "lat": 28.638644,
+    "lon": 77.234276,
+    "name": "GB Pant Hospital-2 near Gate No.9",
+    "ref": "OSM w289405076"
+  },
+  "790": {
+    "anchor": "Govind Ballabh Pant Hospital",
+    "lat": 28.638644,
+    "lon": 77.234276,
+    "name": "GB Pant Hospital-3 near Gate No.9",
+    "ref": "OSM w289405076"
+  },
+  "791": {
+    "anchor": "Govind Ballabh Pant Hospital",
+    "lat": 28.638644,
+    "lon": 77.234276,
+    "name": "GB Pant Hospital-4 near Gate No.9",
+    "ref": "OSM w289405076"
+  },
+  "792": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "AIIMS Gate No.9 Opposite Safdarjung Hospital sports injury centre-10",
+    "ref": "OSM n7138493195"
+  },
+  "793": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-1",
+    "ref": "OSM n7138493195"
+  },
+  "794": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-2",
+    "ref": "OSM n7138493195"
+  },
+  "795": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-3",
+    "ref": "OSM n7138493195"
+  },
+  "796": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-4",
+    "ref": "OSM n7138493195"
+  },
+  "797": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-5",
+    "ref": "OSM n7138493195"
+  },
+  "798": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-6",
+    "ref": "OSM n7138493195"
+  },
+  "799": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-7",
+    "ref": "OSM n7138493195"
+  },
+  "800": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-8",
+    "ref": "OSM n7138493195"
+  },
+  "812": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Hospital Opposite Gate No.9 sports injury centre-9",
+    "ref": "OSM n7138493195"
+  },
+  "813": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital near Gate No.6 (Tent-1)",
+    "ref": "OSM w34404757"
+  },
+  "814": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital near Gate No.6 (Tent-2)",
+    "ref": "OSM w34404757"
+  },
+  "815": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital near Gate No.6 (Tent-3)",
+    "ref": "OSM w34404757"
+  },
+  "816": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital near Gate No.6 (Tent-4)",
+    "ref": "OSM w34404757"
+  },
+  "817": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital near Gate No.6 (Tent-5)",
+    "ref": "OSM w34404757"
+  },
+  "818": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital near Gate No.6 (Tent-6)",
+    "ref": "OSM w34404757"
+  },
+  "819": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-1)",
+    "ref": "OSM n7138534287"
+  },
+  "820": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-2)",
+    "ref": "OSM n7138534287"
+  },
+  "821": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-3)",
+    "ref": "OSM n7138534287"
+  },
+  "822": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-4)",
+    "ref": "OSM n7138534287"
+  },
+  "823": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-5)",
+    "ref": "OSM n7138534287"
+  },
+  "824": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-6)",
+    "ref": "OSM n7138534287"
+  },
+  "825": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-7)",
+    "ref": "OSM n7138534287"
+  },
+  "826": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge Hospital near Gate No.1 (Tent-8)",
+    "ref": "OSM n7138534287"
+  },
+  "827": {
+    "anchor": "Raja Garden",
+    "lat": 28.652182,
+    "lon": 77.126306,
+    "name": "Raja Garden under flyover 3",
+    "ref": "OSM n2708265623"
+  },
+  "828": {
+    "anchor": "Nehru Place",
+    "lat": 28.547308,
+    "lon": 77.254011,
+    "name": "Nehru Place near Bus Stand-1",
+    "ref": "OSM n5305564098"
+  },
+  "829": {
+    "anchor": "Nehru Place",
+    "lat": 28.547308,
+    "lon": 77.254011,
+    "name": "Nehru Place near Bus Stand-2",
+    "ref": "OSM n5305564098"
+  },
+  "830": {
+    "anchor": "Nehru Place",
+    "lat": 28.547308,
+    "lon": 77.254011,
+    "name": "Nehru Place near Bus Stand-3",
+    "ref": "OSM n5305564098"
+  },
+  "831": {
+    "anchor": "AIIMS Flyover",
+    "lat": 28.56927,
+    "lon": 77.207896,
+    "name": "Subway at AIIMS Safdarjung",
+    "ref": "OSM n563097440"
+  },
+  "832": {
+    "anchor": "Kidwai Nagar",
+    "lat": 28.573931,
+    "lon": 77.209654,
+    "name": "Kidwai Nagar Community Hall NDMC",
+    "ref": "OSM n5483331962"
+  },
+  "833": {
+    "anchor": "Laxmi Bai Nagar",
+    "lat": 28.576794,
+    "lon": 77.206278,
+    "name": "Laxmi Bai Nagar Community Hall NDMC",
+    "ref": "OSM n939107103"
+  },
+  "834": {
+    "anchor": "Sir M. Vishweshwaraiah Moti Bagh",
+    "lat": 28.578525,
+    "lon": 77.175709,
+    "name": "Moti Bagh Community Hall NDMC",
+    "ref": "OSM n2833526642"
+  },
+  "835": {
+    "anchor": "Mandir Marg",
+    "lat": 28.63168,
+    "lon": 77.198445,
+    "name": "Mandir Marg Community Hall NDMC",
+    "ref": "OSM n12973039641"
+  },
+  "836": {
+    "anchor": "Kaka Nagar Mosque",
+    "lat": 28.60432,
+    "lon": 77.237474,
+    "name": "Kaka Nagar Community Hall NDMC",
+    "ref": "OSM w369659755"
+  },
+  "837": {
+    "anchor": "Bapu Dham",
+    "lat": 28.599345,
+    "lon": 77.176026,
+    "name": "Bapu Dham Community Hall NDMC",
+    "ref": "OSM n10857919909"
+  },
+  "838": {
+    "anchor": "Khan Market",
+    "lat": 28.602264,
+    "lon": 77.229141,
+    "name": "Khan Market Community Hall NDMC",
+    "ref": "OSM n927873481"
+  },
+  "839": {
+    "anchor": "Lodhi Road Crossing",
+    "lat": 28.591609,
+    "lon": 77.223506,
+    "name": "Lodhi Road Community Hall NDMC",
+    "ref": "OSM n5426389915"
+  },
+  "840": {
+    "anchor": "Green Park",
+    "lat": 28.556442,
+    "lon": 77.20387,
+    "name": "Green Park Community Hall MCD",
+    "ref": "OSM n939278431"
+  },
+  "841": {
+    "anchor": "Green Park",
+    "lat": 28.556442,
+    "lon": 77.20387,
+    "name": "Primary Co. Ed School Green Park School MCD",
+    "ref": "OSM n939278431"
+  },
+  "842": {
+    "anchor": "Arjun Nagar",
+    "lat": 28.561335,
+    "lon": 77.198257,
+    "name": "Primary Co. Ed School Arjun Nagar School MCD",
+    "ref": "OSM n2965813393"
+  },
+  "843": {
+    "anchor": "Gautam Nagar",
+    "lat": 28.562118,
+    "lon": 77.212452,
+    "name": "Primary Co. Ed School Gautam Nagar School MCD",
+    "ref": "OSM n2715609617"
+  },
+  "844": {
+    "anchor": "Humayunpur",
+    "lat": 28.561258,
+    "lon": 77.194362,
+    "name": "Primary Co. Ed School Humayunpur School MCD",
+    "ref": "OSM n10815144106"
+  },
+  "845": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Sports Injury Centre-11",
+    "ref": "OSM n7138493195"
+  },
+  "846": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Sports Injury Centre-12",
+    "ref": "OSM n7138493195"
+  },
+  "847": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Sports Injury Centre-13",
+    "ref": "OSM n7138493195"
+  },
+  "848": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Sports Injury Centre-14",
+    "ref": "OSM n7138493195"
+  },
+  "849": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Sports Injury Centre-15",
+    "ref": "OSM n7138493195"
+  },
+  "850": {
+    "anchor": "Sports Injury Centre, Safdarjung Hospital (Part of SJH), New Delhi",
+    "lat": 28.568153,
+    "lon": 77.205426,
+    "name": "Safdarjung Sports Injury Centre-16",
+    "ref": "OSM n7138493195"
+  },
+  "851": {
+    "anchor": "AIIMS Gate No.4 - 1",
+    "lat": 28.563815,
+    "lon": 77.207749,
+    "name": "AIIMS Gate No. 4 - 5",
+    "ref": "NS 575"
+  },
+  "852": {
+    "anchor": "AIIMS Gate No.4 - 1",
+    "lat": 28.563815,
+    "lon": 77.207749,
+    "name": "AIIMS Gate No. 4 - 6",
+    "ref": "NS 575"
+  },
+  "853": {
+    "anchor": "AIIMS Gate No.4 - 1",
+    "lat": 28.563815,
+    "lon": 77.207749,
+    "name": "AIIMS Gate No. 4 - 7",
+    "ref": "NS 575"
+  },
+  "854": {
+    "anchor": "AIIMS Gate No.4 - 1",
+    "lat": 28.563815,
+    "lon": 77.207749,
+    "name": "AIIMS Gate No. 4 - 8",
+    "ref": "NS 575"
+  },
+  "855": {
+    "anchor": "AIIMS Gate No.4 - 1",
+    "lat": 28.563815,
+    "lon": 77.207749,
+    "name": "AIIMS Gate No. 4 - 9",
+    "ref": "NS 575"
+  },
+  "856": {
+    "anchor": "AIIMS Gate No.4 - 1",
+    "lat": 28.563815,
+    "lon": 77.207749,
+    "name": "AIIMS Gate No. 4 - 10",
+    "ref": "NS 575"
+  },
+  "857": {
+    "anchor": "Welcome (Red Line)",
+    "lat": 28.671791,
+    "lon": 77.277847,
+    "name": "Welcome - 6",
+    "ref": "OSM n663758748"
+  },
+  "858": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital - 7",
+    "ref": "OSM w34404757"
+  },
+  "859": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital - 8",
+    "ref": "OSM w34404757"
+  },
+  "860": {
+    "anchor": "Dr. Ram Manohar Lohia Hospital",
+    "lat": 28.625162,
+    "lon": 77.200936,
+    "name": "RML Hospital - 9",
+    "ref": "OSM w34404757"
+  },
+  "861": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge - 9",
+    "ref": "OSM n7138534287"
+  },
+  "862": {
+    "anchor": "Lady Hardinge Medical College & Associated Hospitals",
+    "lat": 28.634138,
+    "lon": 77.212909,
+    "name": "Lady Hardinge - 10",
+    "ref": "OSM n7138534287"
+  }
+}

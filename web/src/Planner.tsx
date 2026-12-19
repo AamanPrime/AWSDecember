@@ -47,6 +47,7 @@ type Props = {
 }
 
 const exclusions: Record<string, string> = {
+  NO_CARETAKER: 'No approved caretaker',
   FAMILY_REQUIRED: 'Cannot accommodate a family',
   ACCESS_UNVERIFIED: 'Step-free access unverified',
   STALE_CHECK: 'Availability needs an update',
@@ -401,11 +402,12 @@ export default function Planner({
         {error}
         {!offline && Object.values(shift.sites).every((s) => s.checked + shift.freshness <= shift.now) && (
           <div className="plan-warning row between wrap">
-            All availability checks have expired. Ask a caretaker to update the count or start a fresh
-            simulation.
-            <button className="link" disabled={locked} onClick={onReset}>
-              Reset demo shift
-            </button>
+            All availability checks have expired. Ask a caretaker to update the count.
+            {!shift.team && (
+              <button className="link" disabled={locked} onClick={onReset}>
+                Reset demo shift
+              </button>
+            )}
           </div>
         )}
         {offline && (

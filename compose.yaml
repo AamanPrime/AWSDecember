@@ -4,3 +4,13 @@ services:
     command: -jar DynamoDBLocal.jar -sharedDb -disableTelemetry -inMemory
     ports:
       - "127.0.0.1:8123:8000"
+  teams:
+    image: amazon/dynamodb-local:3.3.2
+    command: -jar DynamoDBLocal.jar -sharedDb -disableTelemetry -dbPath /tmp
+    cap_drop: [ALL]
+    volumes:
+      - team-data:/tmp
+    ports:
+      - "127.0.0.1:8124:8000"
+volumes:
+  team-data:

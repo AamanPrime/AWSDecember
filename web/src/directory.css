@@ -20,6 +20,13 @@
   letter-spacing: -0.2px;
   color: #56616a;
 }
+.datasets button:nth-child(2) {
+  flex: 0 0 21%;
+}
+.datasets button:first-child,
+.datasets button:last-child {
+  white-space: nowrap;
+}
 .datasets button[aria-pressed='true'] {
   background: white;
   box-shadow: 0 1px 4px #192c3920;
@@ -254,8 +261,50 @@
 .directory-city .legend i {
   background: #23635e;
 }
-.directory-city .legend span:nth-child(2) i {
+.directory-city .legend .landmark-key {
   background: #3379ed;
+}
+.directory-city .legend .demo-key i,
+.directory-dot.demo-dot i,
+.directory-cluster.demo-only span {
+  background: #c2481e;
+}
+.directory-cluster.mixed span {
+  box-shadow: 0 0 0 4px #c2481e, 0 2px 8px #283c3944;
+}
+.demo-record .record-tag {
+  color: #a73914;
+  background: #fff0e8;
+}
+.demo-record > .row > span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.demo-status,
+.study-link,
+.nearby-demo {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.demo-status {
+  margin-bottom: 16px;
+}
+.demo-record .primary,
+.demo-record .link {
+  margin-top: 12px;
+}
+.study-link p,
+.nearby-demo p {
+  font-size: 13px;
+  margin: 8px 0 14px;
+}
+@media (max-width: 370px) {
+  .datasets button {
+    flex-direction: column;
+    padding: 4px 0;
+  }
 }
 .directory-map-message {
   position: absolute;

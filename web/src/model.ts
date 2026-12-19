@@ -12,6 +12,7 @@ export type Site = Point & {
 export type Need = { origin: string; size: number; family: boolean; access: boolean }
 export type Entry = { at: number; site: string; label: string }
 export type Case = Need & {
+  owner?: string
   id: string
   site: string
   state: 'PENDING' | 'HELD' | 'OPEN' | 'CANCELLED' | 'ADMITTED' | 'HELP'
@@ -22,12 +23,21 @@ export type Case = Need & {
   events: Entry[]
 }
 export type Shift = {
+  accountsEnabled: boolean
+  team?: {
+    name: string
+    username: string
+    admin: boolean
+    desks?: Record<string, boolean>
+    members?: Record<string, { role: string; status: 'pending' | 'active' | 'suspended' }>
+  }
   adviceMode?: 'off' | 'preview' | 'send'
   version: number
   role: string
   now: number
   freshness: number
   sites: Record<string, Site>
+  demoLocations: Record<string, { lat: number; lon: number }>
   cases: Case[]
   origins: Record<string, Point>
   caseId: string
@@ -85,6 +95,7 @@ export const closed = (c: Case) => c.state === 'ADMITTED' || c.state === 'CANCEL
 export const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y) / 85.4
 export const km = (a: Point, b: Point) => `${distance(a, b).toFixed(1)} km`
 export function reason(s: Site, n: Need, shift: Shift) {
+  if (shift.team?.desks && !shift.team.desks[s.id]) return 'No approved caretaker'
   if (n.family && !s.family) return 'Cannot keep the family together'
   if (n.access && !s.access) return 'Step-free access unverified'
   if (s.checked + shift.freshness <= shift.now) return 'Update needed'
@@ -111,7 +122,7 @@ export class ApiError extends Error {
     this.status = status
   }
 }
-async function api<T>(path: string, body?: object, key?: string): Promise<T> {
+export async function api<T>(path: string, body?: object, key?: string): Promise<T> {
   const res = await fetch('/api/v1/' + path, {
     method: body ? 'POST' : 'GET',
     headers: {
@@ -120,7 +131,7 @@ async function api<T>(path: string, body?: object, key?: string): Promise<T> {
       ...(key ? { 'Idempotency-Key': key } : {}),
     },
     body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(9000),
+    signal: AbortSignal.timeout(13000),
   })
   const data = await res.json()
   if (!res.ok) throw new ApiError(data.message, res.status)

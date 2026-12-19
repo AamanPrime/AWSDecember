@@ -18,7 +18,9 @@ db:
 	@curl --retry 12 --retry-delay 1 --retry-all-errors --silent --show-error --output /dev/null http://127.0.0.1:8123/
 
 run: db
-	cd api && PANAAH_ADVICE="$(PANAAH_ADVICE)" go run .
+	docker compose up -d teams
+	@curl --retry 12 --retry-delay 1 --retry-all-errors --silent --show-error --output /dev/null http://127.0.0.1:8124/
+	cd api && TEAM_ENDPOINT=http://127.0.0.1:8124 PANAAH_ADVICE="$(PANAAH_ADVICE)" go run .
 
 test: db
 	cd api && go vet ./...

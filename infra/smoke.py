@@ -5,6 +5,7 @@ import json
 import os
 import platform
 import subprocess
+import threading
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -15,7 +16,9 @@ import yaml
 
 
 BUILD = Path(__file__).resolve().parents[1] / ".aws-sam/build"
-ENDPOINT = "http://127.0.0.1:8123"
+ENDPOINT = os.environ.get("DYNAMODB_ENDPOINT", "http://127.0.0.1:8123")
+if not ENDPOINT.startswith("http://127.0.0.1:") or not ENDPOINT.split(":")[-1].isdigit():
+    raise ValueError("Smoke tests require DynamoDB Local")
 TABLE = "PanaahSmoke" + uuid.uuid4().hex
 REGION = "ap-south-1"
 
@@ -45,7 +48,7 @@ class Runtime(BaseHTTPRequestHandler):
         self.end_headers()
 
 
-def invoke(function, event):
+def invoke(function, event, extra_env=None):
     command = [BUILD / function / "bootstrap"]
     if platform.machine() not in ("arm64", "aarch64"):
         command.insert(0, os.environ.get("QEMU", "qemu-aarch64"))
@@ -63,8 +66,10 @@ def invoke(function, event):
             "AWS_ENDPOINT_URL_DYNAMODB": ENDPOINT,
             "PUBLIC_API_ID": "publictest",
             "PANAAH_ADVICE": "send",
+            "PANAAH_TEAMS": "true",
             "PATH": os.environ["PATH"],
             "HOME": "/nonexistent",
+            **(extra_env or {}),
         }
         with subprocess.Popen(command, env=env, cwd=BUILD / function) as process:
             try:
@@ -121,6 +126,45 @@ def check(db):
     print("Expiry bootstrap: overdue request reopened and removed from the deadline index.")
 
 
+def check_field():
+    # Stub the Lambda Invoke endpoint locally. The real Go binary still
+    # validates the response, joins geography and writes the disposable table.
+    class Parser(BaseHTTPRequestHandler):
+        def log_message(self, *_):
+            pass
+
+        def do_POST(self):
+            assert self.path == "/2015-03-31/functions/occupancy/invocations"
+            self.server.calls += 1
+            sites = json.loads((BUILD / "PanaahApi/web/directory.json").read_text())["sites"]
+            rows = [dict(code=s["code"], name=s["name"], type=s["type"], capacity=11, occupied=None)
+                    for s in sites]
+            rows[0]["occupied"] = 0
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(json.dumps(dict(date="2025-01-01", period="night", sites=rows)).encode())
+
+    event = {"version": "2.0", "rawPath": "/api/v1/shelters", "headers": {},
+             "requestContext": {"apiId": "publictest", "domainName": "demo.example", "http": {"method": "GET"}}}
+    with HTTPServer(("127.0.0.1", 0), Parser) as stub:
+        stub.calls = 0
+        env = {"OCCUPANCY_FUNCTION": "occupancy", "AWS_ENDPOINT_URL_LAMBDA": f"http://127.0.0.1:{stub.server_port}"}
+        thread = threading.Thread(target=stub.serve_forever, daemon=True)
+        thread.start()
+        try:
+            for _ in range(2):
+                result = invoke("PanaahApi", event, env)
+                assert result["statusCode"] == 200, result
+                sites = json.loads(result["body"])["sites"]
+                assert len(sites) == 383 and sum(s["quality"] == "area" for s in sites) == 211
+                assert sites[0]["free"] == 11 and sites[1]["free"] == 2
+            assert stub.calls == 1
+        finally:
+            stub.shutdown()
+            thread.join()
+    print("Field bootstrap: shared on-demand refresh, area references and missing counts verified.")
+
+
 def check_public():
     event = {
         "version": "2.0",
@@ -168,11 +212,34 @@ def check_public():
         assert shift["version"] == 2 and len(shift["cases"]) == 1
         assert shift["cases"][0]["state"] == "PENDING" and shift["sites"]["J"]["free"] == 16
     print("Planner bootstrap: 11 vs 20 proposed, one reviewed request, retry preserved inventory.")
+    event.update(rawPath="/api/v1/impact", body=json.dumps(
+        {"area": "NS128", "groups": 50, "seed": 42, "capacity": 15, "access": 30, "closed": "NS128"}))
+    result = invoke("PanaahApi", event)
+    assert result["statusCode"] == 200
+    night = json.loads(result["body"])
+    assert len(night["rows"]) == 50 and len(night["sites"]) == 10 and night["sites"]["NS128"]["capacity"] == 0
+    print("Impact bootstrap: simulated 50 groups around a mapped pin with a closure.")
     event.update(rawPath="/api/v1/replay", rawQueryString="", body=json.dumps({"run": str(uuid.uuid4()), "step": 0}))
     assert invoke("PanaahApi", event)["statusCode"] == 200
     event["requestContext"]["apiId"] = "other"
     assert invoke("PanaahApi", event)["statusCode"] == 403
     print("Public bootstrap: UI, both maps, directory, origin checks, replay and gateway isolation verified.")
+
+    event["requestContext"]["apiId"] = "publictest"
+    account = dict(team="smoke-team", username="owner", password=uuid.uuid4().hex)
+    event.update(rawPath="/api/v1/account", body=json.dumps(dict(account, action="create")))
+    created = invoke("PanaahApi", event)
+    assert created["statusCode"] == 200 and "Secure" in created["cookies"][0]
+    event["cookies"] = [created["cookies"][0].split(";")[0]]
+    event.update(rawPath="/api/v1/demo", rawQueryString="role=B&reset=yes", body="{}")
+    resumed = json.loads(invoke("PanaahApi", event)["body"])
+    assert resumed["role"] == "volunteer"
+    event["headers"]["authorization"] = "Bearer " + resumed["token"]
+    event.update(rawPath="/api/v1/shift", rawQueryString="", body="")
+    event["requestContext"]["http"]["method"] = "GET"
+    shift = json.loads(invoke("PanaahApi", event)["body"])
+    assert shift["team"]["admin"] and shift["team"]["name"] == account["team"]
+    print("Team bootstrap: persistent account resumed across Lambda processes with its assigned role.")
 
 
 if __name__ == "__main__":
@@ -186,6 +253,7 @@ if __name__ == "__main__":
     db.create_table(TableName=TABLE, **schema)
     try:
         check(db)
+        check_field()
         check_public()
     finally:
         db.delete_table(TableName=TABLE)

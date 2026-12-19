@@ -333,7 +333,7 @@
   padding: 15px 0;
   text-align: center;
 }
-@media (max-width: 1160px) and (min-width: 821px) {
+@media (max-width: 1270px) and (min-width: 821px) {
   header:has(.volunteer-nav) {
     gap: 22px;
   }
@@ -353,7 +353,7 @@
     gap: 9px;
   }
 }
-@media (max-width: 940px) and (min-width: 821px) {
+@media (max-width: 1010px) and (min-width: 821px) {
   .volunteer-nav svg.lucide {
     display: none;
   }
@@ -394,7 +394,7 @@
     gap: 12px;
   }
 }
-@media (max-width: 530px) {
+@media (max-width: 610px) {
   .volunteer-nav {
     gap: 5px;
     justify-content: space-between;

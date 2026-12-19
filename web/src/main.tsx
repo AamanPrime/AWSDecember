@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Accessibility,
@@ -7,6 +7,7 @@ import {
   ArrowRight,
   ArrowUpDown,
   BedDouble,
+  ChartColumn,
   Check,
   ChevronDown,
   ChevronRight,
@@ -23,6 +24,7 @@ import {
   Map as MapIcon,
   MapPin,
   Minus,
+  Mic,
   MoonStar,
   Plus,
   RefreshCw,
@@ -58,20 +60,28 @@ import { CityMap } from './CityMap'
 import ShelterArt from './ShelterArt'
 import '@fontsource-variable/inter'
 import './style.css'
-import { DatasetSwitch, Directory } from './Directory'
+import { DatasetSwitch, Directory, type Scope } from './Directory'
 import type { Snapshot } from './directory'
 import Replay from './Replay'
 import Planner from './Planner'
 import Dialog from './Dialog'
+import './assistance.css'
+import Operations from './Operations'
+import Team from './Team'
+import Voice from './Voice'
 
+const Impact = lazy(() => import('./Impact'))
 const tabs = [
   { id: 'map', name: 'Shelter map', icon: MapIcon },
   { id: 'requests', name: 'My requests', icon: ClipboardList },
   { id: 'activity', name: 'Activity', icon: Activity },
   { id: 'replay', name: 'Replay', icon: MoonStar },
+  { id: 'impact', name: 'Impact', icon: ChartColumn },
 ] as const
 type Page = (typeof tabs)[number]['id']
 type Modal =
+  | 'team'
+  | 'voice'
   | 'about'
   | 'role'
   | 'ask'
@@ -93,6 +103,7 @@ function initialPage(): Page {
   if (initialView === 'activity') return 'activity'
   if (role !== 'volunteer') return 'requests'
   if (initialView === 'replay') return 'replay'
+  if (initialView === 'impact') return 'impact'
   if (initialView === 'requests' || (!initialView && initialCase)) return 'requests'
   return 'map'
 }
@@ -149,16 +160,31 @@ function Deadline({ item, now }: { item: Case; now: number }) {
   return (
     <div className="row small">
       <Clock3 />
-      {item.state === 'HELD' ? 'Held until' : 'Reply by'} {time(item.until)} IST · {Math.floor(seconds / 60)}:
-      {String(seconds % 60).padStart(2, '0')} left
+      {item.state === 'HELD' ? 'Held until' : 'Reply by'} {time(item.until)} IST ·{' '}
+      {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} left
     </div>
   )
 }
 function App() {
   const [snapshot, setShift] = useState<Shift>()
   const [directory, setDirectory] = useState<Snapshot>()
-  const [directoryOpen, openDirectory] = useState(role === 'volunteer' && initialView === 'directory')
-  const exitDirectory = useCallback(() => openDirectory(false), [openDirectory])
+  const [scope, setScope] = useState<Scope>(
+    role === 'volunteer' && (initialView === 'directory' || initialView === 'all') ? initialView : 'demo',
+  )
+  const directoryOpen = scope !== 'demo'
+  const [shelter, setShelter] = useState(() => {
+    const id = url.searchParams.get('shelter') || ''
+    return /^(?:NS\d+|[A-Z])$/.test(id) ? id : ''
+  })
+  function switchScope(value: Scope) {
+    setShelter('')
+    setScope(value)
+    showMap(false)
+  }
+  function inspect(id: string) {
+    if (id && !id.startsWith('NS')) setScope('all')
+    setShelter(id)
+  }
   const [directoryError, setDirectoryError] = useState(false)
   const loadDirectory = useCallback(async () => {
     setDirectoryError(false)
@@ -188,19 +214,27 @@ function App() {
   const [focused, focus] = useState(page === 'requests' ? initialCase : '')
   const current = snapshot?.cases.find((c) => c.id === focused)
   const loaded = !!snapshot
+  const canPlan =
+    role === 'volunteer' && (snapshot?.adviceMode === 'preview' || snapshot?.adviceMode === 'send')
   // Restore navigation only. Each reload gets the case, deadlines and permissions from the API.
   useEffect(() => {
     if (!loaded) return
-    const view = directoryOpen ? 'directory' : planning ? 'planner' : page
+    if (page === 'impact' && !canPlan) {
+      setPage('map')
+      return
+    }
+    const view = directoryOpen ? scope : planning && canPlan ? 'planner' : page
     if (view === 'map' || (view === 'requests' && role !== 'volunteer')) url.searchParams.delete('view')
     else url.searchParams.set('view', view)
+    if ((directoryOpen || view === 'impact') && shelter) url.searchParams.set('shelter', shelter)
+    else url.searchParams.delete('shelter')
     if (focused && current?.id) url.searchParams.set('case', current.id)
     else {
       url.searchParams.delete('case')
       if (focused) focus('')
     }
     history.replaceState(null, '', url)
-  }, [loaded, page, directoryOpen, planning, focused, current?.id])
+  }, [loaded, page, directoryOpen, scope, shelter, planning, canPlan, focused, current?.id])
   const [retry, setRetry] = useState('')
   const [sort, setSort] = useState('Distance')
   const [mobileMap, showMap] = useState(false)
@@ -220,7 +254,7 @@ function App() {
   }
   function move(p: Page, id = '') {
     setPlanning(false)
-    openDirectory(false)
+    switchScope('demo')
     focus(id)
     setPage(p)
     setCode('')
@@ -241,11 +275,20 @@ function App() {
     try {
       const data = init ? await start(role) : await refresh()
       if (index !== seq.current) return
+      if (data.team && role !== data.role) {
+        location.replace(roleLink(data.role))
+        return
+      }
       setShift(data)
       setOffline(false)
     } catch (e) {
       if (index !== seq.current) return
       setOffline(true)
+      if (e instanceof ApiError && e.status === 401 && sessionStorage.token?.startsWith('team:')) {
+        sessionStorage.removeItem('token')
+        location.replace('/?lab=1')
+        return
+      }
       if (e instanceof ApiError && e.status === 401)
         setError('Shift changed. Reload this window to reconnect.')
       else if (init) setError('Cannot open the demo. Check the Go server and DynamoDB Local.')
@@ -323,14 +366,16 @@ function App() {
   const shift: Shift = snapshot
   const { sites, origins, cases, now } = shift
   const caretaker = shift.role !== 'volunteer'
-  const canPlan = !caretaker && (shift.adviceMode === 'preview' || shift.adviceMode === 'send')
   const assigned = sites[shift.role]
   const existing = cases.find((c) => c.id === retry)
   const origin = origins[need.origin]
   const all = Object.values(sites).sort((a, b) => {
     const order = sort === 'Places' ? b.free - a.free : sort === 'Recent' ? b.checked - a.checked : 0
     return (
-      order || distance(origin, a) - distance(origin, b) || b.checked - a.checked || a.id.localeCompare(b.id)
+      order ||
+      distance(origin, a) - distance(origin, b) ||
+      b.checked - a.checked ||
+      a.id.localeCompare(b.id)
     )
   })
   const matches = all.filter((s) => !reason(s, need, shift))
@@ -368,7 +413,7 @@ function App() {
   }
   function select(id: string) {
     if (page !== 'map') {
-      setModal('role')
+      setModal(shift.team ? 'team' : 'role')
       chooseSite(id)
       return
     }
@@ -381,7 +426,7 @@ function App() {
   }
   function showRole(id: string) {
     chooseSite(id || 'B')
-    setModal('role')
+    setModal(shift.team ? 'team' : 'role')
   }
   function doCase(action: string) {
     if (current)
@@ -437,8 +482,8 @@ function App() {
           <DatasetSwitch
             count={directory?.sites.length}
             demoCount={all.length}
-            directory={directoryOpen}
-            change={openDirectory}
+            scope={scope}
+            change={switchScope}
           />
         )}
         {directoryOpen ? (
@@ -518,6 +563,15 @@ function App() {
               )}
             </div>
             <div className="scroll list" ref={panel}>
+              {shift.team?.desks && !Object.keys(shift.team.desks).length && (
+                <p className="note">
+                  No caretaker assigned yet. A teammate must join as a shelter caretaker and get owner
+                  approval.{' '}
+                  <button className="link" onClick={() => setModal('team')}>
+                    Open team
+                  </button>
+                </p>
+              )}
               <div className="row between results">
                 <h2>
                   {available} {available === 1 ? 'shelter' : 'shelters'} nearby
@@ -546,7 +600,7 @@ function App() {
                   <BedDouble />
                   <h3>No matching shelters</h3>
                   <p>Check for recent updates or arrange a manual follow-up. Keep the group together.</p>
-                  {all.every((s) => s.checked + shift.freshness <= now) && (
+                  {!shift.team && all.every((s) => s.checked + shift.freshness <= now) && (
                     <button className="secondary" onClick={() => setModal('reset')}>
                       <RotateCcw />
                       Reset stale demo data
@@ -648,9 +702,11 @@ function App() {
                 : 'Choose a nearby shelter to start a handoff.'}
             </p>
             {caretaker ? (
-              <a className="secondary" href={roleLink('volunteer')} target="_blank" rel="noreferrer">
-                Open volunteer view <ExternalLink />
-              </a>
+              !shift.team && (
+                <a className="secondary" href={roleLink('volunteer')} target="_blank" rel="noreferrer">
+                  Open volunteer view <ExternalLink />
+                </a>
+              )
             ) : (
               <button className="primary" onClick={() => move('map')}>
                 Find shelter
@@ -727,6 +783,7 @@ function App() {
             {origins[c.origin].name}
           </p>
           <Requirements need={c} />
+          {caretaker && c.owner && <p>Volunteer · {c.owner}</p>}
           {!offline && <Deadline item={c} now={now} />}
         </div>
         {c.state === 'PENDING' &&
@@ -817,7 +874,7 @@ function App() {
               </div>
             )
           ))}
-        {!caretaker && live && (
+        {!caretaker && live && !shift.team && (
           <a
             className="secondary full"
             href={`${roleLink(c.site)}&case=${c.id}`}
@@ -845,8 +902,8 @@ function App() {
                 pick(
                   Object.values(sites)
                     .filter((s) => s.id !== c.site && !reason(s, c, shift))
-                    .sort((a, b) => distance(origins[c.origin], a) - distance(origins[c.origin], b))[0]?.id ||
-                    '',
+                    .sort((a, b) => distance(origins[c.origin], a) - distance(origins[c.origin], b))[0]
+                    ?.id || '',
                 )
               }}
             >
@@ -872,6 +929,8 @@ function App() {
   function dialog() {
     if (!modal) return null
     const titles = {
+      team: shift.team ? 'Your team' : 'Team accounts',
+      voice: 'Voice assistance · आवाज़ से मदद',
       role: 'Demo workspaces',
       about: 'About this simulation',
       ask: 'Request space',
@@ -888,6 +947,23 @@ function App() {
     return (
       <Dialog title={titles[modal]} onClose={close}>
         {errBox}
+        <Suspense fallback={<p>Loading…</p>}>
+          {modal === 'team' && <Team shift={shift} refresh={() => pull()} />}
+          {modal === 'voice' && (
+            <Voice
+              shift={shift}
+              current={current}
+              offline={offline}
+              need={need}
+              allowSearch={!caretaker && !current && !existing && !locked}
+              onApply={(n) => {
+                move('map')
+                change(n)
+                close()
+              }}
+            />
+          )}
+        </Suspense>
         {modal === 'about' && (
           <>
             <p>
@@ -919,16 +995,18 @@ function App() {
               </a>
             </div>
             <p>
-              Historical counts cannot confirm availability tonight. Here, a caretaker makes a temporary offer
-              and checks the group's arrival.
+              Historical counts cannot confirm availability tonight. Here, a caretaker makes a temporary
+              offer and checks the group's arrival.
             </p>
             <button className="primary full" onClick={() => showRole(current?.site || selection)}>
               Explore workspaces <ArrowRight />
             </button>
-            <button className="text-button row" onClick={() => setModal('reset')}>
-              <RotateCcw />
-              Reset demo shift
-            </button>
+            {!shift.team && (
+              <button className="text-button row" onClick={() => setModal('reset')}>
+                <RotateCcw />
+                Reset demo shift
+              </button>
+            )}
             <a
               className="link"
               target="_blank"
@@ -942,8 +1020,8 @@ function App() {
         {modal === 'reset' && (
           <>
             <p>
-              All tabs in this browser will switch to a fresh simulation. Previous requests will no longer be
-              visible.
+              All tabs in this browser will switch to a fresh simulation. Previous requests will no longer
+              be visible.
             </p>
             <button
               className="primary full"
@@ -952,7 +1030,7 @@ function App() {
                 setBusy(true)
                 try {
                   await start('volunteer', true)
-                  location.replace('/')
+                  location.replace('/?lab=1')
                 } catch {
                   setError('Could not reset the demo.')
                   setBusy(false)
@@ -1092,9 +1170,11 @@ function App() {
                 </button>
               </>
             )}
-            <a href={roleLink(selected.id)} className="link" target="_blank" rel="noreferrer">
-              Open caretaker view <ExternalLink />
-            </a>
+            {!shift.team && (
+              <a href={roleLink(selected.id)} className="link" target="_blank" rel="noreferrer">
+                Open caretaker view <ExternalLink />
+              </a>
+            )}
           </>
         )}
         {modal === 'status' && assigned && (
@@ -1116,7 +1196,9 @@ function App() {
                 onChange={(e) => setFree(e.target.value)}
               />
             </label>
-            <p>Exclude the {assigned.held} places already held. This update stays current for 15 minutes.</p>
+            <p>
+              Exclude the {assigned.held} places already held. This update stays current for 15 minutes.
+            </p>
             {editVersion !== assigned.version && (
               <p role="alert">Availability changed. Reopen this form to review the latest count.</p>
             )}
@@ -1150,15 +1232,21 @@ function App() {
   return (
     <div className="shell">
       <header>
-        <div className="brand">
+        <a className="brand" href="/" title="Return to DUSIB operations">
           <img src="/mark.svg" alt="" />
-          Panaah
-        </div>
+          Lab
+        </a>
         <nav className={caretaker ? '' : 'volunteer-nav'}>
           {tabs
-            .filter((t) => !caretaker || (t.id !== 'map' && t.id !== 'replay'))
+            .filter((t) =>
+              t.id === 'impact' ? canPlan : !caretaker || (t.id !== 'map' && t.id !== 'replay'),
+            )
             .map((t) => (
-              <button key={t.id} aria-current={page === t.id ? 'page' : undefined} onClick={() => move(t.id)}>
+              <button
+                key={t.id}
+                aria-current={page === t.id ? 'page' : undefined}
+                onClick={() => move(t.id)}
+              >
                 <t.icon />
                 {caretaker && t.id === 'requests' ? 'Shelter desk' : t.name}
                 {t.id === 'requests' && active.length > 0 && <span className="count">{active.length}</span>}
@@ -1166,6 +1254,25 @@ function App() {
             ))}
         </nav>
         <div className="profile row">
+          <button
+            className="voice-open row"
+            aria-label="Voice assistance"
+            title="Voice assistance · आवाज़ से मदद"
+            onClick={() => setModal('voice')}
+          >
+            <Mic />
+          </button>
+          {shift.accountsEnabled && (
+            <button
+              className={`team-open row${shift.team ? ' signed-in' : ''}`}
+              title={shift.team ? `${shift.team.username} · ${shift.team.name}` : 'Team accounts'}
+              aria-label={shift.team ? `Team ${shift.team.name}` : 'Team accounts'}
+              onClick={() => setModal('team')}
+            >
+              <UsersRound />
+              <span>{shift.team ? shift.team.name : 'Team'}</span>
+            </button>
+          )}
           <button className="demo row" onClick={() => setModal('about')}>
             <span />
             Demo mode
@@ -1177,12 +1284,25 @@ function App() {
             onClick={() => showRole(current?.site || assigned?.id || selection)}
           >
             <span className="avatar">{caretaker ? <ShieldCheck /> : <UserRound />}</span>
-            <span>{caretaker ? 'Caretaker' : 'Field volunteer'}</span>
+            <span>{shift.team?.username || (caretaker ? 'Caretaker' : 'Field volunteer')}</span>
             <ChevronDown />
           </button>
         </div>
       </header>
-      {page === 'replay' ? (
+      {page === 'impact' && canPlan ? (
+        <Suspense fallback={<main className="splash">Opening simulation…</main>}>
+          <Impact
+            focus={shelter}
+            directory={directory}
+            sites={sites}
+            inspect={(id) => {
+              move('map')
+              setScope('all')
+              inspect(id)
+            }}
+          />
+        </Suspense>
+      ) : page === 'replay' ? (
         <Replay directory={directory} offline={offline} />
       ) : planning && canPlan ? (
         <Planner
@@ -1202,7 +1322,34 @@ function App() {
           onReset={() => setModal('reset')}
         />
       ) : directoryOpen && directory ? (
-        <Directory data={directory} demoCount={all.length} onExit={exitDirectory} />
+        <Directory
+          data={directory}
+          scope={scope}
+          shift={shift}
+          need={need}
+          change={switchScope}
+          selectedID={shelter}
+          select={inspect}
+          offer={offer}
+          locked={locked}
+          alert={
+            offline ? (
+              <div role="alert" className="error">
+                Offline · Reconnect to check demo availability
+              </div>
+            ) : (
+              !modal && errBox
+            )
+          }
+          simulate={
+            canPlan
+              ? (id) => {
+                  move('impact')
+                  setShelter(id)
+                }
+              : undefined
+          }
+        />
       ) : (
         <main className={`workspace ${mobileMap ? 'mobile-map' : ''}`}>
           <aside>
@@ -1269,4 +1416,5 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+const lab = ['lab', 'role', 'view', 'case'].some((k) => url.searchParams.has(k))
+createRoot(document.getElementById('root')!).render(lab ? <App /> : <Operations />)

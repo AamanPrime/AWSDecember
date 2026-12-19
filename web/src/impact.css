@@ -1,0 +1,330 @@
+.impact {
+  flex: 1;
+  background: #f5f7f7;
+  font-variant-numeric: tabular-nums;
+}
+.impact-inner {
+  margin: auto;
+  max-width: 1150px;
+  padding: 23px var(--gutter) calc(42px + env(safe-area-inset-bottom));
+}
+.impact-title {
+  margin: 5px 0 23px;
+}
+.impact-title h1 {
+  font-size: clamp(25px, 3vw, 32px);
+  margin-bottom: 5px;
+}
+.impact-title > span {
+  background: #fff0da;
+  color: #804811;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.impact-grid {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+.settings-fields,
+.impact-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.settings-toggle {
+  display: none;
+}
+.site-study {
+  scroll-margin-top: 12px;
+}
+.site-study .city {
+  display: block;
+  height: 310px;
+  margin-top: 14px;
+  border-radius: 12px;
+}
+.site-study .legend {
+  left: 10px;
+  gap: 6px;
+  font-size: 11px;
+  padding: 6px;
+}
+.site-study .map-tools {
+  right: 10px;
+}
+.site-study .credit {
+  font-size: 9px;
+}
+.settings {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100dvh - 114px);
+  overflow: auto;
+}
+.settings-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.settings label {
+  font-size: 13px;
+}
+.impact select,
+.settings input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 6px;
+  accent-color: var(--green);
+  font-weight: 480;
+}
+.impact select,
+.settings input[type='number'] {
+  border: 1px solid #dbe0e2;
+  border-radius: 9px;
+  height: 42px;
+  padding: 0 10px;
+  background: white;
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+.settings input[type='range'] {
+  height: 26px;
+  cursor: pointer;
+}
+.impact .plan-card p {
+  font-size: 13px;
+}
+.settings summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: #21604e;
+  cursor: pointer;
+}
+.settings details p,
+.impact-results .plan-card > p {
+  margin-top: 10px;
+}
+.impact-results {
+  outline: none;
+  scroll-margin-top: 15px;
+}
+.impact-hero {
+  border-radius: 18px;
+  padding: 18px clamp(16px, 2vw, 26px) 22px;
+  background: #153e3c;
+  color: #fff;
+  font-size: 13px;
+}
+.impact-hero button {
+  min-height: 36px;
+  color: #a7efda;
+}
+.impact-hero h2 {
+  font-size: clamp(23px, 2.4vw, 32px);
+  color: white;
+  letter-spacing: -0.9px;
+  margin: 8px 0 18px;
+}
+.impact-hero p {
+  color: #d5e9e4;
+  margin-top: 17px;
+}
+.impact-hero p + p {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #bdd9d4;
+}
+.impact-bar {
+  display: grid;
+  grid-template-columns: 100px 1fr 55px;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.impact-bar strong {
+  color: white;
+  text-align: right;
+}
+.impact-bar div {
+  border-radius: 6px;
+  height: 12px;
+  background: #ffffff21;
+}
+.impact-bar i {
+  display: block;
+  background: #ffc396;
+  height: 100%;
+  border-radius: inherit;
+}
+.impact-bar + .impact-bar i {
+  background: #70dfbe;
+}
+.impact table {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.impact th,
+.impact td {
+  text-align: right;
+  font-weight: 520;
+  padding: 10px 0 10px 4px;
+  border-bottom: 1px solid #e9eded;
+  overflow-wrap: anywhere;
+}
+.impact th:first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.impact thead th {
+  font-size: 12px;
+  color: #546068;
+}
+.impact td:last-child {
+  font-weight: 660;
+  color: #11634f;
+}
+.hour-chart {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  background: linear-gradient(to bottom, transparent 49%, #edf0f0 49%, #edf0f0 50%, transparent 50%);
+  margin-top: 12px;
+}
+.hour-chart button {
+  font-size: 12px;
+  padding: 6px 0;
+  color: #53616a;
+  border-radius: 7px;
+}
+.hour-chart button[aria-pressed='true'] {
+  background: #ecf5f2;
+  box-shadow: inset 0 0 0 1px #247b69;
+}
+.hour-chart button > span {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+  align-items: end;
+  height: 110px;
+  margin-bottom: 6px;
+}
+.hour-key {
+  font-size: 12px;
+  margin-top: 8px;
+  gap: 16px;
+}
+.hour-key span::before {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 5px;
+}
+.hour-chart i {
+  width: 29%;
+  max-width: 15px;
+  border-radius: 3px 3px 0 0;
+}
+.hour-chart i,
+.hour-key span::before {
+  background: #df7844;
+}
+.hour-chart i + i,
+.hour-key span + span::before {
+  background: #24846c;
+}
+.group-study .row {
+  margin-top: 8px;
+}
+.group-study select {
+  max-width: 260px;
+}
+.group-study .link,
+.group-study small {
+  display: block;
+  margin-left: auto;
+  text-align: inherit;
+}
+.group-study small,
+.group-study td > span {
+  font-weight: 450;
+  color: #606e76;
+  font-size: 12px;
+}
+.group-study .secondary {
+  margin-top: 15px;
+}
+@media (max-width: 880px) {
+  .impact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings {
+    position: static;
+    max-height: none;
+  }
+  .settings-fields {
+    gap: 12px;
+  }
+  .settings-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    color: #11634f;
+    font-size: 13px;
+    text-align: left;
+  }
+  .settings-toggle span {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: right;
+  }
+  .settings-toggle[aria-expanded='false'] + .settings-fields {
+    display: none;
+  }
+  .settings:has(.settings-toggle[aria-expanded='false']) {
+    padding-block: 6px;
+  }
+  .settings input[type='number'],
+  .impact select {
+    font-size: 16px;
+    height: 44px;
+  }
+  .impact-inner {
+    max-width: 655px;
+  }
+}
+@media (max-width: 530px) {
+  .impact table,
+  .group-study .link {
+    font-size: 12px;
+  }
+  .impact thead th,
+  .group-study small,
+  .group-study td > span {
+    font-size: 11px;
+  }
+  .impact-bar {
+    grid-template-columns: 86px 1fr 48px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .impact-hero .row {
+    gap: 4px;
+  }
+  .impact-results,
+  .impact-grid {
+    gap: 12px;
+  }
+  .impact .plan-card {
+    padding: 14px;
+  }
+}

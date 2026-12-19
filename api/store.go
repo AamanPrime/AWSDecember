@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"net/url"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
@@ -22,6 +24,23 @@ import (
 type store interface {
 	load(context.Context, string) (*Shift, error)
 	save(context.Context, string, *Shift) error
+}
+
+// Keep local accounts on disk without retaining anonymous demo shifts.
+type splitStore struct{ demo, teams store }
+
+func (db splitStore) load(ctx context.Context, id string) (*Shift, error) {
+	if strings.HasPrefix(id, "team:") || strings.HasPrefix(id, "ops:") {
+		return db.teams.load(ctx, id)
+	}
+	return db.demo.load(ctx, id)
+}
+
+func (db splitStore) save(ctx context.Context, id string, s *Shift) error {
+	if strings.HasPrefix(id, "team:") || strings.HasPrefix(id, "ops:") {
+		return db.teams.save(ctx, id, s)
+	}
+	return db.demo.save(ctx, id, s)
 }
 
 var stale = errors.New("concurrent change")
@@ -59,6 +78,31 @@ func database(ctx context.Context, endpoint string) (ddb, error) {
 func pk(id string) map[string]types.AttributeValue {
 	return map[string]types.AttributeValue{"id": &types.AttributeValueMemberS{Value: id}}
 }
+
+// DynamoDB Local accepts TTL configuration but does not reliably reap items.
+// Only the temporary Google coordinate document is eligible here.
+func (d ddb) expireLocalGeocodes(ctx context.Context) {
+	tick := time.NewTicker(time.Hour)
+	defer tick.Stop()
+	for {
+		_, err := d.client.DeleteItem(ctx, &dynamodb.DeleteItemInput{
+			TableName: &d.name, Key: pk("ops:google:coordinates:v1"),
+			ConditionExpression: aws.String("purgeAt <= :now"),
+			ExpressionAttributeValues: map[string]types.AttributeValue{
+				":now": &types.AttributeValueMemberN{Value: strconv.FormatInt(clock(), 10)},
+			},
+		})
+		var unchanged *types.ConditionalCheckFailedException
+		if err != nil && !errors.As(err, &unchanged) && ctx.Err() == nil {
+			log.Printf("Local geocode cache cleanup: %v", err)
+		}
+		select {
+		case <-ctx.Done():
+			return
+		case <-tick.C:
+		}
+	}
+}
 func (d ddb) load(ctx context.Context, id string) (*Shift, error) {
 	res, err := d.client.GetItem(ctx, &dynamodb.GetItemInput{TableName: aws.String(d.name), Key: pk(id), ConsistentRead: aws.Bool(true)})
 	if err != nil {
@@ -84,7 +128,9 @@ func (d ddb) save(ctx context.Context, id string, s *Shift) error {
 	item := pk(id)
 	item["data"] = &types.AttributeValueMemberB{Value: data}
 	item["revision"] = &types.AttributeValueMemberN{Value: strconv.Itoa(s.Version)}
-	item["purgeAt"] = &types.AttributeValueMemberN{Value: strconv.FormatInt(clock()+86400, 10)}
+	if s.Team == nil && !strings.HasPrefix(id, "ops:") {
+		item["purgeAt"] = &types.AttributeValueMemberN{Value: strconv.FormatInt(clock()+86400, 10)}
+	}
 	// Sparse index: only shifts with an active deadline need a scheduled check.
 	// A replay uses its own clock and must never enter this index.
 	if s.Replay == nil {
@@ -113,12 +159,13 @@ func (d ddb) save(ctx context.Context, id string, s *Shift) error {
 }
 
 type server struct {
-	db     store
-	mode   string
-	hosted bool
-	public bool
-	active sync.Map
-	now    func() int64
+	fetchReport func(context.Context) (*report, error)
+	db          store
+	mode        string
+	hosted      bool
+	public      bool
+	active      sync.Map
+	now         func() int64
 }
 
 // Recheck deadlines on every read and command, including after a restart.

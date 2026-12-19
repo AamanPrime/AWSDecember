@@ -1,7 +1,6 @@
 package main
 
 import (
-	"crypto/hmac"
 	"encoding/json"
 	"errors"
 	"io"
@@ -110,11 +109,12 @@ func (a *server) replay(w http.ResponseWriter, r *http.Request) {
 		unavailable(w, err)
 		return
 	}
-	if !hmac.Equal([]byte(auth), []byte(token(owner, "volunteer"))) {
+	role, user, valid := owner.identity(auth, a.now())
+	if !valid || role != "volunteer" {
 		fail(w, 403, "Open replay in the volunteer workspace.")
 		return
 	}
-	key := "replay:" + id + ":" + input.Run
+	key := "replay:" + actorKey(id, user) + ":" + input.Run
 	var issue *Problem
 	// The step number is the retry key. Re-read on contention and return
 	// the committed frame if this event has already been processed.

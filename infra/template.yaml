@@ -1,8 +1,17 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: Panaah simulation API, optional public web demo and scheduled expiry
+Description: Panaah shelter coordination, on-demand DUSIB reports and separate simulation expiry
 
 Parameters:
+  RoutesSecret:
+    Type: String
+    Default: ''
+    Description: Optional Secrets Manager secret name containing a restricted Google Routes API key as plain text
+  TeamAccounts:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['false', 'true']
+    Description: Allow persistent simulation teams and accounts without automatic deletion
   AdviceMode:
     Type: String
     Default: 'off'
@@ -15,6 +24,7 @@ Parameters:
     Description: Serve the public fictional demo from a separate HTTPS endpoint
 
 Conditions:
+  UseRoutes: !Not [!Equals [!Ref RoutesSecret, '']]
   PublishDemo: !Equals [!Ref PublicDemo, 'true']
 
 Globals:
@@ -28,6 +38,15 @@ Globals:
         SHIFT_TABLE: !Ref Shifts
 
 Resources:
+  Occupancy:
+    Type: AWS::Serverless::Function
+    Metadata: {BuildMethod: makefile}
+    Properties:
+      CodeUri: ../data/
+      Runtime: python3.12
+      Handler: import_directory.handler
+      MemorySize: 768
+      Timeout: 8
   Shifts:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -70,8 +89,14 @@ Resources:
         Variables:
           PUBLIC_API_ID: !If [PublishDemo, !Ref DemoGateway, '']
           PANAAH_ADVICE: !Ref AdviceMode
+          PANAAH_TEAMS: !Ref TeamAccounts
+          OCCUPANCY_FUNCTION: !Ref Occupancy
+          GOOGLE_MAPS_API_KEY: !If [UseRoutes, !Sub '{{resolve:secretsmanager:${RoutesSecret}:SecretString}}', '']
       Policies:
         - Statement:
+            - Effect: Allow
+              Action: lambda:InvokeFunction
+              Resource: !GetAtt Occupancy.Arn
             - Effect: Allow
               Action: [dynamodb:GetItem, dynamodb:PutItem]
               Resource: !GetAtt Shifts.Arn
@@ -155,6 +180,12 @@ Resources:
             RetryPolicy:
               MaximumRetryAttempts: 1
               MaximumEventAgeInSeconds: 120
+
+  OccupancyLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${Occupancy}'
+      RetentionInDays: 7
 
   ApiLogs:
     Type: AWS::Logs::LogGroup

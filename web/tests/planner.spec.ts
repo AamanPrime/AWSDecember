@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 async function openPlanner(page: Page) {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await page.getByRole('button', { name: /^Plan groups/ }).click()
   await button(page, 'Load example').click()
 }

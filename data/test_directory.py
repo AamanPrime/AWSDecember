@@ -2,7 +2,7 @@ import json
 import unittest
 from collections import Counter
 
-from data.import_directory import OUTPUT, parse_report, position, profile
+from data.import_directory import OUTPUT, current, parse_report, position, profile
 
 
 HEADER = """<tr><th>S.No.</th><th>NS Code</th><th>Location of Shelter Homes</th>
@@ -16,6 +16,19 @@ ROW = """<tr><td>1</td><td>007</td>
 
 
 class ImportTests(unittest.TestCase):
+    def test_latest_populated_period(self):
+        day = current(HEADER + ROW, 1)
+        self.assertEqual((day["date"], day["period"], day["sites"][0]["occupied"]),
+                         ("2026-12-18", "day", 8))
+        night = current(HEADER + ROW.replace(">8<", ">NA<"), 1)
+        self.assertEqual((night["date"], night["period"], night["sites"][0]["occupied"]),
+                         ("2026-12-17", "night", 0))
+        self.assertNotIn("Private", json.dumps(day))
+        with self.assertRaises(ValueError):
+            current(HEADER + ROW)
+        with self.assertRaises(ValueError):
+            current(HEADER + ROW.replace(">8<", ">-1<"), 1)
+
     def test_missing_and_zero_are_different(self):
         dates, rows = parse_report(HEADER + ROW)
         self.assertEqual(dates, ["2026-12-17", "2026-12-18"])

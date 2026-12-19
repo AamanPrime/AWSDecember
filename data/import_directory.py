@@ -23,10 +23,13 @@ REVIEW = {"019", "064", "141", "205", "213",
           "005", "022", "630", "080", "201", "248"}
 
 
-def fetch(path):
+def fetch(path, timeout=15):
     request = Request(SOURCE + path, headers={"User-Agent": "Panaah/1.0 (Delhi shelter directory snapshot)"})
-    with urlopen(request, timeout=15) as response:
-        return response.read()
+    with urlopen(request, timeout=timeout) as response:
+        data = response.read(4_000_001)
+        if len(data) > 4_000_000:
+            raise ValueError("Oversized report")
+        return data
 
 
 def clean(value):
@@ -67,18 +70,36 @@ def parse_report(html):
             if not code.isdigit() or int(code) in seen or link != f"ns-detail.php?nsid={int(code)}":
                 raise ValueError("Duplicate or invalid site ID")
             seen.add(int(code))
-            capacity = int(values[3])
-            nights = [None if n == "NA" else int(n) for n in values[5::2]]
-            if any(n is not None and n < 0 for n in nights):
-                raise ValueError("Invalid night count")
+            capacity = 0 if values[3] == "NA" else int(values[3])
+            counts = [None if n == "NA" else int(n) for n in values[4:]]
+            if any(n is not None and not 0 <= n <= 100000 for n in counts + [capacity]):
+                raise ValueError("Invalid count")
             name = clean(cells[2].find("a").get_text(" ", strip=True))
             if not name:
                 raise ValueError("Missing shelter location")
             entries.append(dict(code=code, name=name, type=group,
-                                capacity=capacity if capacity > 0 else None, nights=nights))
+                                capacity=capacity or None, days=counts[::2], nights=counts[1::2]))
     if not entries:
         raise ValueError("Empty report")
     return dates, entries
+
+
+def current(html, expected=383):
+    dates, sites = parse_report(html)
+    if len(sites) != expected:
+        raise ValueError("Review changed report size")
+    for index in reversed(range(len(dates))):
+        for column in ("nights", "days"):
+            if any(s[column][index] is not None for s in sites):
+                for site in sites:
+                    site["occupied"] = site[column][index]
+                    del site["days"], site["nights"]
+                return dict(date=dates[index], period=column[:-1], sites=sites)
+    raise ValueError("No observations")
+
+
+def handler(event, context):
+    return current(fetch("", timeout=5))
 
 
 def position(lat, lon):
@@ -148,6 +169,7 @@ def main():
     if any(site["quality"] == "unavailable" for site in sites):
         raise ValueError("Incomplete profiles; retained previous snapshot. Retry with the same cache.")
     for site in sites:
+        del site["days"]
         if site["code"] in REVIEW and "lat" in site:
             del site["lat"], site["lon"]
             site["quality"] = "review"

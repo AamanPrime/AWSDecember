@@ -10,6 +10,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
 	"sort"
 	"strings"
 
@@ -54,22 +55,44 @@ func shiftKey(r *http.Request, value string) string {
 	return value
 }
 func (a *server) credentials(r *http.Request) (string, string) {
-	cookie, err := r.Cookie("shift")
+	if key, auth, stamp := teamCredentials(r); key != "" && a.accountsEnabled() {
+		header := strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer ")
+		if a.hosted && !a.public {
+			header = r.Header.Get("X-Panaah-Token")
+		}
+		if !hmac.Equal([]byte(header), []byte(stamp)) {
+			return "", ""
+		}
+		return key, auth
+	}
+	field := r.URL.Path == "/api/v1/journeys" || r.URL.Path == "/api/v1/route"
+	name := "shift"
+	if field {
+		name = "field"
+	}
+	cookie, err := r.Cookie(name)
 	if err != nil {
 		return "", ""
 	}
+	id := shiftKey(r, cookie.Value)
+	if field && id != "" {
+		id = "field:" + id
+	}
 	if a.hosted && !a.public {
-		return shiftKey(r, cookie.Value), r.Header.Get("X-Panaah-Token")
+		return id, r.Header.Get("X-Panaah-Token")
 	}
 	auth, ok := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 	if !ok {
 		return "", ""
 	}
-	return shiftKey(r, cookie.Value), auth
+	return id, auth
 }
 
 // Each tab gets its own role token scoped to an isolated simulation.
 func (a *server) launch(w http.ResponseWriter, r *http.Request) {
+	if a.accountsEnabled() && a.resumeTeam(w, r) {
+		return
+	}
 	role := r.URL.Query().Get("role")
 	cookie, _ := r.Cookie("shift")
 	var s *Shift
@@ -105,7 +128,7 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 		fail(w, 401, "Demo session expired.")
 		return
 	}
-	role, _, _ := strings.Cut(auth, ".")
+	var role, user string
 	var cmd Command
 	key := r.Header.Get("Idempotency-Key")
 	digest := ""
@@ -119,12 +142,13 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 		}
 		b, _ := json.Marshal(cmd)
 		digest = fmt.Sprintf("%x", sha256.Sum256(b))
-		key = role + ":" + key
 	}
 	var receipt Receipt
 	s, err := a.change(r.Context(), id, func(s *Shift, now int64) bool {
 		receipt = Receipt{}
-		if !hmac.Equal([]byte(auth), []byte(token(s, role))) {
+		var valid bool
+		role, user, valid = s.identity(auth, now)
+		if !valid {
 			receipt.Error = &Problem{401, "Shift changed. Reconnect to the current demo."}
 			return false
 		}
@@ -135,28 +159,45 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 		if !write {
 			return false
 		}
-		if prior, ok := s.Receipts[key]; ok {
+		receiptKey := role + ":" + key
+		if user != "" {
+			receiptKey = user + ":" + key
+		}
+		if prior, ok := s.Receipts[receiptKey]; ok {
 			receipt = prior
 			if receipt.Digest != digest {
 				receipt.Error = conflict("Retry key already used.")
 			}
 			return false
 		}
+		// Leave room to close every open case before the owner renews a full team shift.
+		if s.Team != nil && len(s.Receipts) >= 440 && cmd.Action != "cancel" {
+			receipt.Error = conflict("Shift limit reached. Cancel remaining cases and ask the owner to start another shift.")
+			return false
+		}
 		if len(s.Receipts) >= 500 {
 			receipt.Error = conflict("Demo complete. Reset the shift.")
 			return false
 		}
-		action, issue := a.reviewed(s, id, role, cmd, now)
+		if c := s.Cases[cmd.ID]; c != nil && user != "" &&
+			((role == "volunteer" && c.Owner != user) || (role != "volunteer" && c.Site != role)) {
+			receipt.Error = &Problem{403, "This request belongs to another workspace."}
+			return false
+		}
+		action, issue := a.reviewed(s, actorKey(id, user), role, cmd, now)
 		if issue != nil {
 			receipt.Error = issue
 			return false
 		}
 		cid, p := s.apply(role, action, now)
+		if cid != "" && cmd.ID == "" && user != "" {
+			s.Cases[cid].Owner = user
+		}
 		receipt = Receipt{digest, cid, p}
 		if p != nil && cid == "" {
 			return false
 		}
-		s.Receipts[key] = receipt
+		s.Receipts[receiptKey] = receipt
 		return true
 	})
 	if err != nil {
@@ -172,7 +213,7 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 	}
 	cases := []Case{}
 	for _, c := range s.Cases {
-		if role != "volunteer" && c.Site != role {
+		if (role != "volunteer" && c.Site != role) || (role == "volunteer" && c.Owner != user) {
 			continue
 		}
 		copy := *c
@@ -190,12 +231,23 @@ func (a *server) session(w http.ResponseWriter, r *http.Request) {
 		cases = append(cases, copy)
 	}
 	sort.Slice(cases, func(i, j int) bool { return cases[i].ID > cases[j].ID })
-	out := map[string]any{"now": a.now(), "role": role, "sites": s.Sites, "cases": cases, "origins": origins, "version": s.Version, "caseId": receipt.CaseID, "freshness": freshness}
+	out := map[string]any{"now": a.now(), "role": role, "sites": s.Sites, "cases": cases, "origins": origins, "version": s.Version, "caseId": receipt.CaseID, "freshness": freshness, "accountsEnabled": a.accountsEnabled()}
+	if s.Team != nil {
+		out["team"] = s.Team.view(user)
+		if role != "volunteer" {
+			out["sites"] = map[string]*Site{role: s.Sites[role]}
+		}
+	}
 	if role == "volunteer" {
 		out["adviceMode"] = a.mode
+		out["demoLocations"] = demoLocations(s.Sites)
 	}
 	reply(w, 200, out)
 }
+func (a *server) accountsEnabled() bool {
+	return !a.hosted || os.Getenv("PANAAH_TEAMS") == "true"
+}
+
 func (a *server) handler() http.Handler {
 	a.mode = adviceMode()
 	r := chi.NewRouter()
@@ -217,9 +269,19 @@ func (a *server) handler() http.Handler {
 			})
 		})
 		r.Post("/demo", a.launch)
+		r.Post("/field", a.field)
+		r.Get("/shelters", a.shelters)
+		r.Post("/allocate", a.allocate)
+		r.Get("/journeys", a.journeys)
+		r.Post("/journeys", a.journeys)
+		r.Post("/route", a.route)
+		if a.accountsEnabled() {
+			r.Post("/account", a.account)
+		}
 		r.Get("/shift", a.session)
 		r.Post("/commands", a.session)
 		r.Post("/advice", a.advice)
+		r.Post("/impact", a.impact)
 		r.Post("/replay", a.replay)
 	})
 	if a.public {

@@ -6,7 +6,7 @@ async function advance(page: Page, step: number) {
 }
 
 test('midnight replay keeps both arrivals separate from the volunteer shift', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/?lab=1')
   await page.getByRole('button', { name: 'Request space' }).click()
   await page.getByRole('button', { name: 'Send request' }).click()
   await expect(page.getByText('Awaiting reply', { exact: true })).toBeVisible()
