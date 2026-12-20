@@ -2,7 +2,7 @@
 
 **Keeping families together on Delhi’s coldest nights**
 
-Aaman Sheikh · AWS × WeMakeDevs Winter Hacks 2026
+Aaman Sheikh · AWS × WeMakeDevs Winter Hacks 2026 || Team Crawler
 
 On 17 December 2026, two shelters at Nehru Place each listed 50 places. One reported **67 people** overnight. The other reported **16**. For a volunteer helping a family of four, the question is simple: **Where can they stay together tonight?**
 
@@ -19,5 +19,3 @@ In a controlled simulation, three families of 3, 8 and 9 needed shelter. The nea
 Panaah runs in the **AWS Mumbai Region**. Amazon API Gateway connects volunteers to a Go API on AWS Lambda. A Python Lambda reads Delhi Shelter Board reports on demand. Amazon DynamoDB caches the report and updates incoming demand in the same transaction that saves a signed-in volunteer’s journey. If two teams plan for the same last few places, Panaah prompts one to replan.
 
 [Open Panaah](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/) · [Try the Simulation Lab](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/?lab=1) · [DUSIB occupancy report](https://delhishelterboard.in/occupancy-report/)
-
-**AI assistance:** OpenCode with GPT-6.3 Astra for research, coding, testing, documentation and demo preparation.

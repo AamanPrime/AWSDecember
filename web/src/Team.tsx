@@ -16,18 +16,20 @@ export default function Team({
   shift,
   refresh,
   onSignedIn,
+  startSignup = false,
   field = false,
   hi = false,
 }: {
   shift: Pick<Shift, 'role' | 'team' | 'sites'>
-  refresh: () => Promise<void>
+  refresh: () => Promise<unknown>
   onSignedIn?: () => Promise<void>
+  startSignup?: boolean
   field?: boolean
   hi?: boolean
 }) {
   const t = (en: string, hindi: string) => (hi ? hindi : en)
-  const [mode, setMode] = useState<'login' | 'create' | 'join'>('login')
-  const [defaults, setDefaults] = useState<ReturnType<typeof signupDefaults>>()
+  const [mode, setMode] = useState<'login' | 'create' | 'join'>(startSignup ? 'create' : 'login')
+  const [defaults, setDefaults] = useState(() => (startSignup ? signupDefaults(true) : undefined))
   const [visible, setVisible] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')

@@ -132,13 +132,16 @@ test('offline Hindi reload preserves the map, directory and tab journey without 
   })
   await page.getByLabel('Suitable only').check()
   await page.locator('.shelter-row').first().click()
+  await page.getByLabel('Group type').selectOption('General')
+  await page.getByRole('combobox', { name: 'People', exact: true }).selectOption('2')
   await page.getByRole('button', { name: /Plan arrival/ }).click()
   const review = page.getByRole('dialog')
-  await review.getByRole('combobox', { name: 'People', exact: true }).selectOption('2')
-  await review.getByText('Sign in to continue').click()
-  await review.getByText('Create team', { exact: true }).click()
+  await expect(review.getByLabel('Team name')).toHaveValue(/^team-/)
+  await expect(review.getByLabel('Username')).toHaveValue(/^vol-/)
+  await expect(review.getByLabel('Password')).toHaveValue(/^[a-f0-9]{32}$/)
   await review.locator('form').getByRole('button', { name: 'Create team' }).click()
   await expect(review.getByRole('combobox', { name: 'People', exact: true })).toHaveValue('2')
+  await expect(review.getByLabel('Group type')).toHaveValue('General')
   await expect(page.getByText('planned', { exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: 'Confirm arrival plan' }).click()
   await expect(page.getByText('planned', { exact: true })).toBeVisible()
@@ -160,6 +163,24 @@ test('offline Hindi reload preserves the map, directory and tab journey without 
   await expect(page.getByText('रास्ते में दर्ज करें')).toBeEnabled()
 })
 
+test('Plan arrival retries a failed guest session and opens signup', async ({ page }) => {
+  await page.route(
+    '**/api/v1/field',
+    (route) =>
+      route.fulfill({
+        status: 503,
+        json: { message: 'Session unavailable' },
+      }),
+    { times: 1 },
+  )
+  await page.goto('/')
+  await expect(page.getByText('Session unavailable')).toBeVisible()
+  await page.getByLabel('Search shelters').fill('NS 001')
+  await page.locator('.shelter-row').click()
+  await page.getByRole('button', { name: /Plan arrival/ }).click()
+  await expect(page.getByRole('dialog').getByLabel('Team name')).toHaveValue(/^team-/)
+})
+
 test('Find reviews the group before recording an arrival and preserves edits for alternatives', async ({
   page,
 }) => {
@@ -168,10 +189,20 @@ test('Find reviews the group before recording an arrival and preserves edits for
   await page.getByLabel('Search shelters').fill('NS 001')
   await page.locator('.shelter-row').click()
   const plan = page.getByRole('button', { name: /Plan arrival/ })
+  await expect(page.getByLabel('Group type')).toHaveValue('')
   await plan.click()
   const dialog = page.getByRole('dialog')
+  await expect(dialog.getByLabel('Team name')).toHaveValue(/^team-/)
+  await dialog.locator('.team-tabs').getByText('Sign in').click()
+  await expect(dialog.getByLabel('Username')).toHaveValue('')
+  await page.keyboard.press('Escape')
   const confirm = dialog.getByRole('button', { name: 'Sign in to continue' })
   await expect(dialog.getByRole('button', { name: 'Confirm arrival plan' })).toHaveCount(0)
+  await expect(confirm).toBeDisabled()
+  await expect(dialog.getByLabel('Group type')).toHaveValue('')
+  await expect(dialog.getByRole('status')).toContainText('Choose one category')
+  await expect(dialog.getByText('Find alternatives')).toBeDisabled()
+  await dialog.getByLabel('Group type').selectOption('General')
   await expect(confirm).toBeDisabled()
   await expect(dialog.getByRole('status')).toContainText('You selected General')
   await dialog.getByText('Change group type').click()
@@ -184,14 +215,21 @@ test('Find reviews the group before recording an arrival and preserves edits for
   await page.keyboard.press('Escape')
   await page.getByLabel('Language').selectOption('hi-IN')
   await page.getByRole('button', { name: /आगमन की योजना/ }).click()
-  await expect(dialog.getByLabel('समूह का प्रकार')).toHaveValue('General')
+  await expect(dialog.locator('input[name="team"]')).toHaveValue(/^team-/)
+  await page.keyboard.press('Escape')
+  await expect(dialog.getByLabel('समूह का प्रकार')).toHaveValue('')
+  await dialog.getByLabel('समूह का प्रकार').selectOption('General')
   await expect(dialog.getByRole('status')).toContainText('आपने सामान्य चुना है')
   await dialog.getByRole('combobox', { name: 'लोग', exact: true }).selectOption('3')
   await dialog.getByText('दूसरे आश्रय खोजें').click()
   await page.getByLabel('भाषा').selectOption('en-IN')
   await page.locator('.shelter-row').first().click()
   await expect(plan).toContainText('3')
+  await page.getByLabel('Group type').selectOption('General')
   await plan.click()
+  await expect(dialog.getByLabel('Username')).toHaveValue(/^vol-/)
+  await page.keyboard.press('Escape')
+  await expect(dialog.getByLabel('Group type')).toHaveValue('General')
   await expect(confirm).toBeEnabled()
 })
 
@@ -240,6 +278,8 @@ test('GPS and Hindi group needs, comparison, exclusion, scenario isolation', asy
   await routes.last().click()
   await expect(page.locator('#route-group-1')).toBeFocused()
   await page.locator('#route-group-1').getByText('Plan arrival').click()
+  await expect(page.getByRole('dialog').getByLabel('Team name')).toHaveValue(/^team-/)
+  await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog').getByLabel('Group type')).toHaveValue('Families')
   await page.keyboard.press('Escape')
   await page
@@ -279,6 +319,8 @@ test('volunteer outcomes survive sign-out and stay separate from the lab', async
     /^https:\/\/www.google.com\/maps\/dir/,
   )
   await page.getByRole('button', { name: /Plan arrival/ }).click()
+  await expect(page.getByRole('button', { name: 'Confirm arrival plan' })).toBeDisabled()
+  await page.getByRole('dialog').getByLabel('Group type').selectOption('General')
   await page.getByRole('button', { name: 'Confirm arrival plan' }).click()
   for (const state of ['travelling', 'arrived', 'admitted']) await page.getByText('Mark ' + state).click()
   await expect(page.getByText('admitted', { exact: true })).toBeVisible()

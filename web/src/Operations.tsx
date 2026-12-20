@@ -162,6 +162,7 @@ function GroupFields({
   t,
   omitOrigin = false,
   reviewing = false,
+  atShelter = false,
 }: {
   group: Group
   edit: (g: Group) => void
@@ -169,6 +170,7 @@ function GroupFields({
   t: Language
   omitOrigin?: boolean
   reviewing?: boolean
+  atShelter?: boolean
 }) {
   return (
     <div className="group-fields">
@@ -182,12 +184,18 @@ function GroupFields({
         </select>
       </label>
       <label>
-        {reviewing ? t('Group type', 'समूह का प्रकार') : t('Purpose', 'श्रेणी')}
+        {reviewing || atShelter ? t('Group type', 'समूह का प्रकार') : t('Purpose', 'श्रेणी')}
         <select
           id={reviewing ? 'arrival-type' : undefined}
+          required
           value={g.purpose}
           onChange={(e) => edit({ ...g, purpose: e.target.value })}
         >
+          {!g.purpose && (
+            <option value="" disabled>
+              {t('Choose a category', 'श्रेणी चुनें')}
+            </option>
+          )}
           {purposes.map((p) => (
             <option key={p} value={p}>
               {purposeLabel(p, t)}
@@ -235,6 +243,7 @@ export default function Operations() {
   const [fit, setFit] = useState(false)
   const [limit, setLimit] = useState(20)
   const [selected, select] = useState('')
+  const [categoryChosen, setCategoryChosen] = useState(false)
   const [group, setGroup] = useState(initial)
   const [review, setReview] = useState<{
     code: string
@@ -282,6 +291,7 @@ export default function Operations() {
   const sites = feed?.sites ?? []
   const byCode = (code: string) => sites.find((s) => s.code === code)
   const picked = byCode(selected)
+  const shelterGroup = categoryChosen ? group : { ...group, purpose: '' }
   const mismatch = (s: Shelter, g = group) => {
     if (!reported(s)) return 'location'
     if (s.purpose !== g.purpose) return 'purpose'
@@ -328,7 +338,7 @@ export default function Operations() {
             : sites
     return rows.map((s) => ({ ...s, nights: [] })).filter(mapped)
   }, [page, picked, results, sites, journeys, plan, urgent, origin, group, weather.severe])
-  async function run(fn: () => Promise<void>) {
+  async function run(fn: () => Promise<unknown>) {
     if (busy) return
     setBusy(true)
     setError('')
@@ -388,6 +398,7 @@ export default function Operations() {
       accountsEnabled: auth.accountsEnabled,
       sites: {},
     })
+    return auth
   }
   useEffect(() => {
     if (navigator.onLine) void run(account)
@@ -429,6 +440,7 @@ export default function Operations() {
   }, [plan])
   function move(p: Page, code = '') {
     setPage(p)
+    setCategoryChosen(false)
     select(code)
     setError('')
     if (p !== 'Find') setAvoid('')
@@ -520,8 +532,12 @@ export default function Operations() {
     speechSynthesis.speak(utterance)
   }
   function reviewArrival(code: string, draft: Group, index?: number) {
-    setError('')
-    setReview({ code, draft, index })
+    void run(async () => {
+      const session = workspace ?? (await account())
+      if (session.role !== 'volunteer') return
+      setReview({ code, draft, index })
+      if (!session.team && session.accountsEnabled) setTeam(true)
+    })
   }
   function alternatives(code: string, draft: Group) {
     setReview(undefined)
@@ -573,8 +589,8 @@ export default function Operations() {
   }
   const stale = offline || refreshFailed || feed?.stale
   const currentPlan = plan && plan.issuedAt === feed?.retrieved && plan.shiftVersion === feed?.demandVersion
-  const canReview = workspace?.role === 'volunteer' && !offline
-  const canLog = canReview && !!workspace.team
+  const canReview = !offline && (!workspace || workspace.role === 'volunteer')
+  const canLog = canReview && !!workspace?.team
   function arrivalIssue(s: Shelter, draft?: Group) {
     if (offline) return t('Reconnect to plan an arrival.', 'आगमन की योजना बनाने के लिए इंटरनेट से जुड़ें।')
     if (!canReview)
@@ -589,6 +605,7 @@ export default function Operations() {
       )
     }
     if (!draft) return
+    if (!draft.purpose) return t('Choose one category for the whole group.', 'पूरे समूह के लिए एक श्रेणी चुनें।')
     if (!s.purpose || !purposes.includes(s.purpose)) {
       return t('This shelter’s group type is unverified.', 'इस आश्रय की श्रेणी की पुष्टि नहीं हुई है।')
     }
@@ -1054,7 +1071,7 @@ export default function Operations() {
                 </p>
               )}
               <p>
-                {purposeLabel(picked.purpose, t)} ·{' '}
+                {t('Shelter category', 'आश्रय की श्रेणी')}: {purposeLabel(picked.purpose, t)} ·{' '}
                 {t(
                   'Step-free access and admission unverified. Check before travelling.',
                   'सीढ़ी रहित प्रवेश और दाखिले की पुष्टि जाने से पहले करें।',
@@ -1073,7 +1090,16 @@ export default function Operations() {
                     : ''}
                 </p>
               )}
-              <GroupFields group={group} edit={setGroup} gps={gps} t={t} />
+              <GroupFields
+                group={shelterGroup}
+                atShelter
+                edit={(draft) => {
+                  setCategoryChosen(!!draft.purpose)
+                  setGroup({ ...draft, purpose: draft.purpose || group.purpose })
+                }}
+                gps={gps}
+                t={t}
+              />
               <div className="row between">
                 {chooser}
                 <button className="link row" onClick={read}>
@@ -1177,7 +1203,7 @@ export default function Operations() {
                 aria-haspopup="dialog"
                 aria-describedby="arrival-note"
                 className="primary"
-                onClick={() => reviewArrival(picked.code, group)}
+                onClick={() => reviewArrival(picked.code, shelterGroup)}
               >
                 {t('Plan arrival', 'आगमन की योजना')} · {group.size}
               </button>
@@ -1647,8 +1673,8 @@ export default function Operations() {
               </h3>
               {destination && (
                 <p>
-                  {purposeLabel(destination.purpose, t)} · {t('Estimated places left', 'अनुमानित खाली जगह')}:{' '}
-                  {spare(destination) ?? '—'}
+                  {t('Shelter category', 'आश्रय की श्रेणी')}: {purposeLabel(destination.purpose, t)} ·{' '}
+                  {t('Estimated places left', 'अनुमानित खाली जगह')}: {spare(destination) ?? '—'}
                 </p>
               )}
             </div>
@@ -1664,9 +1690,14 @@ export default function Operations() {
                 }}
               />
             </fieldset>
-            <div role="status" id="arrival-check" className={reviewBlock ? 'arrival-warning' : ''}>
+            <div
+              role="status"
+              id="arrival-check"
+              className={reviewBlock && review.draft.purpose ? 'arrival-warning' : ''}
+            >
               {reviewBlock ?? t('No reservation. Confirm space locally.', 'आरक्षण नहीं है। स्थानीय पुष्टि करें।')}
-              {destination?.purpose &&
+              {review.draft.purpose &&
+                destination?.purpose &&
                 purposes.includes(destination.purpose) &&
                 destination.purpose !== review.draft.purpose && (
                   <button
@@ -1705,7 +1736,7 @@ export default function Operations() {
             </button>
             <button
               className="secondary"
-              disabled={busy}
+              disabled={busy || !review.draft.purpose}
               onClick={() => alternatives(review.code, review.draft)}
             >
               {t('Find alternatives', 'दूसरे आश्रय खोजें')}
@@ -1742,6 +1773,7 @@ export default function Operations() {
         <Dialog title={t('Team accounts', 'टीम खाते')} onClose={() => setTeam(false)}>
           <Team
             field
+            startSignup={!!review}
             shift={workspace}
             refresh={account}
             hi={hi}
