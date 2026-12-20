@@ -52,8 +52,14 @@ type party struct {
 	Access  bool   `json:"access"`
 }
 
+func validGroup(size int, purpose string) bool {
+	return size >= 1 && size <= 20 && slices.Contains([]string{
+		"General", "Families", "Women", "Children", "Drug addicts", "Recovery Shelter", "Disabled Person",
+	}, purpose)
+}
+
 func (g party) valid() bool {
-	return g.delhi() && g.Size >= 1 && g.Size <= 20 && slices.Contains([]string{"Families", "Women", "General"}, g.Purpose)
+	return g.delhi() && validGroup(g.Size, g.Purpose)
 }
 func (g party) fits(s shelter, extra int) bool {
 	n := s.available(extra)
@@ -192,7 +198,7 @@ func (s *Shift) record(user string, cmd journeyCommand, now int64, site *shelter
 	if len(s.Journeys) >= 200 {
 		return conflict("Journey log full.")
 	}
-	if site == nil || !site.located() || site.Free == nil || *site.Free < cmd.Size || cmd.Size < 1 || cmd.Size > 20 || site.Purpose != cmd.Purpose || !slices.Contains([]string{"General", "Families", "Women"}, cmd.Purpose) {
+	if site == nil || !site.located() || site.Free == nil || *site.Free < cmd.Size || !validGroup(cmd.Size, cmd.Purpose) || site.Purpose != cmd.Purpose {
 		return conflict("Check purpose, location and available space before planning again.")
 	}
 	s.Journeys = append(s.Journeys, journey{cmd.ID, user, cmd.Code, cmd.Size, cmd.Purpose, cmd.State, now, now})
@@ -200,8 +206,8 @@ func (s *Shift) record(user string, cmd journeyCommand, now int64, site *shelter
 }
 func (a *server) journeys(w http.ResponseWriter, r *http.Request) {
 	key, auth := a.credentials(r)
-	if key == "" || auth == "" {
-		fail(w, 401, "Sign in again.")
+	if !strings.HasPrefix(key, "team:") || auth == "" {
+		fail(w, 401, "Sign in with a volunteer account to access journeys.")
 		return
 	}
 	var cmd journeyCommand
@@ -237,9 +243,6 @@ func (a *server) journeys(w http.ResponseWriter, r *http.Request) {
 			}
 			for _, s := range data.Sites {
 				if s.Code == code {
-					if !strings.HasPrefix(key, "team:") {
-						s.Free = s.available(0)
-					}
 					site = &s
 					break
 				}
@@ -250,21 +253,17 @@ func (a *server) journeys(w http.ResponseWriter, r *http.Request) {
 	var owner string
 	var s *Shift
 	var err error
-	if write && strings.HasPrefix(key, "team:") {
+	if write {
 		s, owner, issue, err = a.coordinate(r.Context(), key, auth, cmd, site)
 	} else {
 		s, err = a.change(r.Context(), key, func(s *Shift, now int64) bool {
 			role, user, ok := s.identity(auth, now)
-			if !ok || role != "volunteer" || s.Replay != nil {
+			if !ok || s.Team == nil || role != "volunteer" || s.Replay != nil {
 				issue = &Problem{403, "Volunteer access required."}
 				return false
 			}
 			owner = user
-			if !write {
-				return false
-			}
-			issue = s.record(user, cmd, now, site)
-			return issue == nil
+			return false
 		})
 	}
 	if err != nil {

@@ -2,19 +2,33 @@ import { useState } from 'react'
 import { ArrowRight, LogOut, UsersRound } from 'lucide-react'
 import { api, type Shift } from './model'
 
+function signupDefaults(createTeam: boolean) {
+  const randomHex = (bytes: number) =>
+    Array.from(crypto.getRandomValues(new Uint8Array(bytes)), (n) => n.toString(16).padStart(2, '0')).join('')
+  return {
+    team: createTeam ? `team-${randomHex(8)}` : '',
+    username: `vol-${randomHex(6)}`,
+    password: randomHex(16),
+  }
+}
+
 export default function Team({
   shift,
   refresh,
+  onSignedIn,
   field = false,
   hi = false,
 }: {
   shift: Pick<Shift, 'role' | 'team' | 'sites'>
   refresh: () => Promise<void>
+  onSignedIn?: () => Promise<void>
   field?: boolean
   hi?: boolean
 }) {
   const t = (en: string, hindi: string) => (hi ? hindi : en)
   const [mode, setMode] = useState<'login' | 'create' | 'join'>('login')
+  const [defaults, setDefaults] = useState<ReturnType<typeof signupDefaults>>()
+  const [visible, setVisible] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -39,6 +53,8 @@ export default function Team({
     try {
       await api('account', { action, ...data })
       if (action === 'join') {
+        setDefaults(undefined)
+        setVisible(false)
         setMode('login')
         setNotice(
           t(
@@ -51,7 +67,8 @@ export default function Team({
       } else {
         sessionStorage.removeItem('token')
         sessionStorage.removeItem('panaah.trips')
-        location.replace(field ? '/' : '/?lab=1')
+        if (onSignedIn && (action === 'login' || action === 'create')) await onSignedIn()
+        else location.replace(field ? '/' : '/?lab=1')
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not reach the service.')
@@ -168,6 +185,9 @@ export default function Team({
                 disabled={busy}
                 aria-pressed={id === mode}
                 onClick={() => {
+                  if (id === mode) return
+                  setDefaults(id === 'login' ? undefined : signupDefaults(id === 'create'))
+                  setVisible(false)
                   setMode(id)
                   setError('')
                   setNotice('')
@@ -207,6 +227,7 @@ export default function Team({
               {t('Team name', 'टीम का नाम')}
               <input
                 name="team"
+                defaultValue={defaults?.team}
                 required
                 minLength={3}
                 maxLength={24}
@@ -218,6 +239,7 @@ export default function Team({
               {t('Username', 'उपयोगकर्ता नाम')}
               <input
                 name="username"
+                defaultValue={defaults?.username}
                 required
                 minLength={3}
                 maxLength={24}
@@ -243,18 +265,33 @@ export default function Team({
               {t('Password', 'पासवर्ड')}
               <input
                 name="password"
-                type="password"
+                defaultValue={defaults?.password}
+                type={visible ? 'text' : 'password'}
+                autoCapitalize="none"
+                spellCheck={false}
                 minLength={12}
                 maxLength={72}
                 required
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
               />
             </label>
+            {mode !== 'login' && (
+              <button
+                type="button"
+                className="link"
+                onClick={() => setVisible(!visible)}
+                disabled={busy}
+              >
+                {visible ? t('Hide password', 'पासवर्ड छिपाएँ') : t('Show password', 'पासवर्ड दिखाएँ')}
+              </button>
+            )}
             <p className="small">
-              {t(
-                'Use a fictional username and a unique password of at least 12 characters. Accounts persist after sign-out. No email or password recovery.',
-                'काल्पनिक नाम और कम से कम 12 अक्षरों का अलग पासवर्ड रखें। खाता बना रहता है। ईमेल या पासवर्ड वापस पाने की सुविधा नहीं है।',
-              )}
+              {mode === 'login'
+                ? t('Enter your existing team credentials.', 'अपनी टीम के खाते का विवरण भरें।')
+                : t(
+                    'You can edit the generated details. Save your team name, username and password before submitting. There is no password recovery.',
+                    'आप भरे गए विवरण बदल सकते हैं। आगे बढ़ने से पहले टीम का नाम, उपयोगकर्ता नाम और पासवर्ड सुरक्षित रखें। पासवर्ड वापस पाने की सुविधा नहीं है।',
+                  )}
             </p>
             <button className="primary" disabled={busy}>
               {busy

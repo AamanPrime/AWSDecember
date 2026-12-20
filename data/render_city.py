@@ -86,3 +86,7 @@ if __name__ == "__main__":
         for (x, y), tile in pool.map(render, tiles):
             city.paste(tile, (x * SIZE, y * SIZE))
     city.save(OUTPUT, quality=89, method=5)
+    with Image.open(OUTPUT) as source:
+        source.resize((1600, 1600), Image.Resampling.LANCZOS).save(
+            OUTPUT.parents[1] / "src/delhi-overview.webp", quality=88, method=5
+        )

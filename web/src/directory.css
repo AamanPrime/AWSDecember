@@ -213,6 +213,9 @@
 .quality svg {
   margin-top: 2px;
 }
+.map-label.label-collision {
+  display: none;
+}
 .directory-cluster,
 .directory-dot {
   display: grid;

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
 import 'leaflet.markercluster'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import { Maximize, Minus, Plus } from 'lucide-react'
 import { MapCredit } from './CityMap'
-import { entryLabel, locations, type Mapped } from './directory'
+import { entryID, entryLabel, locations, type Mapped } from './directory'
+import overview from './delhi-overview.webp'
 
 // Outer edges of OpenFreeMap tiles 2920–2929 / 1703–1712, zoom 12.
 const bounds = L.latLngBounds([28.22697004, 76.640625], [28.99853181, 77.51953125])
@@ -57,32 +58,52 @@ const areas: [string, number, number][] = [
 ]
 
 function labelMap(map: L.Map) {
-  const layer = L.layerGroup().addTo(map)
+  const labels = areas.map(([name, lat, lon]) => {
+    const capital = name === name.toUpperCase()
+    const marker = L.marker([lat, lon], {
+      interactive: false,
+      keyboard: false,
+      zIndexOffset: -2000,
+      icon: L.divIcon({
+        className: 'map-label',
+        iconSize: [0, 0],
+        html: `<span>${name}</span>`,
+      }),
+    }).addTo(map)
+    return { marker, capital, width: name.length * (capital ? 6 : 4) + 9 }
+  })
   function draw() {
-    layer.clearLayers()
     const occupied: L.Bounds[] = []
     const zoom = map.getZoom()
-    for (const [name, lat, lon] of areas) {
-      const point = map.latLngToContainerPoint([lat, lon])
-      const capital = name === name.toUpperCase()
-      const width = name.length * (capital ? 6 : 4) + 9
+    for (const { marker, capital, width } of labels) {
+      const point = map.latLngToLayerPoint(marker.getLatLng())
       const area = L.bounds(point.subtract([width, 13]), point.add([width, 13]))
-      if (occupied.some((box) => box.intersects(area))) continue
-      occupied.push(area)
-      L.marker([lat, lon], {
-        interactive: false,
-        keyboard: false,
-        zIndexOffset: -2000,
-        icon: L.divIcon({
-          className: 'map-label ' + (capital && zoom >= 11 ? 'capital' : 'district'),
-          iconSize: [0, 0],
-          html: `<span>${name}</span>`,
-        }),
-      }).addTo(layer)
+      const el = marker.getElement()!
+      const hidden = occupied.some((box) => box.intersects(area))
+      el.classList.toggle('label-collision', hidden)
+      if (!hidden) occupied.push(area)
+      el.classList.toggle('capital', capital && zoom >= 11)
+      el.classList.toggle('district', !capital || zoom < 11)
     }
   }
   map.on('zoomend', draw)
   draw()
+}
+
+// Keep the overview painted while the browser decodes a larger local image.
+function detailLayer(map: L.Map, url: string, extent: L.LatLngBounds, minZoom: number) {
+  const overlay = L.imageOverlay(url, extent, { zIndex: minZoom })
+  function update() {
+    if (map.getZoom() < minZoom || !map.getBounds().intersects(extent)) {
+      overlay.remove()
+    } else if (!map.hasLayer(overlay)) {
+      overlay.addTo(map)
+      const image = overlay.getElement()!
+      image.decoding = 'async'
+    }
+  }
+  map.on('moveend', update)
+  return () => map.off('moveend', update)
 }
 
 export function DirectoryMap({
@@ -109,6 +130,22 @@ export function DirectoryMap({
   const home = useRef(() => {})
   const choose = useRef(onSelect)
   choose.current = onSelect
+  const latest = useRef(pins)
+  latest.current = pins
+  // Occupancy and demand change frequently. Only rebuild for changes visible on the map.
+  const pinKey = useMemo(
+    () =>
+      JSON.stringify(
+        pins.map((site) => [
+          entryID(site),
+          site.lat,
+          site.lon,
+          site.name,
+          'quality' in site && site.quality === 'area',
+        ]),
+      ),
+    [pins],
+  )
   const [level, setLevel] = useState(11)
   const [failed, setFailed] = useState(false)
   const demos = pins.filter((site) => 'demo' in site).length
@@ -125,27 +162,32 @@ export function DirectoryMap({
       markerZoomAnimation: false,
     }).setView([28.64, 77.19], 11)
     ref.current = map
-    L.imageOverlay('/delhi-city.webp', bounds)
-      .on('error', () => setFailed(true))
+    L.imageOverlay(overview, bounds, { className: 'city-overview', errorOverlayUrl: '/delhi-city.webp' })
+      .on('error', (e) => {
+        if (e.target.getElement()?.getAttribute('src') === '/delhi-city.webp') setFailed(true)
+      })
       .addTo(map)
-    // Use the more detailed central Delhi image on close inspection.
-    const inset = L.imageOverlay('/delhi.webp', [
-      [28.459033, 77.124023],
-      [28.690588, 77.387695],
-    ])
-    map.on('zoomend', () => {
-      setLevel(map.getZoom())
-      if (map.getZoom() >= 13) inset.addTo(map)
-      else inset.remove()
-    })
+    const city = detailLayer(map, '/delhi-city.webp', bounds, 12)
+    const inset = detailLayer(
+      map,
+      '/delhi.webp',
+      L.latLngBounds([28.459033, 77.124023], [28.690588, 77.387695]),
+      13,
+    )
+    map.on('zoomend', () => setLevel(map.getZoom()))
     labelMap(map)
+    let visible = !!map.getSize().x
     const observer = new ResizeObserver(() => {
       map.invalidateSize({ animate: false })
-      if (map.getSize().x) home.current()
+      const shown = !!map.getSize().x
+      if (shown && !visible) home.current()
+      visible = shown
     })
     observer.observe(el.current!)
     return () => {
       observer.disconnect()
+      city()
+      inset()
       map.remove()
       ref.current = null
     }
@@ -160,9 +202,11 @@ export function DirectoryMap({
       spiderfyDistanceMultiplier: 1.5,
       iconCreateFunction(cluster) {
         const count = cluster.getChildCount()
-        const simulated = cluster
-          .getAllChildMarkers()
-          .filter((m) => m.options.icon?.options.className?.includes('demo-dot')).length
+        const simulated = field
+          ? 0
+          : cluster
+              .getAllChildMarkers()
+              .filter((m) => m.options.icon?.options.className?.includes('demo-dot')).length
         const kind = simulated === count ? 'demo-only' : simulated ? 'mixed' : ''
         const diameter = count > 20 ? 46 : count >= 5 ? 39 : 33
         return L.divIcon({
@@ -174,7 +218,7 @@ export function DirectoryMap({
     }).addTo(map)
     const extent = L.latLngBounds([])
     markers.addLayers(
-      pins.map((site) => {
+      pins.map((site, index) => {
         const pos = L.latLng(site.lat, site.lon)
         extent.extend(pos)
         const area = field && 'quality' in site && site.quality === 'area'
@@ -184,7 +228,10 @@ export function DirectoryMap({
           iconSize: [32, 32],
           html: '<i></i>',
         })
-        const marker = L.marker(pos, { icon, title }).on('click', () => choose.current(site))
+        const marker = L.marker(pos, { icon, title }).on('click', () => {
+          const current = latest.current[index]
+          if (current && entryID(current) === entryID(site)) choose.current(current)
+        })
         if (detail && !simulation) {
           const content = document.createElement('strong')
           content.textContent = title
@@ -237,10 +284,13 @@ export function DirectoryMap({
           root.querySelectorAll('.directory-dot i,.directory-cluster,.record-tip,.origin i'),
           (el) => el.getBoundingClientRect(),
         )
-        const labels = Array.from(root.querySelectorAll<HTMLElement>('.map-label span'), (node) => ({
-          node,
-          rect: node.getBoundingClientRect(),
-        }))
+        const labels = Array.from(
+          root.querySelectorAll<HTMLElement>('.map-label:not(.label-collision) span'),
+          (node) => ({
+            node,
+            rect: node.getBoundingClientRect(),
+          }),
+        )
         for (const { node, rect } of labels) {
           const overlap = markers.some(
             (box) =>
@@ -264,7 +314,7 @@ export function DirectoryMap({
       start?.remove()
       line?.remove()
     }
-  }, [pins, landmark, detail, simulation, trip, field, hi])
+  }, [pinKey, landmark, detail, simulation, trip?.lat, trip?.lon, field, hi])
 
   return (
     <div className="city directory-city">

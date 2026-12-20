@@ -21,7 +21,12 @@ export type Feed = {
   sites: Shelter[]
 }
 export type Origin = { lat: number; lon: number }
-export type Group = { origin: string; size: number; purpose: string; access: boolean }
+export type Group = {
+  origin: string
+  size: number
+  purpose: string
+  access: boolean
+}
 export type Journey = {
   id: string
   code: string
@@ -36,8 +41,21 @@ export const next: Record<string, string[]> = {
   travelling: ['arrived', 'turned away', 'cancelled'],
   arrived: ['admitted', 'turned away'],
 }
-export const purposes = ['General', 'Families', 'Women']
-export const initial: Group = { origin: '', size: 1, purpose: 'General', access: false }
+export const purposes = [
+  'General',
+  'Families',
+  'Women',
+  'Children',
+  'Drug addicts',
+  'Recovery Shelter',
+  'Disabled Person',
+]
+export const initial: Group = {
+  origin: '',
+  size: 1,
+  purpose: 'General',
+  access: false,
+}
 export function point(name: string, gps?: Origin) {
   if (name === 'GPS') return gps
   const pos = locations[name]
@@ -106,7 +124,12 @@ export function translated(input: string) {
 }
 export function assisted(text: string, g: Group) {
   const words = translated(text)
-  const draft = parse(text, { origin: '', size: g.size, access: g.access, family: false }).draft
+  const draft = parse(text, {
+    origin: '',
+    size: g.size,
+    access: g.access,
+    family: false,
+  }).draft
   const origin =
     Object.keys(locations).find((k) => words.includes(k.toLowerCase())) ||
     (/nizamuddin/.test(words) ? 'Nizamuddin Station' : '')

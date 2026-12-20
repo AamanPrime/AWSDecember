@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"os"
 	"testing"
@@ -19,17 +20,33 @@ func TestBrowserServer(t *testing.T) {
 		if err != nil {
 			return nil, err
 		}
-		var snapshot report
-		if err = json.Unmarshal(b, &snapshot); err != nil {
+		// The directory stores retrieved as text. The API stamps its own Unix time.
+		var directory struct {
+			Dates []string  `json:"dates"`
+			Sites []shelter `json:"sites"`
+		}
+		if err = json.Unmarshal(b, &directory); err != nil {
 			return nil, err
 		}
-		snapshot.Date = snapshot.Dates[len(snapshot.Dates)-1]
-		snapshot.Period = "night"
-		for i := range snapshot.Sites {
-			s := &snapshot.Sites[i]
-			s.Occupied = s.Nights[len(s.Nights)-1]
+		// The final column can be empty. Use one populated night for all sites.
+		for i := len(directory.Dates) - 1; i >= 0; i-- {
+			populated := false
+			for j := range directory.Sites {
+				s := &directory.Sites[j]
+				if len(s.Nights) != i+1 {
+					return nil, errors.New("invalid directory history")
+				}
+				s.Occupied = s.Nights[i]
+				populated = populated || s.Occupied != nil
+			}
+			if populated {
+				return &report{Dates: directory.Dates[:i+1], Sites: directory.Sites, Date: directory.Dates[i], Period: "night"}, nil
+			}
+			for j := range directory.Sites {
+				directory.Sites[j].Nights = directory.Sites[j].Nights[:i]
+			}
 		}
-		return &snapshot, nil
+		return nil, errors.New("no populated directory night")
 	}}
 	go a.worker(t.Context())
 	t.Fatal(http.ListenAndServe("127.0.0.1:8080", a.handler()))

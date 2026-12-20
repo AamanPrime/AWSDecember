@@ -3,6 +3,8 @@ package main
 import (
 	"context"
 	"errors"
+	"net/http"
+	"net/http/httptest"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -144,6 +146,41 @@ func TestFieldAllocation(t *testing.T) {
 	plan, e = group.plan(t.Context(), &data)
 	if e != nil || plan.Joint.People != 0 {
 		t.Fatal(e, plan)
+	}
+}
+
+func TestGuestCannotAccessJourneys(t *testing.T) {
+	a := server{}
+	for _, method := range []string{"GET", "POST"} {
+		r := httptest.NewRequest(method, "/api/v1/journeys", nil)
+		r.AddCookie(&http.Cookie{Name: "field", Value: randomID()})
+		r.Header.Set("Authorization", "Bearer "+token(&Shift{Secret: randomID()}, "volunteer"))
+		if key, _ := a.credentials(r); key == "" {
+			t.Fatal("expected a guest credential")
+		}
+		w := httptest.NewRecorder()
+		a.journeys(w, r)
+		if w.Code != http.StatusUnauthorized {
+			t.Fatalf("guest %s got %d", method, w.Code)
+		}
+	}
+}
+
+func TestReviewedArrival(t *testing.T) {
+	n := 4
+	site := shelter{Code: "001", Free: &n, profile: profile{Quality: "reported", Lat: 28.62, Lon: 77.2, Purpose: "Drug addicts"}}
+	var s Shift
+	cmd := journeyCommand{ID: "review", Code: site.Code, State: "planned", Size: 4, Purpose: "General"}
+	if s.record("a", cmd, 1, &site) == nil {
+		t.Fatal("accepted a different group type")
+	}
+	cmd.Purpose, cmd.Size = site.Purpose, 5
+	if s.record("a", cmd, 1, &site) == nil {
+		t.Fatal("accepted an oversized group")
+	}
+	cmd.Size = 4
+	if issue := s.record("a", cmd, 1, &site); issue != nil || len(s.Journeys) != 1 {
+		t.Fatal("expected one matching arrival", issue)
 	}
 }
 

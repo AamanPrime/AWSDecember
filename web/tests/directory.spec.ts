@@ -1,5 +1,25 @@
 import { expect, test } from '@playwright/test'
 
+test('report refresh preserves zoom and clusters, with local detail only on zoom', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 })
+  await page.goto('/')
+  await expect(page.getByText('383 shelters')).toBeVisible({ timeout: 15000 })
+  const overview = page.locator('img.city-overview')
+  const detail = page.locator('.map img[src="/delhi-city.webp"]')
+  await expect(detail).toHaveCount(0)
+  await page.getByRole('button', { name: 'Zoom in', exact: true }).click()
+  await expect(detail).toBeVisible()
+  const width = await overview.evaluate((img) => img.style.width)
+  const cluster = await page.locator('.directory-cluster').first().elementHandle()
+  await page.getByLabel('Refresh report').click()
+  await expect(page.getByLabel('Refresh report')).toBeEnabled()
+  await expect(page.getByText(/Checking for a newer report/)).toHaveCount(0)
+  expect(await overview.evaluate((img) => img.style.width)).toBe(width)
+  expect(await cluster.evaluate((node) => node.isConnected)).toBe(true)
+  await page.getByRole('button', { name: 'Zoom out', exact: true }).click()
+  await expect(detail).toHaveCount(0)
+})
+
 test('the directory and handoff use separate datasets', async ({ page }) => {
   await page.goto('/?lab=1')
   await page.getByRole('button', { name: 'Delhi directory 383' }).click()
@@ -33,6 +53,7 @@ test('the directory and handoff use separate datasets', async ({ page }) => {
 
 test('list-only records remain searchable without the map image', async ({ page }) => {
   await page.route('**/delhi-city.webp', (route) => route.abort())
+  await page.route('**/delhi-overview*.webp', (route) => route.abort())
   await page.goto('/?view=directory')
   const search = page.getByLabel('Search Delhi shelters')
   await search.fill('NS 254')

@@ -106,6 +106,141 @@
   width: 100%;
   min-width: 0;
 }
+.arrival-review {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.arrival-review fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.ops .arrival-review .group-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.arrival-site,
+.arrival-warning {
+  padding: 12px;
+  border-radius: 12px;
+  background: #eff6f4;
+  color: #175e4b;
+}
+.arrival-site h3 {
+  font-size: 16px;
+}
+.arrival-warning {
+  background: #fff2df;
+  color: #823912;
+}
+.arrival-warning .link {
+  display: block;
+  margin-top: 6px;
+  text-decoration: underline;
+}
+.volunteer-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.volunteer-profile h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.volunteer-profile p,
+.volunteer-stats dt {
+  color: #49605e;
+  font-size: 13px;
+}
+.volunteer-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.volunteer-id > span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  background: var(--green);
+  color: white;
+  font-size: 19px;
+  font-weight: 700;
+  border-radius: 50%;
+}
+.volunteer-stats {
+  margin: 10px 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.volunteer-stats > div {
+  background: #eff6f4;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+}
+.volunteer-stats > div:last-child {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+.volunteer-stats dd {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--green);
+}
+.admission-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: end;
+  font-size: 11px;
+  text-align: center;
+  padding-top: 10px;
+}
+.admission-chart span {
+  display: block;
+  width: 55%;
+  background: var(--green);
+  border-radius: 4px;
+  margin: 4px auto;
+}
+.visit-row {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.volunteer-history {
+  padding: 0;
+  list-style: none;
+  margin: 12px 0 0;
+}
+.volunteer-history li {
+  border-left: 3px solid #aed6cd;
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+.volunteer-history li div {
+  color: var(--green);
+  text-transform: capitalize;
+}
+.volunteer-profile select {
+  width: 100%;
+  margin: 6px 0;
+}
 .field-panel .link {
   font-size: 13px;
   min-height: 32px;
@@ -621,6 +756,64 @@
 }
 .ops .field-panel h3 {
   overflow-wrap: anywhere;
+}
+.route-heading,
+.group-edit[id] {
+  scroll-margin-top: 16px;
+}
+.route-summary {
+  border: 1px solid #c7dfd7;
+  border-radius: 14px;
+  background: #f1f9f6;
+}
+.route-summary h3 {
+  padding: 12px 14px;
+  font-size: 15px;
+  color: #175e4b;
+}
+.ops .route-row {
+  display: grid;
+  position: relative;
+  width: 100%;
+  gap: 4px;
+  padding: 12px 32px 12px 14px;
+  border-top: 1px solid #c7dfd7;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: #425b58;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.route-row > span:first-child {
+  display: flex;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.route-row strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+.route-row .route-destination {
+  display: flex;
+  gap: 6px;
+  color: #12634d;
+}
+.route-row .route-unmatched {
+  color: #934219;
+}
+.route-row svg {
+  width: 17px;
+  height: 20px;
+  flex: none;
+}
+.route-row > svg {
+  position: absolute;
+  right: 10px;
+  top: calc(50% - 10px);
+}
+.route-row:is(:focus-visible, :hover) {
+  background: #e2f3ed;
 }
 @media (hover: hover) and (pointer: fine) {
   .urgent-action:hover {

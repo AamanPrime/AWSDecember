@@ -25,7 +25,8 @@ import {
   UsersRound,
   Volume2,
 } from 'lucide-react'
-import { api, type Comparison, type Shift } from './model'
+import { api, ApiError, type Comparison, type Shift } from './model'
+import VolunteerProfile from './VolunteerProfile'
 import { locations, mapped, reportDate } from './directory'
 import { DirectoryMap } from './DirectoryMap'
 import Team from './Team'
@@ -107,14 +108,26 @@ function available(s: Shelter, t: Language) {
     ? t('Capacity unknown', 'क्षमता अज्ञात')
     : `${s.free} ${t('est. free', 'अनुमानित खाली')}${s.occupied === null ? t(' · 25% assumption', ' · 25% अनुमान') : t(' · reported count', ' · प्रकाशित गिनती')}`
 }
-const purposeLabel = (p: string | undefined, t: Language) =>
-  p === 'General'
-    ? t(p, 'सामान्य')
-    : p === 'Women'
-      ? t(p, 'महिलाएँ')
-      : p === 'Families'
-        ? t(p, 'परिवार')
-        : p || t('Purpose unknown', 'श्रेणी अज्ञात')
+function purposeLabel(p: string | undefined, t: Language) {
+  switch (p) {
+    case 'General':
+      return t(p, 'सामान्य')
+    case 'Women':
+      return t(p, 'महिलाएँ')
+    case 'Families':
+      return t(p, 'परिवार')
+    case 'Children':
+      return t(p, 'बच्चे')
+    case 'Drug addicts':
+      return t('People with substance dependence', 'नशे पर निर्भर लोग')
+    case 'Recovery Shelter':
+      return t('Recovery care', 'स्वास्थ्य लाभ')
+    case 'Disabled Person':
+      return t('People with disabilities', 'दिव्यांग व्यक्ति')
+    default:
+      return p || t('Purpose unknown', 'श्रेणी अज्ञात')
+  }
+}
 function StartPoint({
   group: g,
   edit,
@@ -148,12 +161,14 @@ function GroupFields({
   gps,
   t,
   omitOrigin = false,
+  reviewing = false,
 }: {
   group: Group
   edit: (g: Group) => void
   gps?: Origin
   t: Language
   omitOrigin?: boolean
+  reviewing?: boolean
 }) {
   return (
     <div className="group-fields">
@@ -167,8 +182,12 @@ function GroupFields({
         </select>
       </label>
       <label>
-        {t('Purpose', 'श्रेणी')}
-        <select value={g.purpose} onChange={(e) => edit({ ...g, purpose: e.target.value })}>
+        {reviewing ? t('Group type', 'समूह का प्रकार') : t('Purpose', 'श्रेणी')}
+        <select
+          id={reviewing ? 'arrival-type' : undefined}
+          value={g.purpose}
+          onChange={(e) => edit({ ...g, purpose: e.target.value })}
+        >
           {purposes.map((p) => (
             <option key={p} value={p}>
               {purposeLabel(p, t)}
@@ -206,6 +225,7 @@ export default function Operations() {
   const [busy, setBusy] = useState(false)
   const [workspace, setWorkspace] = useState<Pick<Shift, 'sites' | 'team' | 'role' | 'accountsEnabled'>>()
   const [team, setTeam] = useState(false)
+  const [profile, setProfile] = useState(false)
   const [journeys, setJourneys] = useState<Journey[]>(() =>
     navigator.onLine ? [] : (saved<Journey[]>(sessionStorage, 'panaah.trips') ?? []),
   )
@@ -216,6 +236,11 @@ export default function Operations() {
   const [limit, setLimit] = useState(20)
   const [selected, select] = useState('')
   const [group, setGroup] = useState(initial)
+  const [review, setReview] = useState<{
+    code: string
+    draft: Group
+    index?: number
+  }>()
   const [gps, setGps] = useState<Origin>()
   const [groups, setGroups] = useState<Group[]>([])
   const [scenario, setScenario] = useState(false)
@@ -250,14 +275,21 @@ export default function Operations() {
   const stop = useRef(() => {})
   const retry = useRef(new Map<string, string>())
   const panel = useRef<HTMLDivElement>(null)
+  const routeHeading = useRef<HTMLHeadingElement>(null)
   const syncing = useRef(false)
   const origin = useMemo(() => point(group.origin, gps), [group.origin, gps])
   const roadKey = JSON.stringify([selected, origin, mode, lang])
   const sites = feed?.sites ?? []
   const byCode = (code: string) => sites.find((s) => s.code === code)
   const picked = byCode(selected)
-  const matches = (s: Shelter) =>
-    reported(s) && !group.access && s.purpose === group.purpose && (spare(s) ?? 0) >= group.size
+  const mismatch = (s: Shelter, g = group) => {
+    if (!reported(s)) return 'location'
+    if (s.purpose !== g.purpose) return 'purpose'
+    if (g.access) return 'access'
+    const places = spare(s)
+    if (places === null) return 'unknown'
+    if (places < g.size) return 'space'
+  }
   const results = useMemo(() => {
     const text = translated(query)
     const code = text.match(/^(?:ns[\s-]*)?(\d+)$/)?.[1]
@@ -266,7 +298,7 @@ export default function Operations() {
         const hay = [s.name, s.district, s.type, s.purpose, s.anchor].join(' ').toLowerCase()
         return (
           s.code !== avoid &&
-          (!fit || matches(s)) &&
+          (!fit || !mismatch(s)) &&
           (!district || s.district === district) &&
           (code
             ? +s.code === +code
@@ -303,6 +335,12 @@ export default function Operations() {
     try {
       await fn()
     } catch (e) {
+      if (e instanceof ApiError && (e.status === 401 || e.status === 403)) {
+        setProfile(false)
+        setJourneys([])
+        sessionStorage.removeItem('panaah.trips')
+        setWorkspace((w) => w && { ...w, team: undefined, role: 'volunteer' })
+      }
       setError(
         hi
           ? 'अनुरोध पूरा नहीं हुआ। संपर्क, जगह और यात्रा की स्थिति जाँचें।'
@@ -335,12 +373,21 @@ export default function Operations() {
   }
   async function account() {
     const auth = await api<
-      Pick<Shift, 'team' | 'role' | 'accountsEnabled'> & { token: string; routes?: boolean }
+      Pick<Shift, 'team' | 'role' | 'accountsEnabled'> & {
+        token: string
+        routes?: boolean
+      }
     >('field', {})
     sessionStorage.token = auth.token
     setRoutes(!!auth.routes)
-    setWorkspace({ team: auth.team, role: auth.role, accountsEnabled: auth.accountsEnabled, sites: {} })
-    setJourneys(auth.role === 'volunteer' ? await api<Journey[]>('journeys') : [])
+    const mine = auth.team && auth.role === 'volunteer' ? await api<Journey[]>('journeys') : []
+    setJourneys(mine)
+    setWorkspace({
+      team: auth.team,
+      role: auth.role,
+      accountsEnabled: auth.accountsEnabled,
+      sites: {},
+    })
   }
   useEffect(() => {
     if (navigator.onLine) void run(account)
@@ -374,6 +421,12 @@ export default function Operations() {
   useEffect(() => {
     setPlan(undefined)
   }, [groups, scenario, extra, exclude, gps])
+  useEffect(() => {
+    if (plan && routeHeading.current) {
+      routeHeading.current.focus({ preventScroll: true })
+      routeHeading.current.scrollIntoView({ block: 'start' })
+    }
+  }, [plan])
   function move(p: Page, code = '') {
     setPage(p)
     select(code)
@@ -397,8 +450,7 @@ export default function Operations() {
         setGroup((g) => ({ ...g, origin: 'GPS' }))
         setError('')
       },
-      () =>
-        setError(t('Location unavailable. Choose a starting point.', 'स्थान उपलब्ध नहीं। प्रस्थान स्थान चुनें।')),
+      () => setError(t('Location unavailable. Choose a starting point.', 'स्थान उपलब्ध नहीं। प्रस्थान स्थान चुनें।')),
       { timeout: 8000 },
     )
   }
@@ -467,7 +519,24 @@ export default function Operations() {
     speechSynthesis.cancel()
     speechSynthesis.speak(utterance)
   }
-  function save(code: string, g: Group, slot: string) {
+  function reviewArrival(code: string, draft: Group, index?: number) {
+    setError('')
+    setReview({ code, draft, index })
+  }
+  function alternatives(code: string, draft: Group) {
+    setReview(undefined)
+    setGroup(draft)
+    setQuery('')
+    setUrgent(false)
+    setAvoid(code)
+    setFit(true)
+    setDistrict('')
+    move('Find')
+  }
+  function save() {
+    if (!review || reviewBlock || busy || !canLog) return
+    const { code, draft: g, index } = review
+    const slot = index === undefined ? 'single' : `plan-${index}`
     const key = [code, g.purpose, g.size, slot].join(':')
     if (!retry.current.has(key)) retry.current.set(key, crypto.randomUUID())
     void run(async () => {
@@ -481,6 +550,9 @@ export default function Operations() {
         }),
       )
       retry.current.delete(key)
+      setReview(undefined)
+      if (index === undefined) setGroup(g)
+      else if (groups[index] !== g) setGroups(groups.map((v, i) => (i === index ? g : v)))
       void sync()
       move('Journeys')
     })
@@ -488,7 +560,10 @@ export default function Operations() {
   function compare(blocked: string[]) {
     void run(async () => {
       const result = await api<Comparison>('allocate', {
-        groups: groups.map(({ origin, ...g }) => ({ ...g, ...point(origin, gps) })),
+        groups: groups.map(({ origin, ...g }) => ({
+          ...g,
+          ...point(origin, gps),
+        })),
         extra: scenario ? extra : 0,
         exclude: blocked,
       })
@@ -498,7 +573,51 @@ export default function Operations() {
   }
   const stale = offline || refreshFailed || feed?.stale
   const currentPlan = plan && plan.issuedAt === feed?.retrieved && plan.shiftVersion === feed?.demandVersion
-  const canLog = workspace?.role === 'volunteer' && !offline
+  const canReview = workspace?.role === 'volunteer' && !offline
+  const canLog = canReview && !!workspace.team
+  function arrivalIssue(s: Shelter, draft?: Group) {
+    if (offline) return t('Reconnect to plan an arrival.', 'आगमन की योजना बनाने के लिए इंटरनेट से जुड़ें।')
+    if (!canReview)
+      return t(
+        'Volunteer access is required to plan an arrival.',
+        'आगमन की योजना के लिए स्वयंसेवक की अनुमति चाहिए।',
+      )
+    if (!reported(s)) {
+      return t(
+        'The shelter entrance is unverified. Choose a shelter with a known location.',
+        'आश्रय के प्रवेश द्वार की पुष्टि नहीं हुई है। सही स्थान वाला आश्रय चुनें।',
+      )
+    }
+    if (!draft) return
+    if (!s.purpose || !purposes.includes(s.purpose)) {
+      return t('This shelter’s group type is unverified.', 'इस आश्रय की श्रेणी की पुष्टि नहीं हुई है।')
+    }
+    switch (mismatch(s, draft)) {
+      case 'purpose':
+        return t(
+          `This shelter serves a different group type: ${purposeLabel(s.purpose, t)}. You selected ${purposeLabel(draft.purpose, t)}.`,
+          `इस आश्रय की श्रेणी ${purposeLabel(s.purpose, t)} है। आपने ${purposeLabel(draft.purpose, t)} चुना है।`,
+        )
+      case 'access':
+        return t(
+          'Step-free access is required but unverified at this shelter.',
+          'इस आश्रय में बिना सीढ़ियों वाले प्रवेश की पुष्टि नहीं हुई है।',
+        )
+      case 'unknown':
+        return t('Shelter capacity is unknown.', 'इस आश्रय की क्षमता अज्ञात है।')
+      case 'space':
+        return t(
+          `Not enough space. Estimated places left: ${spare(s)}. Group size: ${draft.size}.`,
+          `पर्याप्त जगह नहीं है। अनुमानित खाली जगह: ${spare(s)}। समूह में लोग: ${draft.size}।`,
+        )
+    }
+  }
+  const arrivalBlock = picked && arrivalIssue(picked)
+  const destination = review && byCode(review.code)
+  const reviewBlock =
+    review && destination
+      ? arrivalIssue(destination, review.draft)
+      : t('Shelter unavailable. Try another shelter.', 'आश्रय उपलब्ध नहीं है। दूसरा आश्रय चुनें।')
   const travel = (
     <label>
       {t('Travel mode', 'यात्रा का साधन')}{' '}
@@ -560,10 +679,7 @@ export default function Operations() {
   )
   const browsing = page === 'Find' && !picked && !urgent
   const filterCount =
-    Number(group.size !== 1) +
-    Number(group.access) +
-    Number(group.purpose !== 'General') +
-    Number(!!district)
+    Number(group.size !== 1) + Number(group.access) + Number(group.purpose !== 'General') + Number(!!district)
   const districts = [...new Set(sites.map((s) => s.district).filter(Boolean))].sort()
   return (
     <div className="shell ops">
@@ -576,18 +692,22 @@ export default function Operations() {
           {tabs.map(([p, Icon]) => (
             <button key={p} aria-current={page === p ? 'page' : undefined} onClick={() => move(p)}>
               <Icon />
-              {t(p, { Find: 'खोज', Plan: 'योजना', Journeys: 'यात्राएँ', Insights: 'आँकड़े' }[p])}
+              {t(
+                p,
+                {
+                  Find: 'खोज',
+                  Plan: 'योजना',
+                  Journeys: 'यात्राएँ',
+                  Insights: 'आँकड़े',
+                }[p],
+              )}
             </button>
           ))}
         </nav>
         <div className="profile row">
           <label className="language row">
             <Languages />
-            <select
-              aria-label={t('Language', 'भाषा')}
-              value={lang}
-              onChange={(e) => setLang(e.target.value)}
-            >
+            <select aria-label={t('Language', 'भाषा')} value={lang} onChange={(e) => setLang(e.target.value)}>
               <option value="en-IN">English</option>
               <option value="hi-IN">हिन्दी</option>
             </select>
@@ -600,8 +720,8 @@ export default function Operations() {
             <button
               className="row"
               disabled={offline}
-              aria-label={t('Team accounts', 'टीम खाते')}
-              onClick={() => setTeam(true)}
+              aria-label={canLog ? t('Volunteer profile', 'स्वयंसेवक प्रोफ़ाइल') : t('Team accounts', 'टीम खाते')}
+              onClick={() => (canLog ? setProfile(true) : setTeam(true))}
             >
               <UsersRound />
               <span>{workspace.team?.username || t('Team', 'टीम')}</span>
@@ -635,7 +755,7 @@ export default function Operations() {
             </p>
           ) : (
             workspace &&
-            !canLog && (
+            !canReview && (
               <p className="warning">
                 {t(
                   'Volunteer sign-in required to log journeys.',
@@ -1004,7 +1124,10 @@ export default function Operations() {
                   onClick={() =>
                     run(async () => {
                       setRoad(undefined)
-                      const r = await api<{ duration: number; distance: number }>('road', {
+                      const r = await api<{
+                        duration: number
+                        distance: number
+                      }>('road', {
                         ...origin,
                         code: picked.code,
                         mode,
@@ -1028,7 +1151,10 @@ export default function Operations() {
                   disabled={busy}
                   onClick={() =>
                     run(async () => {
-                      const result = await api<{ duration: string; distanceMeters: number }>('route', {
+                      const result = await api<{
+                        duration: string
+                        distanceMeters: number
+                      }>('route', {
                         ...origin,
                         code: picked.code,
                       })
@@ -1047,31 +1173,18 @@ export default function Operations() {
               )}
               {road?.key === roadKey && <p role="status">{road.label}</p>}
               <button
-                disabled={!matches(picked) || !canLog || busy}
+                disabled={busy || !!arrivalBlock}
+                aria-haspopup="dialog"
+                aria-describedby="arrival-note"
                 className="primary"
-                onClick={() => save(picked.code, group, 'single')}
+                onClick={() => reviewArrival(picked.code, group)}
               >
                 {t('Plan arrival', 'आगमन की योजना')} · {group.size}
               </button>
-              <p>
-                {matches(picked)
-                  ? t('No reservation. Confirm space locally.', 'आरक्षण नहीं है। स्थानीय पुष्टि करें।')
-                  : t(
-                      'Requires a reported location, matching purpose, sufficient estimated space and no unverified access requirement.',
-                      'प्रकाशित स्थान, सही श्रेणी और पर्याप्त अनुमानित जगह चाहिए। अपुष्ट पहुँच की ज़रूरत स्वीकार नहीं है।',
-                    )}
+              <p id="arrival-note" role="status" className={arrivalBlock ? 'warning' : undefined}>
+                {arrivalBlock ?? t('No reservation. Confirm space locally.', 'आरक्षण नहीं है। स्थानीय पुष्टि करें।')}
               </p>
-              <button
-                className="link"
-                onClick={() => {
-                  setQuery('')
-                  setUrgent(false)
-                  setAvoid(picked.code)
-                  setFit(true)
-                  setDistrict('')
-                  move('Find')
-                }}
-              >
+              <button className="link" onClick={() => alternatives(picked.code, group)}>
                 {t('Find suitable alternatives', 'दूसरे उपयुक्त स्थान खोजें')}
               </button>
             </>
@@ -1115,11 +1228,7 @@ export default function Operations() {
                   {t('Add group', 'समूह जोड़ें')} · {groups.length}/10
                 </button>
                 <label className="row">
-                  <input
-                    type="checkbox"
-                    checked={scenario}
-                    onChange={(e) => setScenario(e.target.checked)}
-                  />
+                  <input type="checkbox" checked={scenario} onChange={(e) => setScenario(e.target.checked)} />
                   {t('Explore overflow scenario', 'अतिरिक्त क्षमता की कल्पना करें')}
                 </label>
                 {scenario && (
@@ -1154,12 +1263,53 @@ export default function Operations() {
               )}
               {plan && plan.rows.length === groups.length && currentPlan && (
                 <>
-                  <h2>
+                  <h2 ref={routeHeading} tabIndex={-1} className="route-heading">
                     {scenario ? t('Scenario', 'काल्पनिक') : t('Proposed', 'प्रस्तावित')} · {plan.joint.people}{' '}
-                    {t('people in', 'लोग ·')} {plan.joint.groups} {t('groups', 'समूह')}
+                    {t(plan.joint.people === 1 ? 'person in' : 'people in', 'लोग ·')} {plan.joint.groups}{' '}
+                    {t(plan.joint.groups === 1 ? 'group' : 'groups', 'समूह')}
                   </h2>
+                  <section className="route-summary" aria-labelledby="route-title">
+                    <h3 id="route-title">{t('Where each group goes', 'कौन सा समूह कहाँ जाएगा')}</h3>
+                    {plan.rows.map(({ joint }, i) => {
+                      const g = groups[i]
+                      const site = joint.site ? byCode(joint.site) : undefined
+                      return (
+                        <button
+                          key={i}
+                          className="route-row"
+                          onClick={() => {
+                            const detail = document.getElementById(`route-group-${i}`)
+                            detail?.focus({ preventScroll: true })
+                            detail?.scrollIntoView({ block: 'start' })
+                          }}
+                        >
+                          <span>
+                            <strong>
+                              {t('Group', 'समूह')} {i + 1}
+                            </strong>
+                            <span>
+                              {g.size} {t(g.size === 1 ? 'person' : 'people', 'लोग')} ·{' '}
+                              {purposeLabel(g.purpose, t)}
+                            </span>
+                          </span>
+                          <span>
+                            {g.origin === 'GPS' ? t('My location', 'मेरा स्थान') : g.origin}
+                            {site && joint.site && ` · ${km(joint.m / 1000)}`}
+                          </span>
+                          <strong className={site ? 'route-destination' : 'route-unmatched'}>
+                            {site ? <ArrowRight aria-hidden="true" /> : null}
+                            {site
+                              ? `NS ${site.code} · ${site.name}`
+                              : t('No shelter assigned', 'कोई आश्रय आवंटित नहीं हुआ')}
+                          </strong>
+                          <ChevronRight aria-hidden="true" />
+                        </button>
+                      )
+                    })}
+                  </section>
                   <p>
-                    {t('Nearest first', 'निकटतम पहले')}: {plan.nearest.people} {t('people', 'लोग')}.{' '}
+                    {t('Nearest first', 'निकटतम पहले')}: {plan.nearest.people}{' '}
+                    {t(plan.nearest.people === 1 ? 'person' : 'people', 'लोग')}.{' '}
                     {plan.status === 'OPTIMAL'
                       ? t('Optimal among selected candidates.', 'चुने विकल्पों में सर्वोत्तम।')
                       : t('Time-limited feasible result.', 'सीमित समय में संभव परिणाम।')}{' '}
@@ -1168,9 +1318,10 @@ export default function Operations() {
                   {plan.rows.map(({ joint }, i) => {
                     const s = joint.site ? byCode(joint.site) : undefined
                     return (
-                      <div className="group-edit" key={i}>
+                      <div className="group-edit" key={i} id={`route-group-${i}`} tabIndex={-1}>
                         <strong>
-                          {t('Group', 'समूह')} {i + 1} · {groups[i]?.size} {t('people', 'लोग')}
+                          {t('Group', 'समूह')} {i + 1} · {groups[i].size}{' '}
+                          {t(groups[i].size === 1 ? 'person' : 'people', 'लोग')}
                         </strong>
                         {s && joint.site ? (
                           <>
@@ -1183,9 +1334,10 @@ export default function Operations() {
                             </p>
                             {!scenario && (
                               <button
-                                disabled={busy || !canLog || (spare(s) ?? 0) < groups[i].size}
+                                disabled={busy || !canReview}
+                                aria-haspopup="dialog"
                                 className="secondary"
-                                onClick={() => save(s.code, groups[i], `plan-${i}`)}
+                                onClick={() => reviewArrival(s.code, groups[i], i)}
                               >
                                 {t('Plan arrival', 'आगमन की योजना')}
                               </button>
@@ -1234,6 +1386,12 @@ export default function Operations() {
           {page === 'Journeys' && (
             <>
               <h1>{t('My journeys', 'मेरी यात्राएँ')}</h1>
+              {workspace?.accountsEnabled && !offline && (
+                <button className="secondary" onClick={() => (canLog ? setProfile(true) : setTeam(true))}>
+                  <UsersRound />
+                  {canLog ? t('Volunteer profile', 'स्वयंसेवक प्रोफ़ाइल') : t('Team sign-in', 'टीम में प्रवेश')}
+                </button>
+              )}
               <p>
                 {workspace?.team
                   ? t(
@@ -1241,8 +1399,8 @@ export default function Operations() {
                       'खाते की सक्रिय यात्रा हर बदलाव के बाद दो घंटे तक माँग में गिनी जाती है। यात्रा बंद होते ही माँग हटती है।',
                     )
                   : t(
-                      'Private guest log · up to 24 hours. Sign in to share incoming demand.',
-                      'निजी अतिथि रिकॉर्ड · 24 घंटे तक। माँग साझा करने के लिए प्रवेश करें।',
+                      'Sign in as a volunteer to save arrival plans and see your history.',
+                      'आगमन की योजना सहेजने और इतिहास देखने के लिए स्वयंसेवक के रूप में प्रवेश करें।',
                     )}{' '}
                 {t(
                   'Plans never reserve space. Only report outcomes you witnessed.',
@@ -1283,7 +1441,12 @@ export default function Operations() {
                         key={state}
                         onClick={() =>
                           run(async () => {
-                            setJourneys(await api<Journey[]>('journeys', { id: j.id, state }))
+                            setJourneys(
+                              await api<Journey[]>('journeys', {
+                                id: j.id,
+                                state,
+                              }),
+                            )
                             void sync()
                           })
                         }
@@ -1310,7 +1473,14 @@ export default function Operations() {
                         <button
                           className="link"
                           onClick={() => {
-                            setGroups([{ ...group, size: j.size, purpose: j.purpose, access: false }])
+                            setGroups([
+                              {
+                                ...group,
+                                size: j.size,
+                                purpose: j.purpose,
+                                access: false,
+                              },
+                            ])
                             setExclude([j.code])
                             setScenario(false)
                             move('Plan')
@@ -1330,7 +1500,11 @@ export default function Operations() {
                         <Options
                           sites={sites}
                           skip={[j.code]}
-                          group={{ ...initial, size: j.size, purpose: j.purpose }}
+                          group={{
+                            ...initial,
+                            size: j.size,
+                            purpose: j.purpose,
+                          }}
                           origin={gps ?? (s.lat && s.lon ? { lat: s.lat, lon: s.lon } : origin)}
                           t={t}
                           open={(site) => {
@@ -1446,23 +1620,138 @@ export default function Operations() {
             {t('Delhi', 'दिल्ली')} {weather.current && `· ${Math.round(weather.current.temperature_2m)}°C`}{' '}
             <ChevronDown />
           </button>
-          <button
-            className="map-toggle"
-            onClick={() => setMapHidden(!mapHidden)}
-            aria-expanded={!mapHidden}
-          >
+          <button className="map-toggle" onClick={() => setMapHidden(!mapHidden)} aria-expanded={!mapHidden}>
             {mapHidden ? t('Show map', 'नक्शा दिखाएँ') : t('Hide map', 'नक्शा छिपाएँ')}
           </button>
         </div>
       </div>
+      {review && !team && (
+        <Dialog
+          title={t('Review arrival', 'आगमन की समीक्षा')}
+          onClose={() => {
+            if (!busy) {
+              setReview(undefined)
+              setError('')
+            }
+          }}
+        >
+          <div className="arrival-review">
+            <div className="arrival-site">
+              {review.index !== undefined && (
+                <strong>
+                  {t('Group', 'समूह')} {review.index + 1}
+                </strong>
+              )}
+              <h3>
+                NS {review.code} · {destination?.name}
+              </h3>
+              {destination && (
+                <p>
+                  {purposeLabel(destination.purpose, t)} · {t('Estimated places left', 'अनुमानित खाली जगह')}:{' '}
+                  {spare(destination) ?? '—'}
+                </p>
+              )}
+            </div>
+            <fieldset disabled={busy}>
+              <GroupFields
+                group={review.draft}
+                omitOrigin
+                reviewing
+                t={t}
+                edit={(draft) => {
+                  setError('')
+                  setReview({ ...review, draft })
+                }}
+              />
+            </fieldset>
+            <div role="status" id="arrival-check" className={reviewBlock ? 'arrival-warning' : ''}>
+              {reviewBlock ?? t('No reservation. Confirm space locally.', 'आरक्षण नहीं है। स्थानीय पुष्टि करें।')}
+              {destination?.purpose &&
+                purposes.includes(destination.purpose) &&
+                destination.purpose !== review.draft.purpose && (
+                  <button
+                    className="link"
+                    disabled={busy}
+                    onClick={() => document.getElementById('arrival-type')?.focus()}
+                  >
+                    {t('Change group type', 'समूह का प्रकार बदलें')}
+                  </button>
+                )}
+            </div>
+            {error && (
+              <p className="error" role="alert">
+                {error}
+              </p>
+            )}
+            {!workspace?.team && (
+              <p>
+                {workspace?.accountsEnabled
+                  ? t(
+                      'Sign in to save this plan. You can review it again before confirming.',
+                      'योजना सहेजने के लिए प्रवेश करें। पुष्टि से पहले फिर समीक्षा कर सकते हैं।',
+                    )
+                  : t('Volunteer accounts are unavailable.', 'स्वयंसेवक खाते उपलब्ध नहीं हैं।')}
+              </p>
+            )}
+            <button
+              className="primary"
+              disabled={busy || !!reviewBlock || !workspace?.accountsEnabled}
+              aria-describedby="arrival-check"
+              onClick={() => (canLog ? save() : setTeam(true))}
+            >
+              {workspace?.team
+                ? t('Confirm arrival plan', 'आगमन की योजना की पुष्टि करें')
+                : t('Sign in to continue', 'आगे बढ़ने के लिए प्रवेश करें')}
+            </button>
+            <button
+              className="secondary"
+              disabled={busy}
+              onClick={() => alternatives(review.code, review.draft)}
+            >
+              {t('Find alternatives', 'दूसरे आश्रय खोजें')}
+            </button>
+          </div>
+        </Dialog>
+      )}
       {conditions && (
         <Dialog title={t('Delhi weather', 'दिल्ली का मौसम')} onClose={() => setConditions(false)}>
           <Weather weather={weather} t={t} />
         </Dialog>
       )}
+      {profile && workspace?.team && (
+        <Dialog title={t('Volunteer profile', 'स्वयंसेवक प्रोफ़ाइल')} onClose={() => setProfile(false)}>
+          <VolunteerProfile
+            team={workspace.team}
+            journeys={journeys}
+            sites={sites}
+            t={t}
+            stamp={stamp}
+            status={(s) => t(s, statusHindi[s])}
+            manage={() => {
+              setProfile(false)
+              setTeam(true)
+            }}
+            openJourneys={() => {
+              setProfile(false)
+              move('Journeys')
+            }}
+          />
+        </Dialog>
+      )}
       {team && workspace && (
         <Dialog title={t('Team accounts', 'टीम खाते')} onClose={() => setTeam(false)}>
-          <Team field shift={workspace} refresh={account} hi={hi} />
+          <Team
+            field
+            shift={workspace}
+            refresh={account}
+            hi={hi}
+            onSignedIn={async () => {
+              await account()
+              await sync()
+              setError('')
+              setTeam(false)
+            }}
+          />
         </Dialog>
       )}
     </div>
