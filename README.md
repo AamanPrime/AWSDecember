@@ -12,11 +12,15 @@ In a controlled simulation, nearest-first planning matched 11 of 20 people. Pana
 
 Panaah reads the [DUSIB occupancy report](https://delhishelterboard.in/occupancy-report/) on demand. Estimates are tied to a published day or night. Confirm admission and accessibility locally before travel. A planned arrival sends nothing to a shelter and reserves no places.
 
-**[Open the Simulation Lab](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/?lab=1)** to explore fictional shelter handoffs, caretaker desks, expiry, the historical directory, Impact and Replay. The screenshots and [timed walkthrough](docs/submission.md) document the lab.
+[![Panaah’s shelter finder showing suitable shelters near AIIMS, estimated space and a clustered map of Delhi](docs/field-finder.webp)](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/)
 
-![Volunteer searching for three places with step-free access near JLN Stadium](docs/desktop.webp)
+### From search to arrival on a phone
 
-[Mobile layout](docs/mobile.webp) · [Planner on mobile](docs/planner-mobile.webp) · [Directory on mobile](docs/directory-mobile.webp) · [Replay on mobile](docs/replay-mobile.webp)
+| Search in Hindi | Compare destinations | Review an arrival |
+| :---: | :---: | :---: |
+| [![Hindi finder with a family of four starting at AIIMS](docs/field-hindi.webp)](docs/field-hindi.webp) | [![Two groups leaving from AIIMS and Nehru Place with separate proposed shelters](docs/field-routes.webp)](docs/field-routes.webp) | [![Arrival review for four people showing the group category, access needs and sign-in prompt](docs/field-review.webp)](docs/field-review.webp) |
+
+These screenshots show the deployed app using the 19 December 2026 night report. [View district insights](docs/field-insights.webp) or [open the Simulation Lab](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/?lab=1) to try fictional shelter handoffs.
 
 ## Start locally
 
@@ -78,6 +82,10 @@ Use only for reviewed destinations. It skips reported points and previously appr
 ## Coordinate a shared shift
 
 Open **Simulation Lab** for this and the following fictional workflows. Select the Lab logo to return to field operations.
+
+![Simulation Lab volunteer searching for three places with step-free access near JLN Stadium](docs/desktop.webp)
+
+[Timed walkthrough](docs/submission.md) · [Mobile layout](docs/mobile.webp) · [Planner on mobile](docs/planner-mobile.webp) · [Directory on mobile](docs/directory-mobile.webp) · [Replay on mobile](docs/replay-mobile.webp)
 
 Use two browser profiles on the same machine, for example a normal window and a private window. The local server listens only on loopback. Each profile shares one account session across its tabs.
 
