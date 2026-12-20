@@ -1,12 +1,18 @@
 # Panaah
 
+[![Panaah checks](https://github.com/AamanPrime/AWSDecember/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/AamanPrime/AWSDecember/actions/workflows/checks.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-08755f)](LICENSE)
+
+**Keeping families together on Delhi’s coldest nights**
+
 **[Open Panaah on AWS](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/)** or [start locally](#start-locally) to search Delhi shelters, plan routes for whole groups and record volunteer outcomes.
+
+[Watch the 2:56 demo](https://www.youtube.com/watch?v=vObzeg3UrD0) · [Read the one-page PDF](docs/Panaah-Submission.pdf) · [Project summary](docs/Panaah-Submission.md) · [Architecture](#how-it-works) · [Verification](#verification)
+
+In a controlled simulation, nearest-first planning matched 11 of 20 people. Panaah matched all 20 using the same two shelters and keeping each family together. [See how the planner made that choice](#plan-groups-together).
 
 Panaah reads the [DUSIB occupancy report](https://delhishelterboard.in/occupancy-report/) on demand. Estimates are tied to a published day or night. Confirm admission and accessibility locally before travel. A planned arrival sends nothing to a shelter and reserves no places.
 
-**Simulation Lab** (`/?lab=1`) contains the separate fictional handoff, caretaker desks, expiry, historical directory, Impact and Replay. The screenshots and walkthrough below document the lab.
-
-[Project writeup and timed walkthrough](docs/submission.md) · [Architecture](#how-it-works) · [Test results](#verification)
+**[Open the Simulation Lab](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/?lab=1)** to explore fictional shelter handoffs, caretaker desks, expiry, the historical directory, Impact and Replay. The screenshots and [timed walkthrough](docs/submission.md) document the lab.
 
 ![Volunteer searching for three places with step-free access near JLN Stadium](docs/desktop.webp)
 
@@ -347,3 +353,9 @@ The importer checks latitude 28.40–28.89 and longitude 76.83–77.36, swapping
 - **Browser notices:** **Demo mode → Third-party licenses** opens the bundled notices. [The build script](web/notices.mjs) collects the license texts from the installed packages on each build and development server start.
 - **Interface:** [Inter](https://rsms.me/inter/) via Fontsource, [Lucide](https://lucide.dev/) icons and custom SVG shelter illustrations.
 - **AI assistance:** OpenCode with GPT-6.3 Astra assisted with research, planning, interface and backend implementation, verification and documentation.
+
+## License
+
+Panaah’s original source code and accompanying documentation are available under the [MIT License](LICENSE). Keep the copyright and license notice with copies or substantial portions of the software.
+
+The MIT grant excludes the demo video, portrait and thumbnail. Third-party libraries, fonts, icons, map imagery and data retain their respective terms. Check the [sources and credits](#sources-and-credits) before reuse. Permission to redistribute the DUSIB shelter records has not been confirmed.

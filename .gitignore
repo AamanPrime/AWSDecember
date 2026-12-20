@@ -11,6 +11,10 @@ dist/
 *.tsbuildinfo
 __pycache__/
 .local/
+# Local research, saved reports and raw recordings
+/reports/
+/research_notes/
+/video/
 coverage/
 test-results/
 playwright-report/
