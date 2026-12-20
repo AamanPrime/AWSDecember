@@ -68,6 +68,47 @@ func TestFeedLeaseFallbackAndGeography(t *testing.T) {
 	}
 }
 
+func TestRefreshSurvivesTabClose(t *testing.T) {
+	db := indexedTable(t)
+	ctx, closeTab := context.WithCancel(t.Context())
+	defer closeTab()
+	a := server{db: db, now: clock, fetchReport: func(work context.Context) (*report, error) {
+		closeTab()
+		if work.Err() != nil {
+			t.Fatal("shared refresh cancelled by tab")
+		}
+		return nil, errors.New("upstream unavailable")
+	}}
+	_, _ = a.latest(ctx)
+	doc, err := db.load(t.Context(), feedKey)
+	if err != nil || doc.Feed.Refreshing {
+		t.Fatal("refresh lease abandoned", err)
+	}
+}
+
+func TestWarmReaderWaitsForSharedRefresh(t *testing.T) {
+	db := indexedTable(t)
+	now := int64(1800000000)
+	doc := &Shift{Feed: &feedCache{Refreshing: true, Next: now + 15, Last: &report{Retrieved: now - 90}}}
+	if err := db.save(t.Context(), feedKey, doc); err != nil {
+		t.Fatal(err)
+	}
+	a := server{db: db, now: func() int64 { return now }}
+	done := make(chan error, 1)
+	go func() {
+		time.Sleep(60 * time.Millisecond)
+		doc.Feed = &feedCache{Next: now + 60, Last: &report{Retrieved: now}}
+		done <- db.save(t.Context(), feedKey, doc)
+	}()
+	data, err := a.latest(t.Context())
+	if e := <-done; e != nil {
+		t.Fatal(e)
+	}
+	if err != nil || data.Stale || data.Retrieved != now {
+		t.Fatal(data, err)
+	}
+}
+
 func TestFieldAllocation(t *testing.T) {
 	cap, used := 11, 12
 	s := shelter{Code: "004", profile: profile{Lat: 28.62, Lon: 77.2, Purpose: "General", Quality: "reported"}}
@@ -136,5 +177,75 @@ func TestJourneyIdentityAndRetry(t *testing.T) {
 	cmd.State = "cancelled"
 	if s.record("a", cmd, 4, nil) == nil {
 		t.Fatal("reopened final outcome")
+	}
+}
+
+func TestReportedBeforeAssumed(t *testing.T) {
+	n, used := 20, 10
+	near := shelter{Code: "001", Capacity: &n, profile: profile{Lat: 28.61, Lon: 77.2, Quality: "reported", Purpose: "General"}}
+	far := near
+	far.Code = "002"
+	far.Lat += 0.03
+	far.Occupied = &used
+	req := allocation{Groups: []party{{location: near.point(), Size: 4, Purpose: "General"}}}
+	data := report{Sites: []shelter{near, far}}
+	plan, err := req.plan(t.Context(), &data)
+	if err != nil || *plan.Rows[0].Joint.Site != "002" || *plan.Rows[0].Nearest.Site != "001" {
+		t.Fatal(plan, err)
+	}
+	data.Sites[1].Incoming = 7
+	plan, err = req.plan(t.Context(), &data)
+	if err != nil || *plan.Rows[0].Joint.Site != "001" {
+		t.Fatal(plan, err)
+	}
+}
+
+func TestSharedIncoming(t *testing.T) {
+	db := indexedTable(t)
+	now := int64(1800000000)
+	a := server{db: db, now: func() int64 { return now }}
+	n := 4
+	site := shelter{Code: "002", Free: &n, profile: profile{Quality: "reported", Purpose: "General", Lat: 28.61, Lon: 77.2}}
+	cmd := journeyCommand{ID: "same", State: "planned", Code: "002", Size: 3, Purpose: "General"}
+	var wg sync.WaitGroup
+	winners := make(chan string, 2)
+	for _, key := range []string{"team:a", "team:b"} {
+		s := &Shift{Team: &Team{Members: map[string]*member{"user": {Role: "volunteer", Status: "active", Expires: now + 10000, SessionHash: fingerprint("secret")}}}}
+		if err := db.save(t.Context(), key, s); err != nil {
+			t.Fatal(err)
+		}
+		wg.Go(func() {
+			_, _, issue, err := a.coordinate(t.Context(), key, "user.secret", cmd, &site)
+			if err != nil {
+				t.Error(err)
+			} else if issue == nil {
+				winners <- key
+			}
+		})
+	}
+	wg.Wait()
+	if len(winners) != 1 {
+		t.Fatal("expected one winner", len(winners))
+	}
+	winner := <-winners
+	for _, state := range []string{"planned", "travelling", "arrived", "admitted"} {
+		cmd.State = state
+		_, _, issue, err := a.coordinate(t.Context(), winner, "user.secret", cmd, &site)
+		if err != nil || issue != nil {
+			t.Fatal(err, issue)
+		}
+		d, err := a.demand(t.Context())
+		if err != nil || (state == "admitted") != (len(d.Demand) == 0) {
+			t.Fatal(d, err)
+		}
+	}
+	cmd.ID = "next"
+	cmd.State = "planned"
+	if _, _, p, e := a.coordinate(t.Context(), winner, "user.secret", cmd, &site); p != nil || e != nil {
+		t.Fatal(p, e)
+	}
+	now += 7200
+	if d, e := a.demand(t.Context()); e != nil || len(d.Demand) != 0 {
+		t.Fatal(d, e)
 	}
 }

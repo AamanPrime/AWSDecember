@@ -78,7 +78,15 @@ func (req allocation) plan(ctx context.Context, data *report) (*comparison, erro
 				lists[i] = append(lists[i], s)
 			}
 		}
-		slices.SortStableFunc(lists[i], func(a, b shelter) int { return g.metres(a.point()) - g.metres(b.point()) })
+		slices.SortStableFunc(lists[i], func(a, b shelter) int {
+			if a.Occupied == nil && b.Occupied != nil {
+				return 1
+			}
+			if b.Occupied == nil && a.Occupied != nil {
+				return -1
+			}
+			return g.metres(a.point()) - g.metres(b.point())
+		})
 	}
 	candidates := map[string]shelter{}
 	shift := Shift{Sites: map[string]*Site{}}
@@ -100,6 +108,8 @@ func (req allocation) plan(ctx context.Context, data *report) (*comparison, erro
 		for j, s := range p.sites {
 			if !g.fits(candidates[s.ID], req.Extra) {
 				p.edges[i][j] = option{reason: "INELIGIBLE"}
+			} else if candidates[s.ID].Occupied == nil {
+				p.edges[i][j].gain.assumed = g.Size
 			}
 		}
 	}
@@ -108,6 +118,7 @@ func (req allocation) plan(ctx context.Context, data *report) (*comparison, erro
 		return nil, err
 	}
 	out := &comparison{IssuedAt: data.Retrieved, Status: sol.status, Joint: coverage{sol.joint.people, sol.joint.groups}, Nearest: coverage{sol.nearest.people, sol.nearest.groups}}
+	out.Version = data.DemandVersion
 	for i := range needs {
 		out.Rows = append(out.Rows, planRow{Joint: p.placement(sol.joint, i, sol.status), Nearest: p.placement(sol.nearest, i, sol.status)})
 	}
@@ -122,7 +133,7 @@ func (a *server) allocate(w http.ResponseWriter, r *http.Request) {
 		fail(w, 422, "Use 1–10 groups of 1–20 people, Delhi origins and 0–50% overflow.")
 		return
 	}
-	data, err := a.latest(r.Context())
+	data, err := a.planningReport(r.Context())
 	if err != nil {
 		fail(w, 503, "Report unavailable.")
 		return
@@ -204,14 +215,31 @@ func (a *server) journeys(w http.ResponseWriter, r *http.Request) {
 			fail(w, 400, "Invalid journey ID.")
 			return
 		}
-		if cmd.State == "planned" {
-			data, err := a.latest(r.Context())
+		if cmd.State == "planned" || cmd.State == "travelling" {
+			code := cmd.Code
+			if cmd.State == "travelling" {
+				doc, e := a.db.load(r.Context(), key)
+				if e != nil {
+					unavailable(w, e)
+					return
+				}
+				_, owner, ok := doc.identity(auth, a.now())
+				for _, j := range doc.Journeys {
+					if ok && j.ID == cmd.ID && j.Owner == owner {
+						code = j.Code
+					}
+				}
+			}
+			data, err := a.planningReport(r.Context())
 			if err != nil {
 				fail(w, 503, "No report available.")
 				return
 			}
 			for _, s := range data.Sites {
-				if s.Code == cmd.Code {
+				if s.Code == code {
+					if !strings.HasPrefix(key, "team:") {
+						s.Free = s.available(0)
+					}
 					site = &s
 					break
 				}
@@ -220,19 +248,25 @@ func (a *server) journeys(w http.ResponseWriter, r *http.Request) {
 	}
 	var issue *Problem
 	var owner string
-	s, err := a.change(r.Context(), key, func(s *Shift, now int64) bool {
-		role, user, ok := s.identity(auth, now)
-		if !ok || role != "volunteer" || s.Replay != nil {
-			issue = &Problem{403, "Volunteer access required."}
-			return false
-		}
-		owner = user
-		if !write {
-			return false
-		}
-		issue = s.record(user, cmd, now, site)
-		return issue == nil
-	})
+	var s *Shift
+	var err error
+	if write && strings.HasPrefix(key, "team:") {
+		s, owner, issue, err = a.coordinate(r.Context(), key, auth, cmd, site)
+	} else {
+		s, err = a.change(r.Context(), key, func(s *Shift, now int64) bool {
+			role, user, ok := s.identity(auth, now)
+			if !ok || role != "volunteer" || s.Replay != nil {
+				issue = &Problem{403, "Volunteer access required."}
+				return false
+			}
+			owner = user
+			if !write {
+				return false
+			}
+			issue = s.record(user, cmd, now, site)
+			return issue == nil
+		})
+	}
 	if err != nil {
 		unavailable(w, err)
 		return

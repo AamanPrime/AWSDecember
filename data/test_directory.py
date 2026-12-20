@@ -18,6 +18,8 @@ ROW = """<tr><td>1</td><td>007</td>
 class ImportTests(unittest.TestCase):
     def test_latest_populated_period(self):
         day = current(HEADER + ROW, 1)
+        self.assertEqual(day["sites"][0]["nights"], [0, None])
+        self.assertEqual(day["dates"], ["2026-12-17", "2026-12-18"])
         self.assertEqual((day["date"], day["period"], day["sites"][0]["occupied"]),
                          ("2026-12-18", "day", 8))
         night = current(HEADER + ROW.replace(">8<", ">NA<"), 1)

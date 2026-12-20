@@ -7,6 +7,7 @@
     "predev": "node notices.mjs",
     "dev": "vite",
     "prebuild": "node notices.mjs",
+    "postbuild": "node offline.mjs",
     "build": "tsc --noEmit && vite build",
     "test": "playwright test"
   },

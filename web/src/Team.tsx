@@ -6,11 +6,14 @@ export default function Team({
   shift,
   refresh,
   field = false,
+  hi = false,
 }: {
   shift: Pick<Shift, 'role' | 'team' | 'sites'>
   refresh: () => Promise<void>
   field?: boolean
+  hi?: boolean
 }) {
+  const t = (en: string, hindi: string) => (hi ? hindi : en)
   const [mode, setMode] = useState<'login' | 'create' | 'join'>('login')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -19,11 +22,15 @@ export default function Team({
   const { team, sites } = shift
   const roleName = (role: string) =>
     role === 'volunteer'
-      ? 'Field volunteer'
+      ? t('Field volunteer', 'स्वयंसेवक')
       : sites[role]
         ? `Caretaker · ${sites[role].name}`
         : `Simulation Lab · desk ${role}`
-  const labels = { login: 'Sign in', create: 'Create team', join: 'Join team' }
+  const labels = {
+    login: t('Sign in', 'प्रवेश करें'),
+    create: t('Create team', 'टीम बनाएँ'),
+    join: t('Join team', 'टीम से जुड़ें'),
+  }
   async function submit(action: string, data: Record<string, unknown> = {}) {
     if (busy) return
     setError('')
@@ -33,11 +40,17 @@ export default function Team({
       await api('account', { action, ...data })
       if (action === 'join') {
         setMode('login')
-        setNotice('Access requested. Sign in once the team owner approves your account.')
+        setNotice(
+          t(
+            'Access requested. Sign in once the team owner approves your account.',
+            'अनुरोध भेजा गया। स्वीकृति के बाद प्रवेश करें।',
+          ),
+        )
       } else if (action === 'approve' || action === 'suspend' || action === 'reject') {
         await refresh()
       } else {
         sessionStorage.removeItem('token')
+        sessionStorage.removeItem('panaah.trips')
         location.replace(field ? '/' : '/?lab=1')
       }
     } catch (e) {
@@ -66,27 +79,37 @@ export default function Team({
             </h3>
             <p>
               {team.username} · {roleName(shift.role)}
-              {team.admin && ' · Owner'}
+              {team.admin && t(' · Owner', ' · व्यवस्थापक')}
             </p>
           </div>
           <p>
             {field
-              ? 'Volunteers see only their own journeys. Team membership is shared with the Simulation Lab.'
+              ? t(
+                  'Volunteers see only their own journeys. Team membership is shared with the Simulation Lab.',
+                  'केवल अपनी यात्राएँ दिखती हैं। अभ्यास और क्षेत्र कार्य की सदस्यता साझा है।',
+                )
               : 'Shared simulation. Members sign in from separate browser profiles. Each volunteer sees their own requests. Caretakers see their assigned shelter.'}
           </p>
           {team.members && (
             <>
-              <h3>Members</h3>
+              <h3>{t('Members', 'सदस्य')}</h3>
               <p>
-                Share the team name <strong>{team.name}</strong>. Ask each person to select Join team, then
-                verify their username and requested role here.
+                {t('Share the team name', 'टीम का नाम साझा करें')} <strong>{team.name}</strong>.{' '}
+                {t(
+                  'Ask each person to select Join team, then verify their username and requested role here.',
+                  'हर व्यक्ति से जुड़ने का अनुरोध भेजने को कहें। यहाँ नाम और भूमिका जाँचें।',
+                )}
               </p>
               {Object.entries(team.members)
                 .filter(([id]) => id !== team.username)
                 .map(([id, m]) => (
                   <div className="row wrap between team-member" key={id}>
                     <div>
-                      <strong>{id}</strong> · {m.status}
+                      <strong>{id}</strong> ·{' '}
+                      {t(
+                        m.status,
+                        m.status === 'active' ? 'सक्रिय' : m.status === 'pending' ? 'लंबित' : 'निलंबित',
+                      )}
                       <p>{roleName(m.role)}</p>
                     </div>
                     {m.status === 'pending' && (
@@ -95,7 +118,7 @@ export default function Team({
                         className="link"
                         onClick={() => submit('reject', { username: id })}
                       >
-                        Decline
+                        {t('Decline', 'अस्वीकार करें')}
                       </button>
                     )}
                     <button
@@ -105,11 +128,13 @@ export default function Team({
                         submit(m.status === 'active' ? 'suspend' : 'approve', { username: id })
                       }
                     >
-                      {m.status === 'active' ? 'Suspend' : 'Approve'}
+                      {m.status === 'active' ? t('Suspend', 'निलंबित करें') : t('Approve', 'स्वीकार करें')}
                     </button>
                   </div>
                 ))}
-              {Object.keys(team.members).length === 1 && <p className="small">No other members yet.</p>}
+              {Object.keys(team.members).length === 1 && (
+                <p className="small">{t('No other members yet.', 'अभी और सदस्य नहीं हैं।')}</p>
+              )}
               {field ? null : confirm ? (
                 <>
                   <p role="alert">
@@ -131,7 +156,7 @@ export default function Team({
             </>
           )}
           <button className="primary" disabled={busy} onClick={() => submit('logout')}>
-            <LogOut /> Sign out
+            <LogOut /> {t('Sign out', 'बाहर निकलें')}
           </button>
         </>
       ) : (
@@ -155,11 +180,20 @@ export default function Team({
           <p>
             {mode === 'create'
               ? field
-                ? 'Create a volunteer team. You approve new members.'
+                ? t(
+                    'Create a volunteer team. You approve new members.',
+                    'स्वयंसेवक टीम बनाएँ। नए सदस्यों को आप स्वीकृति देंगे।',
+                  )
                 : 'Start a shared simulation as the owner and first volunteer. You approve new members.'
               : mode === 'join'
-                ? 'Create an account in an existing team. The owner approves your role before sign-in.'
-                : 'Use your team account to coordinate with other people. Sign-in replaces your previous session.'}
+                ? t(
+                    'Create an account in an existing team. The owner approves your role before sign-in.',
+                    'मौजूदा टीम में खाता बनाएँ। प्रवेश से पहले व्यवस्थापक स्वीकृति देंगे।',
+                  )
+                : t(
+                    'Use your team account to coordinate with other people. Sign-in replaces your previous session.',
+                    'टीम खाते से समन्वय करें। प्रवेश से पुराना सत्र बंद होगा।',
+                  )}
           </p>
           <form
             key={mode}
@@ -170,7 +204,7 @@ export default function Team({
             }}
           >
             <label>
-              Team name
+              {t('Team name', 'टीम का नाम')}
               <input
                 name="team"
                 required
@@ -181,7 +215,7 @@ export default function Team({
               />
             </label>
             <label>
-              Username
+              {t('Username', 'उपयोगकर्ता नाम')}
               <input
                 name="username"
                 required
@@ -193,9 +227,9 @@ export default function Team({
             </label>
             {mode === 'join' && (
               <label>
-                Requested role
+                {t('Requested role', 'भूमिका')}
                 <select name="role">
-                  <option value="volunteer">Field volunteer</option>
+                  <option value="volunteer">{t('Field volunteer', 'स्वयंसेवक')}</option>
                   {!field &&
                     Object.values(sites).map((s) => (
                       <option key={s.id} value={s.id}>
@@ -206,7 +240,7 @@ export default function Team({
               </label>
             )}
             <label>
-              Password
+              {t('Password', 'पासवर्ड')}
               <input
                 name="password"
                 type="password"
@@ -217,11 +251,18 @@ export default function Team({
               />
             </label>
             <p className="small">
-              Use a fictional username and a unique password of at least 12 characters. Accounts persist
-              after sign-out. No email or password recovery.
+              {t(
+                'Use a fictional username and a unique password of at least 12 characters. Accounts persist after sign-out. No email or password recovery.',
+                'काल्पनिक नाम और कम से कम 12 अक्षरों का अलग पासवर्ड रखें। खाता बना रहता है। ईमेल या पासवर्ड वापस पाने की सुविधा नहीं है।',
+              )}
             </p>
             <button className="primary" disabled={busy}>
-              {busy ? 'Working…' : mode === 'join' ? 'Request access' : labels[mode]} <ArrowRight />
+              {busy
+                ? t('Working…', 'प्रतीक्षा करें…')
+                : mode === 'join'
+                  ? t('Request access', 'अनुरोध भेजें')
+                  : labels[mode]}{' '}
+              <ArrowRight />
             </button>
           </form>
         </>

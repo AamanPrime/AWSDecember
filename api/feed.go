@@ -44,11 +44,13 @@ func (s profile) located() bool {
 
 type shelter struct {
 	profile
+	Nights   []*int `json:"nights,omitempty"`
 	Code     string `json:"code"`
 	Type     string `json:"type"`
 	Capacity *int   `json:"capacity"`
 	Occupied *int   `json:"occupied"`
 	Free     *int   `json:"free"`
+	Incoming int    `json:"incoming"`
 }
 
 func (s shelter) available(extra int) *int {
@@ -60,16 +62,18 @@ func (s shelter) available(extra int) *int {
 	if s.Occupied != nil {
 		used = *s.Occupied
 	}
-	free := max(0, n+n*extra/100-used)
+	free := max(0, n+n*extra/100-used-s.Incoming)
 	return &free
 }
 
 type report struct {
-	Date      string    `json:"date"`
-	Period    string    `json:"period"`
-	Retrieved int64     `json:"retrieved"`
-	Stale     bool      `json:"stale"`
-	Sites     []shelter `json:"sites"`
+	Dates         []string  `json:"dates,omitempty"`
+	DemandVersion int       `json:"demandVersion"`
+	Date          string    `json:"date"`
+	Period        string    `json:"period"`
+	Retrieved     int64     `json:"retrieved"`
+	Stale         bool      `json:"stale"`
+	Sites         []shelter `json:"sites"`
 }
 type feedCache struct {
 	Next       int64
@@ -173,9 +177,25 @@ func (a *server) importFeed(ctx context.Context, previous *report) (*report, err
 		return nil, err
 	}
 	seen := map[string]bool{}
+	if len(current.Dates) > 7 {
+		return nil, errors.New("unexpected history length")
+	}
+	for i, d := range current.Dates {
+		if _, err := time.Parse(time.DateOnly, d); err != nil || d > current.Date || i > 0 && d <= current.Dates[i-1] {
+			return nil, errors.New("invalid history dates")
+		}
+	}
 	observed := false
 	for i := range current.Sites {
 		s := &current.Sites[i]
+		if len(s.Nights) != len(current.Dates) {
+			return nil, errors.New("incomplete night history")
+		}
+		for _, n := range s.Nights {
+			if n != nil && *n < 0 {
+				return nil, errors.New("invalid night count")
+			}
+		}
 		if s.Code == "" || s.Name == "" || seen[s.Code] || s.Capacity != nil && *s.Capacity <= 0 || s.Occupied != nil && *s.Occupied < 0 {
 			return nil, errors.New("invalid observation")
 		}
@@ -195,8 +215,8 @@ func (a *server) importFeed(ctx context.Context, previous *report) (*report, err
 	return current, nil
 }
 
-// The document revision fences late refreshes. Losers serve the last good
-// snapshot immediately; only a cold start needs to wait for the winner.
+// Join a refresh already in progress. Keep the last good snapshot available
+// if the lease holder crashes or the upstream request fails.
 func (a *server) latest(ctx context.Context) (*report, error) {
 	ctx, cancel := context.WithTimeout(ctx, 11*time.Second)
 	defer cancel()
@@ -210,12 +230,16 @@ func (a *server) latest(ctx context.Context) (*report, error) {
 		cache := doc.Feed
 		now := a.now()
 		if cache.Next > now {
-			if cache.Last != nil {
-				cache.Last.Stale = now-cache.Last.Retrieved >= 60
-				return cache.Last, nil
-			}
 			if !cache.Refreshing {
+				if cache.Last != nil {
+					cache.Last.Stale = now-cache.Last.Retrieved >= 60
+					return cache.Last, nil
+				}
 				return nil, errors.New("DUSIB unavailable")
+			}
+			if deadline, ok := ctx.Deadline(); ok && time.Until(deadline) < time.Second && cache.Last != nil {
+				cache.Last.Stale = true
+				return cache.Last, nil
 			}
 			select {
 			case <-ctx.Done():
@@ -231,7 +255,11 @@ func (a *server) latest(ctx context.Context) (*report, error) {
 		} else if err != nil {
 			return nil, err
 		}
-		work, stop := context.WithTimeout(ctx, 8*time.Second)
+		// Once the lease is ours, a tab closing must not abort the shared
+		// refresh or leave other readers waiting on an abandoned lease.
+		deadline, _ := ctx.Deadline()
+		lease, release := context.WithDeadline(context.WithoutCancel(ctx), deadline)
+		work, stop := context.WithTimeout(lease, 8*time.Second)
 		current, fetchErr := a.importFeed(work, cache.Last)
 		stop()
 		cache.Next = a.now() + 60
@@ -241,7 +269,9 @@ func (a *server) latest(ctx context.Context) (*report, error) {
 		} else {
 			log.Printf("DUSIB refresh: %v", fetchErr)
 		}
-		if err = a.db.save(ctx, feedKey, doc); errors.Is(err, stale) {
+		err = a.db.save(lease, feedKey, doc)
+		release()
+		if errors.Is(err, stale) {
 			continue
 		} else if err != nil {
 			return nil, err
@@ -254,7 +284,7 @@ func (a *server) latest(ctx context.Context) (*report, error) {
 	}
 }
 func (a *server) shelters(w http.ResponseWriter, r *http.Request) {
-	data, err := a.latest(r.Context())
+	data, err := a.planningReport(r.Context())
 	if err != nil {
 		fail(w, 503, "No DUSIB snapshot available yet. Retry in a minute.")
 		return

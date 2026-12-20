@@ -6,6 +6,7 @@ PROFILE ?= panaah
 REGION ?= ap-south-1
 STACK ?= panaah-winter
 PANAAH_ADVICE ?= send
+TEAM_ACCOUNTS ?= false
 
 start: build run
 
@@ -54,7 +55,7 @@ sam-smoke: db sam-build
 	$(PYTHON) infra/smoke.py
 
 deploy-public: sam-smoke
-	SAM_CLI_TELEMETRY=0 AWS_EC2_METADATA_DISABLED=true $(SAM) deploy --template-file .aws-sam/build/template.yaml --profile $(PROFILE) --region $(REGION) --stack-name $(STACK) --resolve-s3 --s3-prefix $(STACK) --capabilities CAPABILITY_IAM --parameter-overrides PublicDemo=true AdviceMode="$(PANAAH_ADVICE)" --no-fail-on-empty-changeset --no-confirm-changeset
+	SAM_CLI_TELEMETRY=0 AWS_EC2_METADATA_DISABLED=true $(SAM) deploy --template-file .aws-sam/build/template.yaml --profile $(PROFILE) --region $(REGION) --stack-name $(STACK) --resolve-s3 --s3-prefix $(STACK) --capabilities CAPABILITY_IAM --parameter-overrides PublicDemo=true AdviceMode="$(PANAAH_ADVICE)" TeamAccounts="$(TEAM_ACCOUNTS)" --no-fail-on-empty-changeset --no-confirm-changeset
 
 stop:
 	docker compose down

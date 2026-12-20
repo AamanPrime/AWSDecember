@@ -4,17 +4,19 @@
 
 On 17 December 2026, two Nehru Place shelters listed 50 places each. One reported 67 people overnight, the other 16. Neither count answers a volunteer’s question: **Where can this family stay together tonight?**
 
-Panaah lets a volunteer compare whole-group placements and ask a caretaker before anyone travels. Its Delhi directory covers 383 historical government records. Requests run separately at ten fictional shelters.
+Panaah helps a volunteer search 383 Delhi shelters in Hindi or English. The emergency view shows up to three options, labels missing counts, and offers walking or driving estimates. Volunteers can inspect night-by-night crowding, compare whole-group plans and find backups. Maps and the last report stay available when connectivity fails.
 
-In the demo, three families need step-free access. Taking the nearest option in order finds room for 11 people. Planning together finds room for all 20, with a longer trip for the first family. When a caretaker lowers capacity, Panaah blocks the outdated suggestion and shows a new destination. The volunteer sends one request. The caretaker holds three places and verifies arrival with a six-digit code.
+The Go API uses the AWS SDK for Go v2 to cache on-demand DUSIB reports in DynamoDB. A transaction records a signed-in volunteer’s journey and updates shared incoming demand together. The planner subtracts that demand from estimated space. A planned arrival never guarantees admission. AWS SAM packages the Go API, Python importer and simulation expiry worker for Lambda.
 
-The Go API uses Cedar to enforce caretaker permissions and the AWS SDK for Go v2 to commit inventory, cases and retry receipts together in DynamoDB. In ten DynamoDB Local tests, 20 simultaneous approvals competed for three places. Exactly one hold succeeded each time. AWS SAM packages the API and scheduled expiry worker as ARM64 Lambda functions.
+In the separate Simulation Lab, three fictional families need step-free access. Taking the nearest option in order finds room for 11 people. Planning together finds room for all 20, with a longer trip for the first family. When a caretaker lowers capacity, Panaah blocks the outdated suggestion and shows a new destination. The volunteer sends one request. The caretaker holds three places and verifies arrival with a six-digit code.
+
+In the lab, Cedar enforces caretaker permissions. In ten DynamoDB Local tests, 20 simultaneous approvals competed for three fictional places. Exactly one hold succeeded each time.
 
 **Built by:** Aaman Sheikh. **AI assistance:** OpenCode with GPT-6.3 Astra for research, planning, code, tests, documentation and demo preparation. Piper generated the narration using the LJ Speech voice.
 
-## Reproduce the demo
+## Reproduce the earlier Simulation Lab recording
 
-Run `make start` from the repository root and use a fresh browser profile. Keep all tabs in that profile. The [setup guide](../README.md#start-locally) lists prerequisites. No cloud credentials are needed.
+Run `make start` from the repository root and use a fresh browser profile. Open [Simulation Lab](http://127.0.0.1:8080/?lab=1) for the recording below. See [field operations](../README.md#field-operations) for the updated main screen. Keep all tabs in that profile. The [setup guide](../README.md#start-locally) lists prerequisites. No cloud credentials are needed.
 
 | Video | What to try |
 | --- | --- |

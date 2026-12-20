@@ -172,7 +172,8 @@ def check_public():
         "headers": {},
     }
     notices, = (BUILD / "PanaahApi/web/assets").glob("third-party-*.txt")
-    for name in ("", "delhi.webp", "delhi-city.webp", "directory.json", "assets/" + notices.name):
+    for name in ("", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
+                 "delhi.webp", "delhi-city.webp", "directory.json", "assets/" + notices.name):
         event["rawPath"] = "/" + name
         result = invoke("PanaahApi", event)
         assert result["statusCode"] == 200 and len(json.dumps(result)) < 6 * 1024 * 1024
@@ -248,6 +249,8 @@ if __name__ == "__main__":
     template = yaml.safe_load((BUILD / "template.yaml").read_text())
     schema = template["Resources"]["Shifts"]["Properties"]
     schema.pop("TimeToLiveSpecification")
+    # CloudFormation configures continuous backups separately from CreateTable.
+    assert schema.pop("PointInTimeRecoverySpecification")["PointInTimeRecoveryEnabled"]
     db = boto3.client("dynamodb", endpoint_url=ENDPOINT, region_name=REGION,
                       aws_access_key_id="local", aws_secret_access_key="local")
     db.create_table(TableName=TABLE, **schema)

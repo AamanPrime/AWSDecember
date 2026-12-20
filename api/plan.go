@@ -51,6 +51,7 @@ type score struct {
 	personMetres   int64
 	age            int64
 	choices        uint64
+	assumed        int
 }
 
 func (a score) better(b score) bool {
@@ -59,6 +60,8 @@ func (a score) better(b score) bool {
 		return a.people > b.people
 	case a.groups != b.groups:
 		return a.groups > b.groups
+	case a.assumed != b.assumed:
+		return a.assumed < b.assumed
 	case a.personMetres != b.personMetres:
 		return a.personMetres < b.personMetres
 	case a.age != b.age:
@@ -70,7 +73,7 @@ func (a score) better(b score) bool {
 
 func (a score) plus(b score) score {
 	return score{a.people + b.people, a.groups + b.groups, a.personMetres + b.personMetres,
-		a.age + b.age, a.choices | b.choices}
+		a.age + b.age, a.choices | b.choices, a.assumed + b.assumed}
 }
 
 type option struct {
@@ -129,7 +132,7 @@ func buildProblem(s *Shift, groups []Need, now int64, metres func(int, *Site) in
 			}
 			e.metres = metres(i, site)
 			e.gain = score{n.Size, 1, int64(n.Size * e.metres), now - site.Checked,
-				uint64(len(p.sites)-j) << p.shift(i)}
+				uint64(len(p.sites)-j) << p.shift(i), 0}
 		}
 	}
 	return p, nil
@@ -178,7 +181,7 @@ func (p *planningProblem) greedy(fewestFirst bool) score {
 					continue
 				}
 				count++
-				if best == -1 || e.gain.better(p.edges[i][best].gain) {
+				if best == -1 || (!fewestFirst && e.metres < p.edges[i][best].metres) || (fewestFirst && e.gain.better(p.edges[i][best].gain)) {
 					best = j
 				}
 			}

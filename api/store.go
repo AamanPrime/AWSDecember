@@ -117,13 +117,25 @@ func (d ddb) load(ctx context.Context, id string) (*Shift, error) {
 	return &s, err
 }
 func (d ddb) save(ctx context.Context, id string, s *Shift) error {
-	s.Version++
-	data, err := json.Marshal(s)
+	input, err := d.prepare(id, s)
 	if err != nil {
 		return err
 	}
+	_, err = d.client.PutItem(ctx, input)
+	var cond *types.ConditionalCheckFailedException
+	if errors.As(err, &cond) {
+		return stale
+	}
+	return err
+}
+func (d ddb) prepare(id string, s *Shift) (*dynamodb.PutItemInput, error) {
+	s.Version++
+	data, err := json.Marshal(s)
+	if err != nil {
+		return nil, err
+	}
 	if len(data) > 390000 {
-		return fmt.Errorf("shift exceeds storage limit")
+		return nil, fmt.Errorf("shift exceeds storage limit")
 	}
 	item := pk(id)
 	item["data"] = &types.AttributeValueMemberB{Value: data}
@@ -150,12 +162,7 @@ func (d ddb) save(ctx context.Context, id string, s *Shift) error {
 		input.ConditionExpression = aws.String("revision = :previous")
 		input.ExpressionAttributeValues = map[string]types.AttributeValue{":previous": &types.AttributeValueMemberN{Value: strconv.Itoa(s.Version - 1)}}
 	}
-	_, err = d.client.PutItem(ctx, input)
-	var cond *types.ConditionalCheckFailedException
-	if errors.As(err, &cond) {
-		return stale
-	}
-	return err
+	return input, nil
 }
 
 type server struct {

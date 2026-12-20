@@ -30,9 +30,9 @@ func webAsset(w http.ResponseWriter, r *http.Request) {
 		name = "index.html"
 	}
 	switch name {
-	case "index.html":
+	case "index.html", "sw.js", "manifest.webmanifest":
 		w.Header().Set("Cache-Control", "no-cache")
-	case "directory.json", "mark.svg", "delhi.webp", "delhi-city.webp":
+	case "directory.json", "mark.svg", "delhi.webp", "delhi-city.webp", "icon-192.png", "icon-512.png":
 		w.Header().Set("Cache-Control", "public, max-age=3600")
 	default:
 		if path.Dir(name) != "assets" || path.Clean(name) != name || strings.HasPrefix(path.Base(name), ".") {
@@ -54,6 +54,10 @@ func webAsset(w http.ResponseWriter, r *http.Request) {
 	}
 	// Minimal AL2023 images may have no system MIME database.
 	switch path.Ext(name) {
+	case ".webmanifest":
+		w.Header().Set("Content-Type", "application/manifest+json")
+	case ".png":
+		w.Header().Set("Content-Type", "image/png")
 	case ".webp":
 		w.Header().Set("Content-Type", "image/webp")
 	case ".woff2":

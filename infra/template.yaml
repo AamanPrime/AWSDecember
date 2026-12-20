@@ -11,7 +11,7 @@ Parameters:
     Type: String
     Default: 'false'
     AllowedValues: ['false', 'true']
-    Description: Allow persistent simulation teams and accounts without automatic deletion
+    Description: Enable persistent volunteer and simulation team accounts without automatic deletion
   AdviceMode:
     Type: String
     Default: 'off'
@@ -21,7 +21,7 @@ Parameters:
     Type: String
     Default: 'false'
     AllowedValues: ['false', 'true']
-    Description: Serve the public fictional demo from a separate HTTPS endpoint
+    Description: Serve the shelter finder and separate Simulation Lab from a public HTTPS endpoint
 
 Conditions:
   UseRoutes: !Not [!Equals [!Ref RoutesSecret, '']]
@@ -38,6 +38,15 @@ Globals:
         SHIFT_TABLE: !Ref Shifts
 
 Resources:
+  OperationsDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardBody: !Sub |
+        {"widgets":[
+          {"type":"metric","width":12,"height":6,"x":0,"y":0,"properties":{"title":"API and DUSIB errors / throttles","region":"${AWS::Region}","stat":"Sum","period":300,"metrics":[["AWS/Lambda","Errors","FunctionName","${PanaahApi}"],[".","Throttles",".","."],[".","Errors",".","${Occupancy}"],[".","Throttles",".","."]]}},
+          {"type":"metric","width":12,"height":6,"x":12,"y":0,"properties":{"title":"p95 duration (ms)","region":"${AWS::Region}","stat":"p95","period":300,"metrics":[["AWS/Lambda","Duration","FunctionName","${PanaahApi}"],[".",".",".","${Occupancy}"]]}},
+          {"type":"metric","width":12,"height":6,"x":0,"y":6,"properties":{"title":"DynamoDB contention","region":"${AWS::Region}","stat":"Sum","period":300,"metrics":[["AWS/DynamoDB","ConditionalCheckFailedRequests","TableName","${Shifts}"],[".","ReadThrottleEvents",".","."],[".","WriteThrottleEvents",".","."]]}}
+        ]}
   Occupancy:
     Type: AWS::Serverless::Function
     Metadata: {BuildMethod: makefile}
@@ -51,6 +60,8 @@ Resources:
     Type: AWS::DynamoDB::Table
     Properties:
       BillingMode: PAY_PER_REQUEST
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
       AttributeDefinitions:
         - {AttributeName: id, AttributeType: S}
         - {AttributeName: queue, AttributeType: S}

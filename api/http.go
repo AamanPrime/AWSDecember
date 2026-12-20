@@ -271,6 +271,8 @@ func (a *server) handler() http.Handler {
 		r.Post("/demo", a.launch)
 		r.Post("/field", a.field)
 		r.Get("/shelters", a.shelters)
+		r.Get("/weather", weather)
+		r.Post("/road", a.road)
 		r.Post("/allocate", a.allocate)
 		r.Get("/journeys", a.journeys)
 		r.Post("/journeys", a.journeys)

@@ -4,12 +4,22 @@ import { parse } from './Voice'
 export type Shelter = Omit<RecordSite, 'nights'> & {
   free: number | null
   occupied: number | null
+  incoming?: number
+  nights?: (number | null)[]
   anchor?: string
   ref?: string
   place?: string
   areaPlace?: string
 }
-export type Feed = { date: string; period: string; retrieved: number; stale: boolean; sites: Shelter[] }
+export type Feed = {
+  date: string
+  dates?: string[]
+  demandVersion: number
+  period: string
+  retrieved: number
+  stale: boolean
+  sites: Shelter[]
+}
 export type Origin = { lat: number; lon: number }
 export type Group = { origin: string; size: number; purpose: string; access: boolean }
 export type Journey = {
@@ -46,12 +56,14 @@ export function spare(s: Shelter, extra = 0) {
         0,
         s.capacity +
           Math.floor((s.capacity * extra) / 100) -
-          (s.occupied ?? s.capacity - Math.floor(s.capacity / 4)),
+          (s.occupied ?? s.capacity - Math.floor(s.capacity / 4)) -
+          (s.incoming ?? 0),
       )
 }
-export function directions(s: Shelter, origin?: Origin) {
+export function directions(s: Shelter, origin?: Origin, travelmode = 'driving') {
   const params = new URLSearchParams({
     api: '1',
+    travelmode,
     destination: s.place ? s.name + ', Delhi' : `${s.lat},${s.lon}`,
   })
   if (s.place) params.set('destination_place_id', s.place)

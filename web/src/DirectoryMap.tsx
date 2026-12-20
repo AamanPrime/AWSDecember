@@ -92,6 +92,7 @@ export function DirectoryMap({
   detail,
   simulation = false,
   field = false,
+  hi = false,
   trip,
 }: {
   pins: Mapped[]
@@ -100,6 +101,7 @@ export function DirectoryMap({
   detail: boolean
   simulation?: boolean
   field?: boolean
+  hi?: boolean
   trip?: { lat: number; lon: number }
 }) {
   const el = useRef<HTMLDivElement>(null)
@@ -176,7 +178,7 @@ export function DirectoryMap({
         const pos = L.latLng(site.lat, site.lon)
         extent.extend(pos)
         const area = field && 'quality' in site && site.quality === 'area'
-        const title = `${simulation ? 'Simulation' : entryLabel(site)} · ${area ? 'Approximate area · ' : ''}${site.name}`
+        const title = `${simulation ? 'Simulation' : entryLabel(site)} · ${area ? (hi ? 'अनुमानित क्षेत्र · ' : 'Approximate area · ') : ''}${site.name}`
         const icon = L.divIcon({
           className: `directory-dot ${area ? 'area-pin' : ''} ${'demo' in site ? 'demo-dot' : ''} ${detail ? 'chosen' : ''}`,
           iconSize: [32, 32],
@@ -210,7 +212,7 @@ export function DirectoryMap({
     const start = origin
       ? L.marker(origin, {
           icon: L.divIcon({ className: 'origin', iconSize: [0, 0], html: '<i></i>' }),
-          title: field ? 'Origin' : trip ? 'Simulated group origin' : landmark,
+          title: field ? (hi ? 'प्रस्थान' : 'Origin') : trip ? 'Simulated group origin' : landmark,
         }).addTo(map)
       : null
     home.current = () => {
@@ -262,20 +264,24 @@ export function DirectoryMap({
       start?.remove()
       line?.remove()
     }
-  }, [pins, landmark, detail, simulation, trip, field])
+  }, [pins, landmark, detail, simulation, trip, field, hi])
 
   return (
     <div className="city directory-city">
-      <div ref={el} className="map" aria-label="Delhi shelter locations" />
+      <div ref={el} className="map" aria-label={hi ? 'दिल्ली के आश्रय' : 'Delhi shelter locations'} />
       <div className="map-tools">
-        <button className="map-button" aria-label="Fit shelter locations" onClick={() => home.current()}>
+        <button
+          className="map-button"
+          aria-label={hi ? 'सभी स्थान दिखाएँ' : 'Fit shelter locations'}
+          onClick={() => home.current()}
+        >
           <Maximize />
         </button>
         <div>
           <button
             className="map-button"
             disabled={level >= 15}
-            aria-label="Zoom in"
+            aria-label={hi ? 'बड़ा करें' : 'Zoom in'}
             onClick={() => ref.current?.zoomIn()}
           >
             <Plus />
@@ -283,7 +289,7 @@ export function DirectoryMap({
           <button
             className="map-button"
             disabled={level <= 10}
-            aria-label="Zoom out"
+            aria-label={hi ? 'छोटा करें' : 'Zoom out'}
             onClick={() => ref.current?.zoomOut()}
           >
             <Minus />
@@ -294,7 +300,9 @@ export function DirectoryMap({
         {pins.length > demos && (
           <span>
             <i />
-            {field ? `${pins.length} DUSIB · grey = area only` : `${pins.length - demos} historical`}
+            {field
+              ? `${pins.length} DUSIB · ${hi ? 'धूसर = अनुमानित क्षेत्र' : 'grey = area only'}`
+              : `${pins.length - demos} historical`}
           </span>
         )}
         {demos > 0 && (
@@ -306,7 +314,7 @@ export function DirectoryMap({
         {trip && (
           <span>
             <i className="landmark-key" />
-            Origin
+            {hi ? 'प्रस्थान' : 'Origin'}
           </span>
         )}
         {landmark && (

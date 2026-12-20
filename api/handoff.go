@@ -80,6 +80,7 @@ type Command struct {
 	Advice  *AdviceRef `json:"advice,omitempty"`
 }
 type Shift struct {
+	Demand   map[string]inbound `json:",omitempty"`
 	Feed     *feedCache         `json:",omitempty"`
 	Geo      map[string]profile `json:",omitempty"`
 	Journeys []journey          `json:",omitempty"`

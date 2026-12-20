@@ -93,8 +93,9 @@ def current(html, expected=383):
             if any(s[column][index] is not None for s in sites):
                 for site in sites:
                     site["occupied"] = site[column][index]
-                    del site["days"], site["nights"]
-                return dict(date=dates[index], period=column[:-1], sites=sites)
+                    del site["days"]
+                    site["nights"] = site["nights"][:index+1][-7:]
+                return dict(date=dates[index], period=column[:-1], dates=dates[:index+1][-7:], sites=sites)
     raise ValueError("No observations")
 
 
