@@ -36,7 +36,7 @@ Several features added after recording are available locally. [All shelters](../
 
 [Team accounts](../README.md#coordinate-a-shared-shift) let volunteers and assigned caretakers coordinate from separate browser profiles. [English and Hindi voice assistance](../README.md#voice-assistance) fills editable search filters and reads simulated status without speaking arrival codes. Speech support depends on the browser and device.
 
-The demo uses the local API, Cedar and DynamoDB Local. The AWS deployment is paused. The planner passed local ARM64 package tests. Straight-line distances cannot establish travel times. The 20 proposals and the three verified arrivals refer to one simulation; Midnight Replay is a separate scenario. No live shelter receives a request.
+The earlier recording uses the local API, Cedar and DynamoDB Local. The current app is [deployed on AWS](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/). The planner passed local ARM64 package tests. Straight-line distances cannot establish travel times. The 20 proposals and the three verified arrivals refer to one simulation; Midnight Replay is a separate scenario. No live shelter receives a request.
 
 ## Sources and credits
 

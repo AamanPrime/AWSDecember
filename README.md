@@ -1,6 +1,6 @@
 # Panaah
 
-**The AWS demo is paused.** [Start locally](#start-locally) to search Delhi shelters, plan routes for whole groups and record volunteer outcomes.
+**[Open Panaah on AWS](https://tu6p5540n7.execute-api.ap-south-1.amazonaws.com/)** or [start locally](#start-locally) to search Delhi shelters, plan routes for whole groups and record volunteer outcomes.
 
 Panaah reads the [DUSIB occupancy report](https://delhishelterboard.in/occupancy-report/) on demand. Estimates are tied to a published day or night. Confirm admission and accessibility locally before travel. A planned arrival sends nothing to a shelter and reserves no places.
 
@@ -313,11 +313,15 @@ On Linux amd64, Intel Core i5-13500H, Go 1.27.1, `-cpu=1` (solver SHA-256 prefix
 
 ### AWS checks · 19 December 2026 IST
 
-These checks cover the release before group planning. The planner, shared map, winter night simulation, accounts and voice interface were tested locally. The AWS demo remains paused.
+These checks cover the release before group planning. The current deployment is described below.
 
 The `panaah-winter` stack reached `CREATE_COMPLETE` in Mumbai (`ap-south-1`). All 11 Playwright scenarios passed against its public HTTPS endpoint. The deployed HTML, JavaScript, CSS, map images, directory and logo matched the local release byte for byte.
 
 The separate IAM gateway denied an unsigned launch and accepted a SigV4 request. The public API denied a volunteer's approval, awarded exactly one of two competing approvals, preserved the count on retry and accepted the simulated arrival. A separate request went unanswered. A direct DynamoDB read confirmed that the scheduled worker reopened it and cleared the deadline without a browser or API read triggering expiry. DynamoDB reported an active deadline index and enabled TTL. CloudWatch log retention is seven days.
+
+### AWS field operations · 20 December 2026 IST
+
+Stack `panaah-winter` in `ap-south-1` runs application revision `3007f85` with persistent accounts enabled. The hosted app matched the local build and passed the Hindi finder, offline reload and whole-group allocation checks. The occupancy Lambda retrieved 383 DUSIB records from the 19 December night report. A signed-in volunteer's test journey persisted across sign-out, was visible as shared incoming demand, and released that demand on cancellation. The stack has point-in-time recovery enabled. DUSIB refreshes on demand; the separate Simulation Lab expiry schedule runs once a minute.
 
 Mobile checks used browser viewports. No physical phone, participating shelter or field outcome has been verified.
 
